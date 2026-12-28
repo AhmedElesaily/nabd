@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>نبض يومك — متتبع التركيز ومجموعات المذاكرة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Alexandria', 'Tahoma', 'sans-serif'] },
+          colors: {
+            canvas: '#F1F7F9',
+            aqua: { 50: '#EEF8FA', 100: '#D4EFF3', 200: '#A9DFE8', 400: '#63B9C5', 500: '#45AAB8', 600: '#318D9B' },
+            powder: { 100: '#E4EFFA', 300: '#A8C8EA', 400: '#7CA8F5', 500: '#5D91EC' },
+            navy: { 700: '#2E455C', 800: '#23364B', 900: '#182636' },
+            amberwarm: '#F7B94B',
+            rosewarn: '#E26281'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root { --bg:#F1F7F9; --card:#FFFFFF; --ink:#182C3A; --line:#E1EDF1; }
+    html.dark { --bg:#0F1C26; --card:#162633; --ink:#E8F3F6; --line:#243A4B; }
+    body { background:var(--bg); color:var(--ink); font-family:'Alexandria',Tahoma,sans-serif; overflow-x:hidden; }
+    .soft-card { background:var(--card); border:1px solid var(--line); border-radius:1.25rem; box-shadow:0 6px 22px rgba(31,53,71,0.05); }
+    .sidebar-grad { background:linear-gradient(180deg,#5BB5C2 0%,#6FBAD0 55%,#8CB5DC 100%); }
+    html.dark .sidebar-grad { background:linear-gradient(180deg,#193A47 0%,#1D354B 100%); }
+    .hero-grad { background:linear-gradient(135deg,#45AAB8 0%,#68C5D1 100%); }
+    .nav-btn.active { background:#FFF; color:#182C3A; box-shadow:0 4px 14px rgba(24,44,58,0.12); }
+    html.dark .nav-btn.active { background:#23364B; color:#FFF; }
+    .mob-nav.active { color:#45AAB8; }
+    .ring-prog { transition:stroke-dashoffset .45s ease; }
+    ::-webkit-scrollbar { width:6px; height:6px; }
+    ::-webkit-scrollbar-thumb { background:#BDD6DF; border-radius:999px; }
+  </style>
+</head>
+<body class="min-h-screen antialiased pb-20 lg:pb-0">
+
+  <!-- بيانات مدمجة للحفظ داخل ملف الـ HTML نفسه -->
+  <script id="nabd-embedded-data" type="application/json">{}</script>
+
+  <!-- ==================== شاشة تسجيل الدخول / إنشاء حساب ==================== -->
+  <div id="authScreen" class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md soft-card p-6 sm:p-8 space-y-5">
+      <div class="text-center space-y-2">
+        <div class="w-14 h-14 mx-auto rounded-2xl sidebar-grad flex items-center justify-center text-white shadow-md">
+          <i data-lucide="activity" class="w-7 h-7"></i>
+        </div>
+        <h1 class="text-2xl font-extrabold text-navy-900 dark:text-white">نبض يومك</h1>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">متتبع الوقت والتركيز ومجموعات المذاكرة</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-1.5 bg-slate-100 dark:bg-navy-900 p-1 rounded-xl">
+        <button id="tabLoginBtn" type="button" class="py-2 rounded-lg text-xs font-extrabold bg-white dark:bg-navy-800 text-navy-900 dark:text-white shadow-xs">تسجيل الدخول</button>
+        <button id="tabSignupBtn" type="button" class="py-2 rounded-lg text-xs font-bold text-slate-500">حساب جديد</button>
+      </div>
+
+      <div id="authErrorBox" class="hidden p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-300 text-xs font-semibold"></div>
+
+      <form id="authForm" class="space-y-3.5">
+        <div id="signupNameField" class="hidden">
+          <label class="text-xs font-bold text-slate-600 dark:text-slate-300 block mb-1">اسمك</label>
+          <input type="text" id="authNameInput" placeholder="مثلاً: أحمد طارق" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-900 px-3.5 py-2.5 text-sm outline-none focus:border-aqua-500">
+        </div>
+        <div>
+          <label class="text-xs font-bold text-slate-600 dark:text-slate-300 block mb-1">البريد الإلكتروني</label>
+          <input type="email" id="authEmailInput" required placeholder="name@example.com" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-900 px-3.5 py-2.5 text-sm outline-none focus:border-aqua-500">
+        </div>
+        <div>
+          <label class="text-xs font-bold text-slate-600 dark:text-slate-300 block mb-1">كلمة المرور</label>
+          <input type="password" id="authPassInput" required minlength="6" placeholder="6 أحرف على الأقل" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-900 px-3.5 py-2.5 text-sm outline-none focus:border-aqua-500">
+        </div>
+        <div id="signupExtras" class="hidden grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs font-bold text-slate-600 dark:text-slate-300 block mb-1">الأفاتار</label>
+            <select id="authAvatarInput" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-900 px-3 py-2.5 text-sm">
+              <option value="🎓">🎓 طالب</option>
+              <option value="🩺">🩺 طب</option>
+              <option value="💻">💻 برمجة</option>
+              <option value="📚">📚 باحث</option>
+              <option value="🚀">🚀 طموح</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-600 dark:text-slate-300 block mb-1">هدف التركيز (س/يوم)</label>
+            <input type="number" id="authGoalInput" min="1" max="14" step="0.5" value="4" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-900 px-3 py-2.5 text-sm">
+          </div>
+        </div>
+        <button type="submit" id="authSubmitBtn" class="w-full py-3 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-sm font-extrabold transition shadow-sm">دخول</button>
+      </form>
+
+      <div class="pt-3 border-t border-slate-100 dark:border-slate-700/60 text-center">
+        <button id="continueOfflineBtn" type="button" class="text-xs font-bold text-slate-500 hover:text-aqua-600 transition">المتابعة بدون حساب (حفظ محلي على جهازك فقط)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== التطبيق الرئيسي ==================== -->
+  <div id="appShell" class="hidden max-w-[1360px] mx-auto lg:p-4 min-h-screen flex flex-col lg:flex-row gap-4">
+
+    <!-- القائمة الجانبية (ديسكتوب) -->
+    <aside class="hidden lg:flex flex-col justify-between sticky top-4 h-[calc(100vh-2rem)] w-60 shrink-0 sidebar-grad text-white rounded-3xl p-4 shadow-sm">
+      <div>
+        <div class="flex items-center gap-2.5 mb-7 px-1">
+          <div class="w-10 h-10 rounded-2xl bg-white/25 flex items-center justify-center"><i data-lucide="activity" class="w-5 h-5"></i></div>
+          <div>
+            <div class="font-extrabold text-lg leading-tight">نبض يومك</div>
+            <div id="syncBadgeSide" class="text-[11px] text-white/85">متصل بالسحابة</div>
+          </div>
+        </div>
+
+        <nav class="space-y-1.5" id="desktopNav">
+          <button data-tab="today" class="nav-btn active w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold text-right transition">
+            <i data-lucide="calendar-check" class="w-4 h-4"></i><span>اليوم والتسجيل</span>
+          </button>
+          <button data-tab="stats" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold text-white/90 hover:bg-white/15 text-right transition">
+            <i data-lucide="bar-chart-3" class="w-4 h-4"></i><span>الإحصائيات</span>
+          </button>
+          <button data-tab="groups" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold text-white/90 hover:bg-white/15 text-right transition">
+            <i data-lucide="users" class="w-4 h-4"></i><span>المجموعات</span>
+            <span id="groupsCountBadge" class="mr-auto text-[11px] px-2 py-0.5 rounded-full bg-white/20">0</span>
+          </button>
+          <button data-tab="settings" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold text-white/90 hover:bg-white/15 text-right transition">
+            <i data-lucide="settings" class="w-4 h-4"></i><span>الحساب والحفظ</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="space-y-2 pt-3 border-t border-white/20">
+        <div class="flex items-center gap-2.5 px-2 py-1.5">
+          <span id="sideAvatar" class="w-9 h-9 rounded-full bg-white/25 flex items-center justify-center text-lg">🎓</span>
+          <div class="min-w-0">
+            <div id="sideName" class="text-xs font-extrabold truncate">طالب</div>
+            <div id="sideSaveTime" class="text-[10px] text-white/80 truncate">محفوظ تلقائياً</div>
+          </div>
+        </div>
+        <button id="themeToggleDesk" class="w-full flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/15 hover:bg-white/25 transition">
+          <i data-lucide="moon" class="w-4 h-4"></i><span>تبديل المظهر</span>
+        </button>
+        <button id="logoutDeskBtn" class="w-full flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-900/35 hover:bg-navy-900/55 transition">
+          <i data-lucide="log-out" class="w-4 h-4"></i><span>تسجيل الخروج</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- هيدر الموبايل -->
+    <header class="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-white/90 dark:bg-navy-900/90 backdrop-blur border-b border-slate-200/70 dark:border-slate-700/60">
+      <div class="flex items-center gap-2">
+        <span id="mobAvatar" class="w-8 h-8 rounded-full bg-aqua-100 dark:bg-navy-800 flex items-center justify-center text-base">🎓</span>
+        <div>
+          <div class="font-extrabold text-sm leading-tight text-navy-900 dark:text-white">نبض يومك</div>
+          <div id="mobSaveStatus" class="text-[10px] text-aqua-600 font-semibold">محفوظ تلقائياً</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <input type="date" id="mobDateInput" class="text-xs font-bold bg-slate-100 dark:bg-navy-800 rounded-xl px-2.5 py-1.5 outline-none">
+        <button id="themeToggleMob" class="p-2 rounded-xl bg-slate-100 dark:bg-navy-800" aria-label="المظهر"><i data-lucide="moon" class="w-4 h-4"></i></button>
+      </div>
+    </header>
+
+    <!-- مساحة العمل -->
+    <main class="flex-1 min-w-0 p-3 sm:p-4 lg:p-2 space-y-4">
+
+      <!-- ==================== التبويب 1: اليوم والتسجيل ==================== -->
+      <section id="tab-today" class="tab-panel space-y-4">
+        <div class="hero-grad rounded-3xl p-4 sm:p-5 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+          <div>
+            <h1 class="text-lg sm:text-xl font-extrabold">أهلاً، <span id="greetName">يا بطل</span> 👋</h1>
+            <p id="greetDate" class="text-xs text-white/90 mt-0.5">سجّل الحقيقة كل ساعة ونصف، من غير جلد ذات.</p>
+          </div>
+          <div class="hidden lg:flex items-center gap-2">
+            <input type="date" id="deskDateInput" class="bg-white/20 text-white rounded-xl px-3 py-2 text-xs font-bold outline-none border border-white/25 cursor-pointer">
+            <button id="quickSaveHtmlTop" class="px-3.5 py-2 rounded-xl bg-white text-navy-900 text-xs font-extrabold hover:bg-aqua-50 transition">حفظ HTML</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3" id="kpiGrid"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-7 soft-card p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-extrabold text-sm sm:text-base flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-aqua-500"></i><span>أهم 3 مهام اليوم</span>
+              </h2>
+              <span id="tasksPctPill" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-aqua-100 dark:bg-navy-800 text-aqua-600 dark:text-aqua-300">0%</span>
+            </div>
+            <div id="tasksWrap" class="space-y-2"></div>
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-700/60 flex items-center gap-2.5">
+              <input type="checkbox" id="minOkEl" class="w-4 h-4 accent-aqua-500 rounded cursor-pointer shrink-0">
+              <input type="text" id="minTextEl" placeholder="الحد الأدنى لنجاح اليوم لو تعبت..." class="flex-1 bg-amber-50/70 dark:bg-navy-900 border border-amber-200/70 dark:border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm outline-none focus:border-aqua-500">
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 soft-card p-4 sm:p-5 space-y-3">
+            <h2 class="font-extrabold text-sm sm:text-base flex items-center gap-2">
+              <i data-lucide="sun" class="w-4 h-4 text-amberwarm"></i><span>بيانات وتقييم اليوم</span>
+            </h2>
+            <div class="grid grid-cols-3 gap-2.5">
+              <label class="block"><span class="text-[11px] font-bold text-slate-400 block mb-1">نوع اليوم</span>
+                <select data-field="type" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-900 px-2.5 py-2 text-xs font-bold outline-none focus:border-aqua-500">
+                  <option value="كلية">كلية</option><option value="إجازة">إجازة</option><option value="امتحانات">امتحانات</option>
+                </select>
+              </label>
+              <label class="block"><span class="text-[11px] font-bold text-slate-400 block mb-1">صحيت الساعة</span>
+                <input type="time" data-field="wake" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-900 px-2 py-2 text-xs font-bold outline-none focus:border-aqua-500">
+              </label>
+              <label class="block"><span class="text-[11px] font-bold text-slate-400 block mb-1">ساعات النوم</span>
+                <input type="number" min="0" max="16" step="0.5" placeholder="7.5" data-field="sleep" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-900 px-2.5 py-2 text-xs font-bold outline-none focus:border-aqua-500">
+              </label>
+            </div>
+            <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-700/60">
+              <input type="text" data-field="best" placeholder="أكثر وقت كنت مركز فيه..." class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-900 px-3 py-2 text-xs outline-none focus:border-aqua-500">
+              <input type="text" data-field="cause" placeholder="أكبر مسبب للتشتت..." class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-900 px-3 py-2 text-xs outline-none focus:border-aqua-500">
+              <input type="text" data-field="fix" placeholder="تعديل واحد لبكرة..." class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-900 px-3 py-2 text-xs outline-none focus:border-aqua-500">
+            </div>
+          </div>
+        </div>
+
+        <div class="soft-card p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-extrabold text-sm sm:text-base flex items-center gap-2">
+              <i data-lucide="clock" class="w-4 h-4 text-aqua-500"></i><span>تتبع الساعات (6 ص — 2 ص)</span>
+            </h2>
+            <div class="flex gap-1 bg-slate-100 dark:bg-navy-900 p-1 rounded-xl text-xs">
+              <button data-sfilter="all" class="sfilter-btn px-2.5 py-1 rounded-lg font-bold bg-white dark:bg-navy-800 text-navy-900 dark:text-white">الكل</button>
+              <button data-sfilter="study" class="sfilter-btn px-2.5 py-1 rounded-lg font-semibold text-slate-500">مذاكرة</button>
+              <button data-sfilter="gray" class="sfilter-btn px-2.5 py-1 rounded-lg font-semibold text-slate-500">تشتت</button>
+              <button data-sfilter="empty" class="sfilter-btn px-2.5 py-1 rounded-lg font-semibold text-slate-500">فاضي</button>
+            </div>
+          </div>
+          <div id="slotsWrap" class="divide-y divide-slate-100 dark:divide-slate-700/60"></div>
+        </div>
+      </section>
+
+      <!-- ==================== التبويب 2: الإحصائيات والتقارير ==================== -->
+      <section id="tab-stats" class="tab-panel hidden space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-8 soft-card p-5">
+            <h3 class="font-extrabold text-sm sm:text-base mb-3">مخطط نبض التركيز اليومي</h3>
+            <div class="relative h-64 w-full"><canvas id="pulseChart"></canvas></div>
+          </div>
+          <div class="lg:col-span-4 soft-card p-5 flex flex-col">
+            <h3 class="font-extrabold text-sm sm:text-base mb-3">توزيع وقت اليوم</h3>
+            <div class="relative h-56 w-full flex-1"><canvas id="catChart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-8 soft-card p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-extrabold text-sm sm:text-base">تطور الأداء</h3>
+              <div class="flex gap-1 bg-slate-100 dark:bg-navy-900 p-1 rounded-xl text-xs">
+                <button data-period="1" class="pbtn px-3 py-1 rounded-lg font-semibold text-slate-500">اليوم</button>
+                <button data-period="7" class="pbtn px-3 py-1 rounded-lg font-bold bg-white dark:bg-navy-800 text-navy-900 dark:text-white">أسبوع</button>
+                <button data-period="30" class="pbtn px-3 py-1 rounded-lg font-semibold text-slate-500">شهر</button>
+              </div>
+            </div>
+            <div class="relative h-56 w-full"><canvas id="trendChart"></canvas></div>
+          </div>
+
+          <div class="lg:col-span-4 soft-card p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <button id="calPrev" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+              <span id="calLabel" class="text-sm font-extrabold"></span>
+              <button id="calNext" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+            </div>
+            <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-slate-400"><span>ح</span><span>ن</span><span>ث</span><span>ر</span><span>خ</span><span>ج</span><span>س</span></div>
+            <div id="calGrid" class="grid grid-cols-7 gap-1 text-center text-xs"></div>
+          </div>
+        </div>
+
+        <div class="soft-card p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-extrabold text-sm sm:text-base">جدول المتابعة</h3>
+            <button id="exportReportBtn" class="px-3.5 py-2 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-bold">تصدير تقرير HTML</button>
+          </div>
+          <div class="overflow-x-auto"><table id="summaryTable" class="w-full text-right text-xs sm:text-sm border-collapse"></table></div>
+        </div>
+      </section>
+
+      <!-- ==================== التبويب 3: مجموعات المذاكرة (Firebase لحظي بدون مجموعات تجريبية) ==================== -->
+      <section id="tab-groups" class="tab-panel hidden space-y-4">
+        <div class="soft-card p-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-navy-900 dark:text-white">مجموعات المذاكرة مع الأصدقاء</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">أنشئ مجموعة وابعت كود الدعوة لصديقك لمتابعة تقدم بعض لحظياً.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="openCreateGrpBtn" class="px-4 py-2 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-extrabold transition">+ إنشاء مجموعة</button>
+            <button id="openJoinGrpBtn" class="px-4 py-2 rounded-xl bg-powder-100 dark:bg-navy-800 text-navy-900 dark:text-white text-xs font-bold hover:bg-powder-300/40 transition">انضم بكود دعوة</button>
+          </div>
+        </div>
+
+        <div id="groupsOfflineWarn" class="hidden p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs font-semibold text-amber-800 dark:text-amber-200 flex items-center justify-between gap-2">
+          <span>أنت حالياً في الوضع المحلي. سجّل الدخول بحسابك لإنشاء مجموعات حقيقية ومشاركتها مع أصدقائك أونلاين.</span>
+          <button id="goLoginFromGroups" class="px-3 py-1.5 rounded-xl bg-amberwarm text-navy-900 font-extrabold shrink-0">تسجيل الدخول</button>
+        </div>
+
+        <div id="groupTabsBar" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+        <div id="groupContentArea"></div>
+      </section>
+
+      <!-- ==================== التبويب 4: الحساب والحفظ ==================== -->
+      <section id="tab-settings" class="tab-panel hidden space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="soft-card p-5 space-y-3.5">
+            <h3 class="font-extrabold text-base">ملفي الشخصي</h3>
+            <div class="space-y-3">
+              <div><label class="text-xs font-bold text-slate-500 block mb-1">الاسم</label><input type="text" id="profName" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-900 px-3 py-2 text-sm"></div>
+              <div class="grid grid-cols-2 gap-3">
+                <div><label class="text-xs font-bold text-slate-500 block mb-1">الأفاتار</label>
+                  <select id="profAvatar" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-900 px-3 py-2 text-sm">
+                    <option value="🎓">🎓 طالب</option><option value="🩺">🩺 طب</option><option value="💻">💻 برمجة</option><option value="📚">📚 باحث</option><option value="🚀">🚀 طموح</option>
+                  </select>
+                </div>
+                <div><label class="text-xs font-bold text-slate-500 block mb-1">هدف التركيز (س/يوم)</label><input type="number" id="profGoal" min="1" max="14" step="0.5" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-900 px-3 py-2 text-sm"></div>
+              </div>
+              <button id="saveProfileBtn" class="w-full py-2.5 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-xs font-extrabold">حفظ التعديلات</button>
+              <button id="logoutMobBtn" class="w-full py-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 text-xs font-bold">تسجيل الخروج / تبديل الحساب</button>
+            </div>
+          </div>
+
+          <div class="soft-card p-5 space-y-3.5">
+            <h3 class="font-extrabold text-base">الحفظ داخل ملف الـ HTML والنسخ الاحتياطي</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">بياناتك محفوظة لحظياً على سحابة Firebase وفي المتصفح. وتقدر كمان تحفظها داخل ملف الـ HTML نفسه أول بأول:</p>
+            <button id="downloadHtmlBtn" class="w-full py-2.5 rounded-xl bg-navy-800 hover:bg-navy-900 text-white text-xs font-extrabold">تنزيل ملف HTML شامل كل بياناتي</button>
+            <button id="linkHtmlFileBtn" class="w-full py-2.5 rounded-xl bg-aqua-50 dark:bg-navy-800 text-aqua-600 dark:text-aqua-200 text-xs font-bold">ربط ملف HTML للحفظ المباشر التلقائي (Chrome/Edge)</button>
+            <div id="linkedStatusText" class="text-[11px] text-aqua-600 font-bold hidden"></div>
+            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100 dark:border-slate-700/60">
+              <button id="exportJsonBtn" class="py-2 rounded-xl bg-slate-100 dark:bg-navy-800 text-xs font-bold">تصدير JSON</button>
+              <label class="py-2 rounded-xl bg-powder-100 dark:bg-navy-700 text-xs font-bold text-center cursor-pointer">استرجاع JSON<input type="file" id="importJsonInput" accept=".json" class="hidden"></label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- شريط التنقل السفلي للموبايل -->
+  <nav id="mobileBottomNav" class="hidden lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-navy-900/95 backdrop-blur border-t border-slate-200 dark:border-slate-700 grid grid-cols-4 py-2 px-1">
+    <button data-tab="today" class="mob-nav active flex flex-col items-center gap-0.5 text-[11px] font-bold"><i data-lucide="calendar-check" class="w-5 h-5"></i><span>اليوم</span></button>
+    <button data-tab="stats" class="mob-nav flex flex-col items-center gap-0.5 text-[11px] font-semibold text-slate-400"><i data-lucide="bar-chart-3" class="w-5 h-5"></i><span>إحصائيات</span></button>
+    <button data-tab="groups" class="mob-nav flex flex-col items-center gap-0.5 text-[11px] font-semibold text-slate-400"><i data-lucide="users" class="w-5 h-5"></i><span>المجموعات</span></button>
+    <button data-tab="settings" class="mob-nav flex flex-col items-center gap-0.5 text-[11px] font-semibold text-slate-400"><i data-lucide="settings" class="w-5 h-5"></i><span>الحساب</span></button>
+  </nav>
+
+  <!-- نافذة إنشاء مجموعة -->
+  <div id="createGrpModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-900/50 p-4">
+    <div class="soft-card w-full max-w-md p-6 space-y-4 relative">
+      <button data-close="createGrpModal" class="absolute top-4 left-4 p-1"><i data-lucide="x" class="w-4 h-4"></i></button>
+      <h3 class="text-lg font-extrabold">إنشاء مجموعة جديدة</h3>
+      <form id="createGrpForm" class="space-y-3">
+        <div><label class="text-xs font-bold block mb-1">اسم المجموعة</label><input type="text" id="newGrpName" required placeholder="مثلاً: تحدي الفاينال" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-900 px-3 py-2.5 text-sm"></div>
+        <div><label class="text-xs font-bold block mb-1">هدفك اليوم في المجموعة</label><input type="text" id="newGrpGoal" required placeholder="مثلاً: 4 ساعات تركيز + إنهاء 3 مهام" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-900 px-3 py-2.5 text-sm"></div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-aqua-500 hover:bg-aqua-600 text-white text-sm font-extrabold">إنشاء وتوليد كود الدعوة</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة الانضمام لمجموعة -->
+  <div id="joinGrpModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-900/50 p-4">
+    <div class="soft-card w-full max-w-md p-6 space-y-4 relative">
+      <button data-close="joinGrpModal" class="absolute top-4 left-4 p-1"><i data-lucide="x" class="w-4 h-4"></i></button>
+      <h3 class="text-lg font-extrabold">الانضمام لمجموعة صديقك</h3>
+      <form id="joinGrpForm" class="space-y-3">
+        <div><label class="text-xs font-bold block mb-1">كود الدعوة (مثلاً NBD-4829)</label><input type="text" id="joinGrpCode" required placeholder="NBD-XXXX" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-900 px-3 py-2.5 text-sm font-mono uppercase"></div>
+        <div><label class="text-xs font-bold block mb-1">هدفك اليوم في المجموعة</label><input type="text" id="joinGrpGoal" required placeholder="مثلاً: مراجعة شابترين + حل أسئلة" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-900 px-3 py-2.5 text-sm"></div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-powder-500 hover:bg-powder-400 text-white text-sm font-extrabold">انضمام الآن</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-20 lg:bottom-5 left-5 z-50 px-4 py-3 rounded-2xl bg-navy-900 text-white text-xs font-bold shadow-lg opacity-0 pointer-events-none transition-all duration-300"><span id="toastText"></span></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+      signOut, onAuthStateChanged, updateProfile
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc,
+      collection, query, where, onSnapshot, arrayUnion, arrayRemove
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDkj7tkQcLTVsT8N9NwVfWqrdfifX9npBA",
+      authDomain: "nabd-92d6e.firebaseapp.com",
+      projectId: "nabd-92d6e",
+      storageBucket: "nabd-92d6e.firebasestorage.app",
+      messagingSenderId: "992746253301",
+      appId: "1:992746253301:web:1b3f037b348c615fa14ebc",
+      measurementId: "G-BNDNQQM370"
+    };
+
+    let auth = null, db = null;
+    try {
+      const app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+    } catch (err) {
+      console.error("Firebase init error:", err);
+    }
+
+    const SLOTS = ['6–7 ص','7–8 ص','8–9 ص','9–10:30 ص','10:30–12','12–1:30 م','1:30–3 م','3–4:30 م','4:30–6 م','6–7:30 م','7:30–9 م','9–10:30 م','10:30–12 ل','12–2 ص'];
+    const SLOT_MINS = [60,60,60,90,90,90,90,90,90,90,90,90,90,120];
+    const CATEGORIES = ['','محاضرة','مذاكرة','مراجعة','حل أسئلة','أكل وراحة','نوم','صلاة','مشاوير','تحضير وتردد','موبايل','أخرى'];
+    const STUDY_CATS = CATEGORIES.slice(1, 5);
+    const GRAY_CATS = CATEGORIES.slice(9, 11);
+    const MONTHS_AR = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+
+    const $ = s => document.querySelector(s);
+    const $$ = s => [...document.querySelectorAll(s)];
+    const esc = v => String(v ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+    const toIso = d => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+
+    let currentUser = null, isOfflineMode = false, authMode = 'login';
+    let currentDate = toIso(new Date(Date.now() - 3 * 36e5));
+    let calYear = new Date(currentDate + 'T12:00').getFullYear();
+    let calMonth = new Date(currentDate + 'T12:00').getMonth();
+    let currentSlotFilter = 'all', currentPeriod = 7, linkedFileHandle = null;
+    let unsubGroups = null, saveCloudTimer = null;
+
+    let state = {
+      profile: { name: 'طالب', avatar: '🎓', goalHours: 4 },
+      days: {},
+      groups: [],
+      activeGroupId: null,
+      theme: 'light'
+    };
+
+    let pulseChartInst = null, catChartInst = null, trendChartInst = null, grpChartInst = null;
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = $('#toast');
+      $('#toastText').textContent = msg;
+      t.classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('opacity-0'), 3200);
+    }
+
+    const openModal = id => { $('#' + id).classList.remove('hidden'); $('#' + id).classList.add('flex'); };
+    const closeModal = id => { $('#' + id).classList.add('hidden'); $('#' + id).classList.remove('flex'); };
+
+    function mapAuthError(code) {
+      const map = {
+        'auth/email-already-in-use': 'هذا البريد الإلكتروني مسجل بالفعل — جرّب تسجيل الدخول.',
+        'auth/invalid-email': 'صيغة البريد الإلكتروني غير صحيحة.',
+        'auth/weak-password': 'كلمة المرور ضعيفة، يجب أن تكون 6 أحرف على الأقل.',
+        'auth/user-not-found': 'لا يوجد حساب بهذا البريد الإلكتروني.',
+        'auth/wrong-password': 'كلمة المرور غير صحيحة.',
+        'auth/invalid-credential': 'البريد الإلكتروني أو كلمة المرور غير صحيحة.',
+        'auth/operation-not-allowed': 'يرجى تفعيل Email/Password من لوحة Firebase Authentication أولاً.'
+      };
+      return map[code] || 'حدث خطأ: ' + code;
+    }
+
+    function loadLocalData() {
+      let emb = {}, loc = {};
+      try { const r = $('#nabd-embedded-data')?.textContent?.trim(); if (r && r !== '{}') emb = JSON.parse(r); } catch (e) {}
+      try { const l = localStorage.getItem('nabd_firebase_v1'); if (l) loc = JSON.parse(l); } catch (e) {}
+      state.profile = Object.assign({}, state.profile, emb.profile || {}, loc.profile || {});
+      state.days = Object.assign({}, emb.days || {}, loc.days || {});
+      if (loc.theme === 'dark' || emb.theme === 'dark') {
+        state.theme = 'dark';
+        document.documentElement.classList.add('dark');
+      }
+    }
+
+    function getDay(k = currentDate) {
+      if (!state.days[k]) {
+        state.days[k] = { type: 'كلية', wake: '', sleep: '', t: ['','',''], d0:false, d1:false, d2:false, min:'', minOk:false, best:'', cause:'', fix:'', s:{} };
+      }
+      return state.days[k];
+    }
+
+    function summarizeDay(d) {
+      if (!d) return { focus:0, gray:0, n:0, pct:0, done:0, totalTasks:0 };
+      let fm = 0, gm = 0, n = 0;
+      for (const i in d.s) {
+        const s = d.s[i], m = s.m ? Number(s.m) : (SLOT_MINS[i] || 90);
+        if (s.c) {
+          n++;
+          if (STUDY_CATS.includes(s.c) && Number(s.f) >= 4) fm += m;
+          if (GRAY_CATS.includes(s.c)) gm += m;
+        }
+      }
+      const list = [0,1,2].filter(i => (d.t[i] || '').trim());
+      const done = list.filter(i => !!d['d' + i]).length;
+      return { focus: +(fm / 60).toFixed(1), gray: +(gm / 60).toFixed(1), n, pct: list.length ? Math.round((done / list.length) * 100) : 0, done, totalTasks: list.length };
+    }
+
+    function persistAll() {
+      try { localStorage.setItem('nabd_firebase_v1', JSON.stringify({ profile: state.profile, days: state.days, theme: state.theme })); } catch (e) {}
+      const timeStr = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+      $('#sideSaveTime').textContent = 'آخر حفظ: ' + timeStr;
+      $('#mobSaveStatus').textContent = 'حُفظ ' + timeStr;
+      if (linkedFileHandle) writeDirectHtml().catch(() => {});
+      if (currentUser && db) {
+        clearTimeout(saveCloudTimer);
+        saveCloudTimer = setTimeout(() => syncToFirestore(), 600);
+      }
+    }
+
+    async function syncToFirestore() {
+      if (!currentUser || !db) return;
+      try {
+        const uid = currentUser.uid;
+        await setDoc(doc(db, 'users', uid), { profile: state.profile, days: state.days, updatedAt: Date.now() }, { merge: true });
+        const s = summarizeDay(getDay());
+        for (const g of state.groups) {
+          if (g.members?.[uid]) {
+            await updateDoc(doc(db, 'groups', g.id), {
+              [`members.${uid}.name`]: state.profile.name,
+              [`members.${uid}.avatar`]: state.profile.avatar,
+              [`members.${uid}.goalHours`]: Number(state.profile.goalHours) || 4,
+              [`members.${uid}.focusHours`]: s.focus,
+              [`members.${uid}.tasksPct`]: s.pct,
+              [`members.${uid}.date`]: currentDate
+            }).catch(() => {});
+          }
+        }
+      } catch (err) {
+        if (err.code === 'permission-denied') showToast('تنبيه: اضبط قواعد Firestore Rules في Firebase.');
+      }
+    }
+
+    async function loadUserFromFirestore(uid) {
+      if (!db) return;
+      try {
+        const snap = await getDoc(doc(db, 'users', uid));
+        if (snap.exists()) {
+          const data = snap.data();
+          if (data.profile) state.profile = Object.assign({}, state.profile, data.profile);
+          if (data.days) state.days = Object.assign({}, state.days, data.days);
+        } else {
+          await setDoc(doc(db, 'users', uid), { profile: state.profile, days: state.days, updatedAt: Date.now() });
+        }
+      } catch (err) {
+        if (err.code === 'permission-denied') showToast('فعّل صلاحيات Firestore Database في Firebase.');
+      }
+    }
+
+    function subscribeToUserGroups(uid) {
+      if (unsubGroups) { unsubGroups(); unsubGroups = null; }
+      if (!db || !uid) return;
+      const q = query(collection(db, 'groups'), where('memberIds', 'array-contains', uid));
+      unsubGroups = onSnapshot(q, snapshot => {
+        state.groups = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+        if (!state.groups.find(g => g.id === state.activeGroupId)) state.activeGroupId = state.groups[0]?.id || null;
+        $('#groupsCountBadge').textContent = state.groups.length;
+        renderGroups();
+      });
+    }
+
+    function buildSelfHtml() {
+      const clone = document.documentElement.cloneNode(true);
+      const tag = clone.querySelector('#nabd-embedded-data');
+      if (tag) tag.textContent = JSON.stringify({ profile: state.profile, days: state.days, theme: state.theme }).replace(/<\/script/gi, '<\\/script');
+      return '<!doctype html>\n' + clone.outerHTML;
+    }
+    async function writeDirectHtml() { const w = await linkedFileHandle.createWritable(); await w.write(buildSelfHtml()); await w.close(); }
+    function downloadSelfHtml() {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([buildSelfHtml()], { type: 'text/html;charset=utf-8' }));
+      a.download = `نبض-يومك-${currentDate}.html`;
+      a.click();
+      showToast('تم تنزيل ملف HTML شامل بياناتك!');
+    }
+    async function linkHtmlFile() {
+      if (!window.showSaveFilePicker) return downloadSelfHtml();
+      try {
+        linkedFileHandle = await window.showSaveFilePicker({ suggestedName: 'نبض-يومك-بياناتي.html', types: [{ description: 'HTML', accept: { 'text/html': ['.html'] } }] });
+        await writeDirectHtml();
+        $('#linkedStatusText').textContent = `✓ مربوط بملف ${linkedFileHandle.name} — الحفظ المباشر يعمل!`;
+        $('#linkedStatusText').classList.remove('hidden');
+        showToast('تم ربط ملف الـ HTML بنجاح!');
+      } catch (e) {}
+    }
+
+    function enterApp() {
+      $('#authScreen').classList.add('hidden');
+      $('#appShell').classList.remove('hidden');
+      $('#mobileBottomNav').classList.remove('hidden');
+      $('#groupsOfflineWarn').classList.toggle('hidden', !!currentUser);
+      $('#syncBadgeSide').textContent = currentUser ? 'متصل بـ Firebase ✓' : 'وضع محلي';
+      renderAll();
+    }
+
+    function showAuthScreen() {
+      $('#appShell').classList.add('hidden');
+      $('#mobileBottomNav').classList.add('hidden');
+      $('#authScreen').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderAll() {
+      const d = getDay(), s = summarizeDay(d), goalH = Number(state.profile.goalHours) || 4;
+      $('#greetName').textContent = (state.profile.name || 'يا بطل').split(' ')[0];
+      $('#sideName').textContent = state.profile.name || 'طالب';
+      $('#sideAvatar').textContent = state.profile.avatar || '🎓';
+      $('#mobAvatar').textContent = state.profile.avatar || '🎓';
+      $('#deskDateInput').value = currentDate;
+      $('#mobDateInput').value = currentDate;
+      $('#greetDate').textContent = new Date(currentDate + 'T12:00').toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+      const goalPct = Math.min(100, Math.round((s.focus / goalH) * 100));
+      const circ = 2 * Math.PI * 16;
+      const kpis = [
+        { t: 'ساعات التركيز', v: `${s.focus} / ${goalH} س`, p: goalPct, c: '#45AAB8' },
+        { t: 'إنجاز المهام', v: `${s.pct}%`, p: s.pct, c: '#5D91EC' },
+        { t: 'وقت رمادي', v: `${s.gray} س`, p: Math.min(100, Math.round((s.gray / 4) * 100)), c: '#E26281' },
+        { t: 'الفترات المسجلة', v: `${s.n} / 14`, p: Math.round((s.n / 14) * 100), c: '#F7B94B' }
+      ];
+      $('#kpiGrid').innerHTML = kpis.map(k => `
+        <div class="soft-card p-3.5 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-[11px] font-semibold text-slate-400 truncate">${k.t}</div>
+            <div class="text-base sm:text-lg font-extrabold mt-0.5">${k.v}</div>
+          </div>
+          <div class="relative w-11 h-11 shrink-0 flex items-center justify-center">
+            <svg class="w-11 h-11 -rotate-90" viewBox="0 0 40 40">
+              <circle cx="20" cy="20" r="16" fill="none" stroke="#E2EEF2" stroke-width="4"/>
+              <circle cx="20" cy="20" r="16" fill="none" stroke="${k.c}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${circ - (k.p / 100) * circ}" class="ring-prog"/>
+            </svg>
+            <span class="absolute text-[9px] font-extrabold">${k.p}%</span>
+          </div>
+        </div>
+      `).join('');
+
+      $('#tasksPctPill').textContent = s.pct + '%';
+      $('#tasksWrap').innerHTML = [0,1,2].map(i => `
+        <div class="flex items-center gap-2.5 bg-slate-50 dark:bg-navy-900 rounded-xl px-3 py-2 border border-slate-100 dark:border-slate-700/60">
+          <input type="checkbox" data-tdone="${i}" ${d['d' + i] ? 'checked' : ''} class="w-4 h-4 accent-aqua-500 rounded cursor-pointer shrink-0">
+          <input type="text" data-ttext="${i}" value="${esc(d.t[i] || '')}" placeholder="المهمة ${i + 1}..." class="flex-1 min-w-0 bg-transparent text-xs sm:text-sm font-semibold outline-none ${d['d' + i] ? 'line-through text-slate-400' : ''}">
+        </div>
+      `).join('');
+      $('#minOkEl').checked = !!d.minOk;
+      if (document.activeElement !== $('#minTextEl')) $('#minTextEl').value = d.min || '';
+
+      $$('[data-field]').forEach(el => { if (document.activeElement !== el) el.value = d[el.dataset.field] ?? (el.tagName === 'SELECT' ? 'كلية' : ''); });
+      $('#profName').value = state.profile.name || '';
+      $('#profAvatar').value = state.profile.avatar || '🎓';
+      $('#profGoal').value = state.profile.goalHours || 4;
+
+      renderSlots(); renderCalendar(); renderCharts(); renderTable(); renderGroups();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderSlots() {
+      const d = getDay();
+      $('#slotsWrap').innerHTML = SLOTS.map((lbl, i) => {
+        const s = d.s[i] || {};
+        if (currentSlotFilter === 'study' && !STUDY_CATS.includes(s.c)) return '';
+        if (currentSlotFilter === 'gray' && !GRAY_CATS.includes(s.c)) return '';
+        if (currentSlotFilter === 'empty' && (s.c || s.a)) return '';
+        const pillClr = STUDY_CATS.includes(s.c) ? 'bg-aqua-100 text-aqua-600' : GRAY_CATS.includes(s.c) ? 'bg-rose-100 text-rose-600' : 'bg-slate-100 dark:bg-navy-800 text-slate-500';
+        return `
+          <div class="py-2.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2 items-center" data-sidx="${i}">
+            <div class="lg:col-span-2"><span class="text-xs font-extrabold px-2.5 py-1 rounded-lg ${pillClr}" dir="ltr">${lbl}</span></div>
+            <div class="lg:col-span-3"><input type="text" data-sk="a" value="${esc(s.a || '')}" placeholder="عملت إيه فعلاً؟" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-900 px-3 py-1.5 text-xs outline-none focus:border-aqua-500"></div>
+            <div class="lg:col-span-2"><select data-sk="c" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-900 px-2.5 py-1.5 text-xs font-semibold outline-none focus:border-aqua-500">${CATEGORIES.map(c => `<option value="${c}" ${s.c === c ? 'selected' : ''}>${c || 'التصنيف'}</option>`).join('')}</select></div>
+            <div class="grid grid-cols-2 gap-2 lg:col-span-2">
+              <select data-sk="f" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-900 px-2 py-1.5 text-xs font-bold outline-none focus:border-aqua-500"><option value="">تركيز</option>${[1,2,3,4,5].map(n => `<option value="${n}" ${String(s.f) === String(n) ? 'selected' : ''}>⭐ ${n}</option>`).join('')}</select>
+              <input type="number" min="0" max="${SLOT_MINS[i]}" data-sk="m" value="${esc(s.m || '')}" placeholder="${SLOT_MINS[i]} د" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-900 px-2 py-1.5 text-xs outline-none focus:border-aqua-500">
+            </div>
+            <div class="sm:col-span-2 lg:col-span-3"><input type="text" data-sk="x" value="${esc(s.x || '')}" placeholder="سبب التشتت (اختياري)" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-900 px-3 py-1.5 text-xs outline-none focus:border-aqua-500"></div>
+          </div>
+        `;
+      }).join('') || '<div class="py-6 text-center text-xs text-slate-400">لا توجد فترات مطابقة.</div>';
+    }
+
+    function renderCalendar() {
+      $('#calLabel').textContent = `${MONTHS_AR[calMonth]} ${calYear}`;
+      const fd = new Date(calYear, calMonth, 1).getDay(), dim = new Date(calYear, calMonth + 1, 0).getDate();
+      let html = '<div></div>'.repeat(fd);
+      for (let day = 1; day <= dim; day++) {
+        const k = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const sel = k === currentDate, has = state.days[k] && summarizeDay(state.days[k]).n > 0;
+        html += `<button data-cdate="${k}" class="h-8 rounded-xl font-bold flex flex-col items-center justify-center ${sel ? 'bg-aqua-500 text-white' : 'hover:bg-aqua-50 dark:hover:bg-navy-800'}"><span>${day}</span>${has ? `<span class="w-1.5 h-1.5 rounded-full ${sel ? 'bg-amberwarm' : 'bg-aqua-400'}"></span>` : ''}</button>`;
+      }
+      $('#calGrid').innerHTML = html;
+    }
+
+    function renderCharts() {
+      if (typeof Chart === 'undefined') return;
+      const d = getDay(), tc = document.documentElement.classList.contains('dark') ? '#94A3B8' : '#64748B';
+      if (pulseChartInst) pulseChartInst.destroy();
+      pulseChartInst = new Chart($('#pulseChart'), {
+        type: 'bar',
+        data: { labels: SLOTS, datasets: [{ data: SLOTS.map((_, i) => Number((d.s[i] || {}).f) || 0), backgroundColor: SLOTS.map((_, i) => GRAY_CATS.includes((d.s[i] || {}).c) ? '#E26281' : STUDY_CATS.includes((d.s[i] || {}).c) ? '#45AAB8' : '#8BB6FB'), borderRadius: 7 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { min: 0, max: 5, ticks: { stepSize: 1, color: tc } }, x: { ticks: { color: tc, font: { size: 10 } } } } }
+      });
+
+      const tot = {};
+      for (const i in d.s) { const s = d.s[i]; if (s.c) tot[s.c] = (tot[s.c] || 0) + (s.m ? Number(s.m) : SLOT_MINS[i]); }
+      const lbs = Object.keys(tot);
+      if (catChartInst) catChartInst.destroy();
+      catChartInst = new Chart($('#catChart'), {
+        type: 'doughnut',
+        data: { labels: lbs.length ? lbs : ['لا يوجد تسجيل'], datasets: [{ data: lbs.length ? Object.values(tot) : [1], backgroundColor: lbs.length ? ['#45AAB8','#7CA8F5','#F7B94B','#2E455C','#E26281','#81C784'] : ['#E2EEF2'], borderWidth: 0 }] },
+        options: { responsive: true, maintainAspectRatio: false, cutout: '65%', plugins: { legend: { position: 'bottom', labels: { color: tc, font: { size: 11 } } } } }
+      });
+
+      const keys = [];
+      for (let i = currentPeriod - 1; i >= 0; i--) { const dt = new Date(currentDate + 'T12:00'); dt.setDate(dt.getDate() - i); keys.push(toIso(dt)); }
+      if (trendChartInst) trendChartInst.destroy();
+      trendChartInst = new Chart($('#trendChart'), {
+        type: 'line',
+        data: { labels: keys.map(k => k.slice(5)), datasets: [{ label: 'تركيز (س)', data: keys.map(k => summarizeDay(state.days[k]).focus), borderColor: '#45AAB8', backgroundColor: 'rgba(69,170,184,0.14)', fill: true, tension: 0.35 }, { label: 'رمادي (س)', data: keys.map(k => summarizeDay(state.days[k]).gray), borderColor: '#E26281', tension: 0.35 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: tc } } }, scales: { y: { beginAtZero: true, ticks: { color: tc } }, x: { ticks: { color: tc } } } }
+      });
+    }
+
+    function renderTable() {
+      const keys = [];
+      for (let i = 0; i < currentPeriod; i++) { const dt = new Date(currentDate + 'T12:00'); dt.setDate(dt.getDate() - i); const k = toIso(dt); if (state.days[k] && summarizeDay(state.days[k]).n > 0) keys.push(k); }
+      if (!keys.length) { $('#summaryTable').innerHTML = '<tr><td class="py-5 text-center text-slate-400">لسه مفيش فترات متسجلة في الفترة دي.</td></tr>'; return; }
+      $('#summaryTable').innerHTML = `<thead><tr class="border-b border-slate-200 dark:border-slate-700 text-slate-500"><th class="py-2">اليوم</th><th>الإنجاز</th><th>تركيز (س)</th><th>رمادي (س)</th><th>تعديل بكرة</th></tr></thead><tbody class="divide-y divide-slate-100 dark:divide-slate-700/60">${keys.map(k => { const s = summarizeDay(state.days[k]); return `<tr><td class="py-2 font-bold">${k}</td><td>${s.pct}%</td><td class="text-aqua-600 font-bold">${s.focus}</td><td class="text-rosewarn font-bold">${s.gray}</td><td class="text-slate-500">${esc(state.days[k].fix || '—')}</td></tr>`; }).join('')}</tbody>`;
+    }
+
+    function renderGroups() {
+      const tabs = $('#groupTabsBar'), area = $('#groupContentArea');
+      if (!state.groups.length) {
+        tabs.innerHTML = '';
+        area.innerHTML = `<div class="soft-card p-8 text-center space-y-3"><div class="w-14 h-14 mx-auto rounded-2xl bg-aqua-50 dark:bg-navy-800 text-aqua-500 flex items-center justify-center"><i data-lucide="users" class="w-7 h-7"></i></div><h3 class="font-extrabold text-base">لا توجد مجموعات حالياً</h3><p class="text-xs text-slate-500 max-w-sm mx-auto">أنشئ أول مجموعة بينك وبين صديقك وابعتله كود الدعوة، أو انضم لمجموعة صديقك بكود الدعوة.</p></div>`;
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      tabs.innerHTML = state.groups.map(g => `<button data-selgrp="${g.id}" class="shrink-0 px-4 py-2 rounded-2xl text-xs font-extrabold transition ${g.id === state.activeGroupId ? 'bg-navy-800 text-white' : 'bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700'}">👥 ${esc(g.name)} (${Object.keys(g.members || {}).length})</button>`).join('');
+      const grp = state.groups.find(g => g.id === state.activeGroupId) || state.groups[0];
+      const membersArr = Object.entries(grp.members || {}).map(([uid, m]) => ({ uid, ...m }));
+      const myUid = currentUser?.uid, myMember = grp.members?.[myUid];
+
+      area.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-7 space-y-3">
+            <div class="soft-card p-4 flex flex-wrap items-center justify-between gap-2">
+              <div><h3 class="font-extrabold text-base">${esc(grp.name)}</h3><div class="text-xs text-slate-500">كود الدعوة لأصدقائك: <strong class="text-aqua-600 font-mono text-sm">${esc(grp.id)}</strong></div></div>
+              <div class="flex gap-2">
+                <button id="copyCodeBtn" class="px-3 py-1.5 rounded-xl bg-aqua-50 dark:bg-navy-800 text-aqua-600 text-xs font-bold">نسخ الكود</button>
+                <button id="leaveGrpBtn" class="px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 text-xs font-bold">مغادرة</button>
+              </div>
+            </div>
+            ${myMember ? `<div class="soft-card p-4 flex gap-2"><input id="myGrpGoalInput" value="${esc(myMember.goalText || '')}" placeholder="اكتب هدفك اليومي..." class="flex-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-900 px-3 py-2 text-xs font-semibold outline-none focus:border-aqua-500"><button id="saveMyGrpGoalBtn" class="px-3.5 py-2 rounded-xl bg-aqua-500 text-white text-xs font-extrabold">حفظ هدفي</button></div>` : ''}
+            ${membersArr.map(m => {
+              const pct = Math.min(100, Math.round(((m.focusHours || 0) / (m.goalHours || 4)) * 100));
+              const isMe = m.uid === myUid;
+              return `<div class="soft-card p-4 space-y-2.5"><div class="flex items-start justify-between gap-2"><div class="flex items-center gap-2.5"><span class="w-10 h-10 rounded-xl bg-powder-100 dark:bg-navy-800 flex items-center justify-center text-xl">${m.avatar || '🎓'}</span><div><div class="font-extrabold text-sm flex items-center gap-1.5"><span>${esc(m.name)}</span>${isMe ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-aqua-100 text-aqua-600">أنت</span>' : ''}</div><div class="text-xs text-slate-500 mt-0.5">🎯 ${esc(m.goalText || 'لم يحدد هدفاً بعد')}</div></div></div><button data-cheeruid="${m.uid}" class="px-2.5 py-1.5 rounded-xl bg-amberwarm/25 hover:bg-amberwarm/40 text-xs font-bold shrink-0">👏 ${m.cheers || 0}</button></div><div class="flex justify-between text-xs font-bold"><span class="text-aqua-600">التركيز: ${m.focusHours || 0} / ${m.goalHours || 4} س (${pct}%)</span><span class="text-powder-500">المهام: ${m.tasksPct || 0}%</span></div><div class="h-2.5 rounded-full bg-slate-100 dark:bg-navy-900 overflow-hidden"><div class="h-full rounded-full ${isMe ? 'bg-aqua-500' : 'bg-powder-400'}" style="width:${pct}%"></div></div></div>`;
+            }).join('')}
+          </div>
+          <div class="lg:col-span-5 space-y-4">
+            <div class="soft-card p-4"><h4 class="font-extrabold text-sm mb-2">مقارنة التركيز اليوم</h4><div class="relative h-48"><canvas id="grpChart"></canvas></div></div>
+            <div class="soft-card p-4 space-y-2.5">
+              <h4 class="font-extrabold text-sm">رسائل التشجيع</h4>
+              <div class="space-y-1.5 max-h-44 overflow-y-auto">${(grp.feed || []).slice().reverse().map(f => `<div class="p-2 rounded-xl bg-slate-50 dark:bg-navy-900 text-xs"><strong>${esc(f.author)}:</strong> ${esc(f.text)}</div>`).join('') || '<div class="text-xs text-slate-400">ابدأ أول رسالة تشجيع!</div>'}</div>
+              <form id="grpChatForm" class="flex gap-2"><input id="grpChatInput" required placeholder="شجّع صديقك..." class="flex-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-900 px-3 py-2 text-xs outline-none focus:border-aqua-500"><button type="submit" class="px-3.5 py-2 rounded-xl bg-navy-800 text-white text-xs font-bold">إرسال</button></form>
+            </div>
+          </div>
+        </div>
+      `;
+      if (typeof Chart !== 'undefined') {
+        if (grpChartInst) grpChartInst.destroy();
+        grpChartInst = new Chart($('#grpChart'), { type: 'bar', data: { labels: membersArr.map(m => m.name), datasets: [{ label: 'تركيز (س)', data: membersArr.map(m => m.focusHours || 0), backgroundColor: '#45AAB8', borderRadius: 7 }, { label: 'الهدف (س)', data: membersArr.map(m => m.goalHours || 4), backgroundColor: '#A8C8EA', borderRadius: 7 }] }, options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } } });
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function switchTab(t) {
+      $$('.tab-panel').forEach(p => p.classList.add('hidden'));
+      $('#tab-' + t)?.classList.remove('hidden');
+      $$('#desktopNav .nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+      $$('#mobileBottomNav .mob-nav').forEach(b => { const act = b.dataset.tab === t; b.classList.toggle('active', act); b.classList.toggle('text-slate-400', !act); });
+      if (t === 'stats') renderCharts();
+      if (t === 'groups') renderGroups();
+    }
+
+    function wireEvents() {
+      $('#tabLoginBtn').addEventListener('click', () => {
+        authMode = 'login';
+        $('#signupNameField').classList.add('hidden'); $('#signupExtras').classList.add('hidden'); $('#authNameInput').required = false;
+        $('#authSubmitBtn').textContent = 'دخول';
+        $('#tabLoginBtn').className = 'py-2 rounded-lg text-xs font-extrabold bg-white dark:bg-navy-800 text-navy-900 dark:text-white shadow-xs';
+        $('#tabSignupBtn').className = 'py-2 rounded-lg text-xs font-bold text-slate-500';
+      });
+      $('#tabSignupBtn').addEventListener('click', () => {
+        authMode = 'signup';
+        $('#signupNameField').classList.remove('hidden'); $('#signupExtras').classList.remove('hidden'); $('#authNameInput').required = true;
+        $('#authSubmitBtn').textContent = 'إنشاء حساب والدخول';
+        $('#tabSignupBtn').className = 'py-2 rounded-lg text-xs font-extrabold bg-white dark:bg-navy-800 text-navy-900 dark:text-white shadow-xs';
+        $('#tabLoginBtn').className = 'py-2 rounded-lg text-xs font-bold text-slate-500';
+      });
+
+      $('#authForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const errBox = $('#authErrorBox'); errBox.classList.add('hidden');
+        if (!auth) { errBox.textContent = 'تعذر تحميل Firebase — تأكد من الإنترنت.'; errBox.classList.remove('hidden'); return; }
+        const email = $('#authEmailInput').value.trim(), pass = $('#authPassInput').value;
+        $('#authSubmitBtn').disabled = true;
+        try {
+          if (authMode === 'signup') {
+            const name = $('#authNameInput').value.trim() || 'طالب';
+            const cred = await createUserWithEmailAndPassword(auth, email, pass);
+            await updateProfile(cred.user, { displayName: name });
+            state.profile = { name, avatar: $('#authAvatarInput').value, goalHours: Number($('#authGoalInput').value) || 4 };
+            await setDoc(doc(db, 'users', cred.user.uid), { profile: state.profile, days: state.days, updatedAt: Date.now() });
+            showToast('تم إنشاء حسابك بنجاح!');
+          } else {
+            await signInWithEmailAndPassword(auth, email, pass);
+            showToast('أهلاً بعودتك!');
+          }
+        } catch (err) {
+          errBox.textContent = mapAuthError(err.code); errBox.classList.remove('hidden');
+        } finally { $('#authSubmitBtn').disabled = false; }
+      });
+
+      $('#continueOfflineBtn').addEventListener('click', () => { isOfflineMode = true; enterApp(); });
+      $('#goLoginFromGroups').addEventListener('click', () => { isOfflineMode = false; showAuthScreen(); });
+      const doLogout = async () => { if (unsubGroups) { unsubGroups(); unsubGroups = null; } state.groups = []; isOfflineMode = false; if (auth && currentUser) await signOut(auth); currentUser = null; showAuthScreen(); };
+      $('#logoutDeskBtn').addEventListener('click', doLogout);
+      $('#logoutMobBtn').addEventListener('click', doLogout);
+
+      $$('[data-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+      const toggleTheme = () => { state.theme = document.documentElement.classList.toggle('dark') ? 'dark' : 'light'; persistAll(); renderCharts(); };
+      $('#themeToggleDesk').addEventListener('click', toggleTheme);
+      $('#themeToggleMob').addEventListener('click', toggleTheme);
+
+      const onDateChange = e => { if (!e.target.value) return; currentDate = e.target.value; const dt = new Date(currentDate + 'T12:00'); calYear = dt.getFullYear(); calMonth = dt.getMonth(); renderAll(); };
+      $('#deskDateInput').addEventListener('change', onDateChange);
+      $('#mobDateInput').addEventListener('change', onDateChange);
+
+      document.addEventListener('input', e => {
+        const el = e.target, d = getDay();
+        if (el.dataset.field) { d[el.dataset.field] = el.value; persistAll(); }
+        else if (el.dataset.ttext !== undefined) { d.t[Number(el.dataset.ttext)] = el.value; persistAll(); }
+        else if (el.dataset.sk) { const idx = el.closest('[data-sidx]').dataset.sidx; (d.s[idx] ??= {})[el.dataset.sk] = el.value; persistAll(); renderAll(); }
+        else if (el.id === 'minTextEl') { d.min = el.value; persistAll(); }
+      });
+      document.addEventListener('change', e => {
+        const el = e.target, d = getDay();
+        if (el.dataset.tdone !== undefined) { d['d' + el.dataset.tdone] = el.checked; persistAll(); renderAll(); }
+        else if (el.id === 'minOkEl') { d.minOk = el.checked; persistAll(); }
+      });
+
+      $$('.sfilter-btn').forEach(b => b.addEventListener('click', () => { currentSlotFilter = b.dataset.sfilter; $$('.sfilter-btn').forEach(x => x.className = x === b ? 'sfilter-btn px-2.5 py-1 rounded-lg font-bold bg-white dark:bg-navy-800 text-navy-900 dark:text-white' : 'sfilter-btn px-2.5 py-1 rounded-lg font-semibold text-slate-500'); renderSlots(); }));
+      $$('.pbtn').forEach(b => b.addEventListener('click', () => { currentPeriod = Number(b.dataset.period); $$('.pbtn').forEach(x => x.className = x === b ? 'pbtn px-3 py-1 rounded-lg font-bold bg-white dark:bg-navy-800 text-navy-900 dark:text-white' : 'pbtn px-3 py-1 rounded-lg font-semibold text-slate-500'); renderCharts(); renderTable(); }));
+      $('#calPrev').addEventListener('click', () => { calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } renderCalendar(); });
+      $('#calNext').addEventListener('click', () => { calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } renderCalendar(); });
+      $('#calGrid').addEventListener('click', e => { const b = e.target.closest('[data-cdate]'); if (b) { currentDate = b.dataset.cdate; renderAll(); } });
+
+      $$('[data-close]').forEach(b => b.addEventListener('click', () => closeModal(b.dataset.close)));
+      $('#openCreateGrpBtn').addEventListener('click', () => currentUser ? openModal('createGrpModal') : showToast('سجّل الدخول أولاً لإنشاء مجموعة.'));
+      $('#openJoinGrpBtn').addEventListener('click', () => currentUser ? openModal('joinGrpModal') : showToast('سجّل الدخول أولاً للانضمام لمجموعة.'));
+
+      $('#createGrpForm').addEventListener('submit', async e => {
+        e.preventDefault(); if (!currentUser || !db) return;
+        const code = 'NBD-' + Math.floor(1000 + Math.random() * 9000), s = summarizeDay(getDay());
+        try {
+          await setDoc(doc(db, 'groups', code), {
+            name: $('#newGrpName').value.trim(), ownerId: currentUser.uid, memberIds: [currentUser.uid],
+            members: { [currentUser.uid]: { name: state.profile.name, avatar: state.profile.avatar, goalText: $('#newGrpGoal').value.trim(), goalHours: Number(state.profile.goalHours) || 4, focusHours: s.focus, tasksPct: s.pct, cheers: 0 } },
+            feed: [{ author: state.profile.name, text: `أنشأ المجموعة! كود الدعوة: ${code}` }], createdAt: Date.now()
+          });
+          state.activeGroupId = code; closeModal('createGrpModal'); $('#createGrpForm').reset(); showToast(`تم إنشاء المجموعة! كود الدعوة: ${code}`);
+        } catch (err) { showToast('تعذر إنشاء المجموعة — تأكد من قواعد Firestore.'); }
+      });
+
+      $('#joinGrpForm').addEventListener('submit', async e => {
+        e.preventDefault(); if (!currentUser || !db) return;
+        const code = $('#joinGrpCode').value.trim().toUpperCase(), ref = doc(db, 'groups', code);
+        try {
+          const snap = await getDoc(ref);
+          if (!snap.exists()) return showToast('لا توجد مجموعة بهذا الكود.');
+          const s = summarizeDay(getDay());
+          await updateDoc(ref, {
+            memberIds: arrayUnion(currentUser.uid),
+            [`members.${currentUser.uid}`]: { name: state.profile.name, avatar: state.profile.avatar, goalText: $('#joinGrpGoal').value.trim(), goalHours: Number(state.profile.goalHours) || 4, focusHours: s.focus, tasksPct: s.pct, cheers: 0 },
+            feed: arrayUnion({ author: state.profile.name, text: 'انضم للمجموعة! بالتوفيق لنا جميعاً 🚀' })
+          });
+          state.activeGroupId = code; closeModal('joinGrpModal'); $('#joinGrpForm').reset(); showToast('تم الانضمام للمجموعة بنجاح!');
+        } catch (err) { showToast('تعذر الانضمام — تأكد من الكود وقواعد Firestore.'); }
+      });
+
+      $('#groupTabsBar').addEventListener('click', e => { const b = e.target.closest('[data-selgrp]'); if (b) { state.activeGroupId = b.dataset.selgrp; renderGroups(); } });
+      $('#groupContentArea').addEventListener('click', async e => {
+        const grp = state.groups.find(g => g.id === state.activeGroupId); if (!grp || !db || !currentUser) return;
+        if (e.target.id === 'copyCodeBtn') { navigator.clipboard?.writeText(grp.id); showToast('تم نسخ الكود: ' + grp.id); }
+        else if (e.target.id === 'saveMyGrpGoalBtn') { const txt = $('#myGrpGoalInput')?.value.trim(); if (txt) { await updateDoc(doc(db, 'groups', grp.id), { [`members.${currentUser.uid}.goalText`]: txt }); showToast('تم تحديث هدفك!'); } }
+        else if (e.target.id === 'leaveGrpBtn') {
+          const rem = (grp.memberIds || []).filter(id => id !== currentUser.uid);
+          if (rem.length === 0) await deleteDoc(doc(db, 'groups', grp.id));
+          else await updateDoc(doc(db, 'groups', grp.id), { memberIds: arrayRemove(currentUser.uid) });
+          showToast('تمت مغادرة المجموعة.');
+        } else if (e.target.closest('[data-cheeruid]')) {
+          const uid = e.target.closest('[data-cheeruid]').dataset.cheeruid;
+          await updateDoc(doc(db, 'groups', grp.id), { [`members.${uid}.cheers`]: (grp.members?.[uid]?.cheers || 0) + 1 });
+          showToast('تم إرسال تشجيع 👏');
+        }
+      });
+      $('#groupContentArea').addEventListener('submit', async e => {
+        if (e.target.id !== 'grpChatForm') return; e.preventDefault();
+        const grp = state.groups.find(g => g.id === state.activeGroupId), inp = $('#grpChatInput');
+        if (!grp || !inp?.value.trim() || !db) return;
+        await updateDoc(doc(db, 'groups', grp.id), { feed: arrayUnion({ author: state.profile.name, text: inp.value.trim(), at: Date.now() }) });
+        inp.value = '';
+      });
+
+      $('#saveProfileBtn').addEventListener('click', () => { state.profile = { name: $('#profName').value.trim() || 'طالب', avatar: $('#profAvatar').value, goalHours: Number($('#profGoal').value) || 4 }; persistAll(); renderAll(); showToast('تم حفظ بياناتك!'); });
+      $('#quickSaveHtmlTop').addEventListener('click', downloadSelfHtml);
+      $('#downloadHtmlBtn').addEventListener('click', downloadSelfHtml);
+      $('#linkHtmlFileBtn').addEventListener('click', linkHtmlFile);
+      $('#exportJsonBtn').addEventListener('click', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ profile: state.profile, days: state.days }, null, 2)], { type: 'application/json' })); a.download = `nabd-backup-${currentDate}.json`; a.click(); });
+      $('#importJsonInput').addEventListener('change', async e => { try { const p = JSON.parse(await e.target.files[0].text()); if (p.days) state.days = Object.assign({}, state.days, p.days); else Object.assign(state.days, p); persistAll(); renderAll(); showToast('تم استرجاع النسخة الاحتياطية!'); } catch (err) { showToast('ملف JSON غير صالح.'); } });
+      $('#exportReportBtn').addEventListener('click', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([`<!doctype html><html dir="rtl" lang="ar"><meta charset="utf-8"><style>body{font-family:Tahoma;padding:20px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:8px;text-align:right}</style><body><h1>تقرير نبض يومك — ${esc(state.profile.name)}</h1>${$('#summaryTable').outerHTML}</body></html>`], { type: 'text/html' })); a.download = `تقرير-نبض-يومك-${currentDate}.html`; a.click(); });
+    }
+
+    loadLocalData(); wireEvents(); if (window.lucide) lucide.createIcons();
+    if (auth) {
+      onAuthStateChanged(auth, async user => {
+        currentUser = user;
+        if (user) { isOfflineMode = false; if (user.displayName) state.profile.name = user.displayName; await loadUserFromFirestore(user.uid); subscribeToUserGroups(user.uid); enterApp(); }
+        else if (!isOfflineMode) showAuthScreen();
+      });
+    } else showAuthScreen();
+  </script>
+</body>
+</html>
