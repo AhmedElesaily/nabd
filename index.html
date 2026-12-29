@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>نبض يومك — متتبع الوقت والتركيز ومجموعات المذاكرة</title>
-  <meta name="description" content="نبض يومك: تطبيق عربي مجاني لتنظيم يومك الدراسي، مؤقت بومودورو مع 12 صوت تركيز هادئ، تقارير شاملة، مدينة تبنيها بإنجازك، ومجموعات مذاكرة لايف مع أصحابك." />
+  <meta name="description" content="نبض يومك: تطبيق عربي مجاني لتنظيم يومك الدراسي، مؤقت بومودورو مع 12 صوت تركيز هادئ، تقارير شاملة، المدينة الطبية 2.5D، ومجموعات مذاكرة لايف مع أصحابك." />
   <meta name="theme-color" content="#45AAB8" />
   <meta property="og:title" content="نبض يومك — متتبع الوقت والتركيز" />
-  <meta property="og:description" content="نظّم يومك الدراسي، ابنِ مدينتك بنقاط إنجازك، وذاكر لايف في مجموعات مع أصحابك." />
+  <meta property="og:description" content="نظّم يومك الدراسي، ابنِ مدينتك الطبية بنقاط إنجازك، وذاكر لايف في مجموعات مع أصحابك." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://nabd-taupe.vercel.app/" />
   <meta property="og:image" content="https://nabd-taupe.vercel.app/og-image.png" />
@@ -73,6 +73,7 @@
     }
     button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
     button { cursor: pointer; border: none; background: none; }
+    a { text-decoration: none; color: inherit; }
 
     .hidden { display: none !important; }
     .flex { display: flex; }
@@ -249,20 +250,6 @@
     .chart-box { position: relative; width: 100%; height: 220px; }
     .chart-box canvas { width: 100%; height: 100%; display: block; }
 
-    /* City Map */
-    .city-map-wrap {
-      width: 100%; border-radius: 18px; overflow: hidden;
-      border: 1px solid var(--border); background: linear-gradient(180deg, #CFEAF4 0%, #E7F5EE 62%, #CDE7D4 100%);
-    }
-    [data-theme="dark"] .city-map-wrap {
-      background: linear-gradient(180deg, #102438 0%, #16324A 62%, #1B3B3A 100%);
-    }
-    .city-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-    .bldg-card {
-      background: var(--bg); border: 1px solid var(--border); border-radius: 15px;
-      padding: 12px; display: flex; flex-direction: column; gap: 6px;
-    }
-
     /* Groups & Chat */
     .group-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .member-card {
@@ -360,7 +347,7 @@
       .sidebar { display: none; }
       .main-area { padding: 14px 12px 115px; }
       .kpi-grid, .day-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .charts-grid, .group-grid, .city-grid { grid-template-columns: 1fr; }
+      .charts-grid, .group-grid { grid-template-columns: 1fr; }
       .slot-row { grid-template-columns: 68px 1fr; gap: 6px; }
       .pomo-dock { left: 12px; bottom: 78px; }
       .bottom-nav {
@@ -369,7 +356,7 @@
         background: var(--surface); border-top: 1px solid var(--border);
         padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); z-index: 800;
       }
-      .bottom-nav button {
+      .bottom-nav button, .bottom-nav a {
         display: flex; flex-direction: column; align-items: center; gap: 2px;
         padding: 6px 2px; border-radius: 10px; font-size: 10.5px; font-weight: 700; color: var(--muted);
       }
@@ -420,7 +407,7 @@
         <div class="text-xs muted" style="line-height:1.7; margin-bottom:10px;">
           <strong>نبض يومك بيعمل إيه؟</strong><br />
           • سجل مذاكرتك ومهامك ساعة بساعة ونزّل تقارير يومية وشهرية وسنوية.<br />
-          • اجمع عملات من إنجازك وابنِ وطوّر مدينتك الخاصة وارفع مستواك.<br />
+          • اجمع نقاط من إنجازك وابنِ مدينتك الطبية 2.5D على جزر عائمة.<br />
           • ذاكر لايف مع أصحابك في مجموعات وخد ضعف النقاط على كل مهمة!
         </div>
         <button id="continueOfflineBtn" type="button" class="btn btn-soft w-full">المتابعة بدون حساب</button>
@@ -441,7 +428,7 @@
 
       <button class="nav-btn active" data-tab="today"><span data-icon="sun"></span> اليوم</button>
       <button class="nav-btn" data-tab="stats"><span data-icon="chart"></span> الإحصائيات والتقارير</button>
-      <button class="nav-btn" data-tab="city"><span data-icon="city"></span> مدينتي</button>
+      <a class="nav-btn" href="./medical-city.html"><span data-icon="city"></span> المدينة الطبية</a>
       <button class="nav-btn" data-tab="groups"><span data-icon="users"></span> المجموعات</button>
       <button class="nav-btn" data-tab="account"><span data-icon="user"></span> الحساب</button>
 
@@ -456,12 +443,12 @@
           <div id="headerAvatar" class="avatar-box" style="width:42px; height:42px;"></div>
           <div>
             <h1 class="topbar-title" id="pageTitle">نبض اليوم</h1>
-            <div class="text-xs muted" id="pageSub">نظم وقتك وابنِ مدينتك خطوة بخطوة</div>
+            <div class="text-xs muted" id="pageSub">نظم وقتك وابنِ مدينتك الطبية خطوة بخطوة</div>
           </div>
         </div>
         <div class="flex items-center gap-1 wrap">
           <span id="levelBadge" class="pill-badge level">⭐ Lv. 1</span>
-          <span id="coinsBadge" class="pill-badge coins">🪙 0</span>
+          <a href="./medical-city.html" id="coinsBadge" class="pill-badge coins" title="افتح المدينة الطبية">🪙 0</a>
           <span id="streakBadge" class="pill-badge streak" title="سلسلة الالتزام">🔥 0</span>
           <span id="syncBadge" class="pill-badge sync-off">محلي</span>
           <button id="themeToggleTop" class="btn btn-soft btn-icon" type="button" title="تبديل المظهر"><span data-icon="moon"></span></button>
@@ -620,7 +607,6 @@
           </div>
         </div>
 
-        <!-- Comprehensive Report Export Card -->
         <div class="card">
           <div class="card-head">
             <h2 class="card-title"><span data-icon="chart"></span> تنزيل تقرير مفصّل (سجل الساعات + وقفة آخر اليوم)</h2>
@@ -688,48 +674,7 @@
         </div>
       </section>
 
-      <!-- TAB 3: MY CITY (GAMIFICATION) -->
-      <section id="tab-city" class="hidden">
-        <div class="kpi-grid">
-          <div class="kpi-card blue">
-            <span class="kpi-label">مستوى مدينتك</span>
-            <span class="kpi-val" id="cityLevelVal">Lv. 1</span>
-            <span class="kpi-sub" id="cityNextLvSub">طور مبنيين للوصول لمستوى أعلى</span>
-          </div>
-          <div class="kpi-card teal">
-            <span class="kpi-label">رصيد العملات</span>
-            <span class="kpi-val" id="cityCoinsVal">0 🪙</span>
-            <span class="kpi-sub">متاح للبناء والتطوير</span>
-          </div>
-          <div class="kpi-card amber">
-            <span class="kpi-label">إجمالي التطويرات</span>
-            <span class="kpi-val" id="cityUpgradesVal">0/30</span>
-            <span class="kpi-sub">6 معالم × 5 مستويات</span>
-          </div>
-          <div class="kpi-card rose">
-            <span class="kpi-label">مضاعفة النقاط</span>
-            <span class="kpi-val" style="font-size:17px;">2× في المجموعة</span>
-            <span class="kpi-sub">40 🪙 مع أصحابك بدلاً من 20 🪙</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-head">
-            <h2 class="card-title"><span data-icon="city"></span> خريطة مدينتك التفاعلية</h2>
-            <span class="text-xs muted">كل ما تنجز مهام وتطوّر المباني، مدينتك تكبر ومستواك يعلى</span>
-          </div>
-          <div id="cityMapContainer" class="city-map-wrap"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-head">
-            <h2 class="card-title">تطوير مباني المدينة</h2>
-          </div>
-          <div id="cityBuildingsGrid" class="city-grid"></div>
-        </div>
-      </section>
-
-      <!-- TAB 4: GROUPS -->
+      <!-- TAB 3: GROUPS -->
       <section id="tab-groups" class="hidden">
         <div id="groupsOfflineNotice" class="card hidden">
           <h2 class="card-title mb-2">مجموعات المذاكرة تحتاج حساب</h2>
@@ -784,7 +729,6 @@
 
             <div id="grpBonusBanner" class="info-banner"></div>
 
-            <!-- Add Goal -->
             <div class="card">
               <div class="card-head"><h2 class="card-title">أضف هدفك في الجلسة</h2></div>
               <div class="flex gap-2 wrap">
@@ -795,7 +739,6 @@
               </div>
             </div>
 
-            <!-- Members -->
             <div class="card">
               <div class="card-head">
                 <h2 class="card-title">أعضاء المجموعة وتقدمهم لايف</h2>
@@ -804,7 +747,6 @@
               <div id="grpMembersWrap" class="group-grid"></div>
             </div>
 
-            <!-- Live Group Chat & Session Archive -->
             <div class="group-grid">
               <div class="card" style="margin-bottom:0;">
                 <h2 class="card-title mb-2">💬 شات المجموعة والتحديثات</h2>
@@ -823,7 +765,7 @@
         </div>
       </section>
 
-      <!-- TAB 5: ACCOUNT -->
+      <!-- TAB 4: ACCOUNT -->
       <section id="tab-account" class="hidden">
         <div class="card">
           <div class="card-head">
@@ -868,7 +810,7 @@
 
         <div id="dangerZoneCard" class="card hidden" style="border-color:rgba(223,93,125,0.45);">
           <h2 class="card-title mb-2" style="color:var(--rose);">منطقة الخطر</h2>
-          <p class="text-xs muted mb-2">مسح حسابك بيحذف كل بياناتك السحابية ومدينتك وعضوياتك في المجموعات نهائياً ولا يمكن استرجاعها.</p>
+          <p class="text-xs muted mb-2">مسح حسابك بيحذف كل بياناتك السحابية وعضوياتك في المجموعات نهائياً ولا يمكن استرجاعها.</p>
           <button id="openDeleteAccBtn" class="btn btn-danger-soft btn-sm" type="button">امسح حسابي وبياناتي</button>
         </div>
       </section>
@@ -879,7 +821,7 @@
   <nav id="bottomNav" class="bottom-nav hidden">
     <button class="active" data-tab="today"><span data-icon="sun"></span><span>اليوم</span></button>
     <button data-tab="stats"><span data-icon="chart"></span><span>الإحصائيات</span></button>
-    <button data-tab="city"><span data-icon="city"></span><span>مدينتي</span></button>
+    <a href="./medical-city.html"><span data-icon="city"></span><span>المدينة</span></a>
     <button data-tab="groups"><span data-icon="users"></span><span>المجموعات</span></button>
     <button data-tab="account"><span data-icon="user"></span><span>الحساب</span></button>
   </nav>
@@ -943,7 +885,6 @@
       onSnapshot, collection, query, where, arrayUnion, arrayRemove
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    /* ===================== 1. CONFIG & CONSTANTS ===================== */
     const firebaseConfig = {
       apiKey: "AIzaSyDkj7tkQcLTVsT8N9NwVfWqrdfifX9npBA",
       authDomain: "nabd-92d6e.firebaseapp.com",
@@ -974,7 +915,6 @@
 
     const CATEGORIES = ["", "مذاكرة", "محاضرة", "راحة", "تشتت", "نوم"];
 
-    /* 6 Custom Transparent SVG Avatars matching the NanoBanana designs */
     const AVATAR_LIST = [
       { id: "av_tech", name: "المبرمج" },
       { id: "av_scholar", name: "المجتهدة" },
@@ -994,11 +934,8 @@
     };
 
     function renderAvatarHtml(avId, size = 40) {
-      if (AVATAR_SVGS[avId]) {
-        return `<span class="avatar-box" style="width:${size}px;height:${size}px;">${AVATAR_SVGS[avId]}</span>`;
-      }
-      const fallback = avId || "🎯";
-      return `<span class="avatar-box" style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.55)}px;">${escapeHtml(fallback)}</span>`;
+      if (AVATAR_SVGS[avId]) return `<span class="avatar-box" style="width:${size}px;height:${size}px;">${AVATAR_SVGS[avId]}</span>`;
+      return `<span class="avatar-box" style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.55)}px;">${escapeHtml(avId || "🎯")}</span>`;
     }
 
     const ICONS = {
@@ -1015,55 +952,22 @@
       maximize: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>'
     };
 
-    const CITY_BUILDINGS = [
-      { id: "park", name: "حديقة الهدوء", icon: "🌿", baseCost: 35, desc: "مساحة خضراء تنعش مدينتك" },
-      { id: "library", name: "المكتبة المركزية", icon: "📚", baseCost: 40, desc: "قلب المعرفة والمذاكرة" },
-      { id: "tower", name: "برج التركيز", icon: "🏢", baseCost: 60, desc: "برج عالي يضيء مع كل إنجاز" },
-      { id: "lab", name: "معمل الابتكار", icon: "🔬", baseCost: 75, desc: "مركز التجارب والأفكار" },
-      { id: "observatory", name: "المرصد الفلكي", icon: "🔭", baseCost: 90, desc: "قبة زجاجية تطل على النجوم" },
-      { id: "citadel", name: "قصر الإنجاز", icon: "🏰", baseCost: 120, desc: "تاج مدينتك ورمز التزامك" }
-    ];
-
-    /* ===================== 2. FIREBASE INIT ===================== */
     let app = null, auth = null, db = null, firebaseReady = false;
-    try {
-      app = initializeApp(firebaseConfig);
-      auth = getAuth(app);
-      db = getFirestore(app);
-      firebaseReady = true;
-    } catch { firebaseReady = false; }
+    try { app = initializeApp(firebaseConfig); auth = getAuth(app); db = getFirestore(app); firebaseReady = true; } catch { firebaseReady = false; }
 
-    /* ===================== 3. STATE ===================== */
-    let currentUser = null;
-    let activeTab = "today";
-    let saveCloudTimer = null;
-    let lastLocalWriteAt = 0;
-    let unsubUserDoc = null;
-    let unsubGroupsList = null;
-    let unsubActiveGroup = null;
-    let userGroups = [];
-    let activeGroupId = null;
-    let activeGroupData = null;
-    let sessionClockInterval = null;
-    let linkedFileHandle = null;
+    let currentUser = null, activeTab = "today", saveCloudTimer = null, lastLocalWriteAt = 0;
+    let unsubUserDoc = null, unsubGroupsList = null, unsubActiveGroup = null;
+    let userGroups = [], activeGroupId = null, activeGroupData = null, sessionClockInterval = null, linkedFileHandle = null;
 
     function getLogicalDateStr(offsetDays = 0) {
       const d = new Date(Date.now() - 3 * 3600 * 1000 + offsetDays * 86400 * 1000);
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
-    function defaultCity() {
-      return {
-        coins: 0,
-        totalEarned: 0,
-        buildings: { park: 0, library: 0, tower: 0, lab: 0, observatory: 0, citadel: 0 }
-      };
-    }
-
     function defaultState() {
       return {
         profile: { name: "طالب مجتهد", avatar: "av_tech", goalHours: 6, level: 1, coins: 0 },
-        city: defaultCity(),
+        city: { coins: 0, totalEarned: 0 },
         days: {},
         updatedAt: 0
       };
@@ -1081,8 +985,7 @@
         taskMeta: { 0: { startTime: "09:00", duration: 45 }, 1: { startTime: "14:00", duration: 45 }, 2: { startTime: "18:00", duration: 45 } },
         d0: false, d1: false, d2: false,
         min: "", minOk: false, minRewarded: false,
-        best: "", cause: "", fix: "",
-        s
+        best: "", cause: "", fix: "", s
       };
     }
 
@@ -1096,85 +999,64 @@
         if (typeof d["d" + i] !== "boolean") d["d" + i] = !!d["d" + i];
       }
       if (!d.s || typeof d.s !== "object") d.s = {};
-      for (let i = 0; i < 14; i++) {
-        if (!d.s[i]) d.s[i] = { a: "", c: "", f: 0, m: "", x: "" };
-      }
+      for (let i = 0; i < 14; i++) if (!d.s[i]) d.s[i] = { a: "", c: "", f: 0, m: "", x: "" };
       return d;
     }
 
-    function ensureCity() {
-      if (!state.city || typeof state.city !== "object") state.city = defaultCity();
-      if (!state.city.buildings) state.city.buildings = defaultCity().buildings;
-      CITY_BUILDINGS.forEach(b => {
-        if (typeof state.city.buildings[b.id] !== "number") state.city.buildings[b.id] = 0;
-      });
+    function ensurePoints() {
+      if (!state.city || typeof state.city !== "object") state.city = { coins: 0, totalEarned: 0 };
       if (typeof state.city.coins !== "number") state.city.coins = 0;
       if (typeof state.city.totalEarned !== "number") state.city.totalEarned = state.city.coins;
-      const totalUpgrades = Object.values(state.city.buildings).reduce((a, v) => a + (Number(v) || 0), 0);
-      const level = 1 + Math.floor(totalUpgrades / 2);
+      const level = 1 + Math.floor(state.city.totalEarned / 200);
       state.profile.level = level;
-      state.profile.coins = state.city.coins;
-      return { totalUpgrades, level };
+      state.profile.coins = state.city.totalEarned;
+      return { level, totalEarned: state.city.totalEarned };
     }
 
-    /* ===================== 4. HELPERS & UI ===================== */
-    function $(id) { return document.getElementById(id); }
+    const $ = id => document.getElementById(id);
 
     function showToast(msg, type = "") {
-      const wrap = $("toastWrap");
       const el = document.createElement("div");
-      el.className = "toast " + type;
-      el.textContent = msg;
-      wrap.appendChild(el);
+      el.className = "toast " + type; el.textContent = msg;
+      $("toastWrap").appendChild(el);
       setTimeout(() => { el.style.opacity = "0"; el.style.transition = "opacity 0.25s"; }, 2900);
       setTimeout(() => el.remove(), 3200);
     }
 
     function friendlyError(err) {
-      const code = err?.code || "";
-      if (code.includes("wrong-password") || code.includes("invalid-credential")) return "البريد أو كلمة المرور غير صحيحة.";
-      if (code.includes("user-not-found")) return "لم نجد حساباً بهذا البريد.";
-      if (code.includes("email-already-in-use")) return "هذا البريد مسجل بالفعل، جرّب تسجيل الدخول.";
-      if (code.includes("weak-password")) return "كلمة المرور قصيرة، اكتب 6 أحرف على الأقل.";
-      if (code.includes("invalid-email")) return "تأكد من كتابة البريد الإلكتروني بشكل صحيح.";
-      if (code.includes("network-request-failed")) return "تأكد من اتصالك بالإنترنت وحاول تاني.";
-      if (code.includes("permission-denied")) return "لا توجد صلاحية حالياً، جرّب إعادة تسجيل الدخول.";
+      const c = err?.code || "";
+      if (c.includes("wrong-password") || c.includes("invalid-credential")) return "البريد أو كلمة المرور غير صحيحة.";
+      if (c.includes("user-not-found")) return "لم نجد حساباً بهذا البريد.";
+      if (c.includes("email-already-in-use")) return "هذا البريد مسجل بالفعل، جرّب تسجيل الدخول.";
+      if (c.includes("weak-password")) return "كلمة المرور قصيرة، اكتب 6 أحرف على الأقل.";
+      if (c.includes("invalid-email")) return "تأكد من كتابة البريد الإلكتروني بشكل صحيح.";
+      if (c.includes("network-request-failed")) return "تأكد من اتصالك بالإنترنت وحاول تاني.";
       return "حصلت مشكلة مؤقتة، جرّب تاني بعد لحظات.";
     }
 
-    function escapeHtml(str) {
-      return String(str ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-    }
-
+    function escapeHtml(str) { return String(str ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
     function renderIcons() {
-      $("authLogoIcon").innerHTML = ICONS.pulse;
-      $("sideLogoIcon").innerHTML = ICONS.pulse;
-      document.querySelectorAll("[data-icon]").forEach(el => {
-        const key = el.getAttribute("data-icon");
-        if (ICONS[key]) el.innerHTML = ICONS[key];
-      });
+      $("authLogoIcon").innerHTML = ICONS.pulse; $("sideLogoIcon").innerHTML = ICONS.pulse;
+      document.querySelectorAll("[data-icon]").forEach(el => { const k = el.getAttribute("data-icon"); if (ICONS[k]) el.innerHTML = ICONS[k]; });
     }
-
     function openModal(html) { $("modalBox").innerHTML = html; $("modalBackdrop").classList.remove("hidden"); }
     function closeModal() { $("modalBackdrop").classList.add("hidden"); $("modalBox").innerHTML = ""; }
     $("modalBackdrop").addEventListener("click", e => { if (e.target === $("modalBackdrop")) closeModal(); });
 
-    /* ===================== 5. COINS, LEVEL & GROUP SYNC ===================== */
     function awardCoins(amount, reasonText) {
-      ensureCity();
+      ensurePoints();
       state.city.coins += amount;
       state.city.totalEarned += amount;
-      ensureCity();
+      ensurePoints();
       markDirtyAndSave(true);
       syncMyStatsToAllGroups();
       updateHeaderBadges();
-      if (activeTab === "city") renderCity();
       if (reasonText) showToast(reasonText, "ok");
     }
 
     async function syncMyStatsToAllGroups() {
       if (!currentUser || !firebaseReady || !userGroups.length) return;
-      const { level } = ensureCity();
+      const { level, totalEarned } = ensurePoints();
       const uid = currentUser.uid;
       for (const g of userGroups) {
         if (!g.memberIds?.includes(uid)) continue;
@@ -1182,87 +1064,60 @@
           [`members.${uid}.name`]: state.profile.name || "عضو",
           [`members.${uid}.avatar`]: state.profile.avatar || "av_tech",
           [`members.${uid}.level`]: level,
-          [`members.${uid}.coins`]: state.city.coins
+          [`members.${uid}.coins`]: totalEarned
         }).catch(() => {});
       }
     }
 
     function updateHeaderBadges() {
-      const { level } = ensureCity();
+      const { level, totalEarned } = ensurePoints();
       const streak = computeStreak();
       $("levelBadge").textContent = `⭐ Lv. ${level}`;
-      $("coinsBadge").textContent = `🪙 ${state.city.coins}`;
+      $("coinsBadge").textContent = `🪙 ${totalEarned}`;
       $("streakBadge").textContent = `🔥 ${streak.current}`;
       $("headerAvatar").innerHTML = AVATAR_SVGS[state.profile.avatar] || AVATAR_SVGS.av_tech;
     }
 
-    /* ===================== 6. PERSISTENCE (LOCAL + INSTANT CLOUD) ===================== */
     function loadLocalState() {
       try {
-        const embedded = $("nabd-embedded-data")?.textContent?.trim();
-        if (embedded && embedded !== "{}") {
-          const parsedEmb = JSON.parse(embedded);
-          if (parsedEmb && parsedEmb.days) state = { ...defaultState(), ...parsedEmb };
-        }
+        const emb = $("nabd-embedded-data")?.textContent?.trim();
+        if (emb && emb !== "{}") { const p = JSON.parse(emb); if (p && p.days) state = { ...defaultState(), ...p }; }
       } catch {}
       try {
         const raw = localStorage.getItem(LS_DATA);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && (parsed.updatedAt || 0) >= (state.updatedAt || 0)) {
-            state = { ...defaultState(), ...parsed };
-          }
-        }
+        if (raw) { const p = JSON.parse(raw); if (p && (p.updatedAt || 0) >= (state.updatedAt || 0)) state = { ...defaultState(), ...p }; }
       } catch {}
-      ensureCity();
+      ensurePoints();
       seedFirstRunIfEmpty();
     }
 
     function seedFirstRunIfEmpty() {
       if (Object.keys(state.days || {}).length === 0 && !localStorage.getItem(LS_SEEDED)) {
-        const today = getLogicalDateStr(0);
-        const d = emptyDay();
+        const today = getLogicalDateStr(0), d = emptyDay();
         d.t = ["مراجعة المحاضرة الأولى", "حل 15 سؤال تطبيق", "تلخيص أهم النقاط"];
         d.taskMeta = { 0: { startTime: "09:00", duration: 45 }, 1: { startTime: "14:00", duration: 45 }, 2: { startTime: "18:00", duration: 30 } };
-        d.d0 = true; d.r0 = true;
-        d.min = "مذاكرة ساعة واحدة بتركيز";
-        d.minOk = true; d.minRewarded = true;
+        d.d0 = true; d.r0 = true; d.min = "مذاكرة ساعة واحدة بتركيز"; d.minOk = true; d.minRewarded = true;
         d.s[3] = { a: "مراجعة المحاضرة الأولى (مثال)", c: "مذاكرة", f: 4, m: "", x: "" };
         d.s[4] = { a: "حل تمارين (مثال)", c: "مذاكرة", f: 5, m: "", x: "" };
         d.s[5] = { a: "استراحة وقهوة", c: "راحة", f: 3, m: "", x: "" };
         state.days[today] = d;
-        state.city.coins = 35;
-        state.city.totalEarned = 35;
-        state.updatedAt = Date.now();
-        localStorage.setItem(LS_SEEDED, "demo");
-        saveLocal();
+        state.city.coins = 35; state.city.totalEarned = 35; state.updatedAt = Date.now();
+        localStorage.setItem(LS_SEEDED, "demo"); saveLocal();
       }
       if (localStorage.getItem(LS_SEEDED) === "demo") $("seedBanner").classList.remove("hidden");
     }
 
-    function saveLocal() {
-      try { localStorage.setItem(LS_DATA, JSON.stringify(state)); } catch {}
-      if (linkedFileHandle) autoWriteLinkedHtml();
-    }
-
-    function setSectionSaveHint(text) {
-      if ($("slotsSaveHint")) $("slotsSaveHint").textContent = text;
-      if ($("refSaveHint")) $("refSaveHint").textContent = text;
-    }
+    function saveLocal() { try { localStorage.setItem(LS_DATA, JSON.stringify(state)); } catch {} if (linkedFileHandle) autoWriteLinkedHtml(); }
+    function setSectionSaveHint(text) { if ($("slotsSaveHint")) $("slotsSaveHint").textContent = text; if ($("refSaveHint")) $("refSaveHint").textContent = text; }
 
     function markDirtyAndSave(immediateCloud = false) {
-      ensureCity();
-      state.updatedAt = Date.now();
-      lastLocalWriteAt = state.updatedAt;
-      saveLocal();
-      setSectionSaveHint("محفوظ محلياً...");
+      ensurePoints(); state.updatedAt = Date.now(); lastLocalWriteAt = state.updatedAt;
+      saveLocal(); setSectionSaveHint("محفوظ محلياً...");
       if (currentUser && firebaseReady) {
         clearTimeout(saveCloudTimer);
         if (immediateCloud) flushCloudSaveNow();
         else saveCloudTimer = setTimeout(flushCloudSaveNow, 450);
-      } else {
-        setSectionSaveHint("تم الحفظ تلقائياً ✓");
-      }
+      } else setSectionSaveHint("تم الحفظ تلقائياً ✓");
     }
 
     async function flushCloudSaveNow() {
@@ -1270,27 +1125,17 @@
       try {
         $("syncBadge").textContent = "جاري الحفظ...";
         await setDoc(doc(db, "users", currentUser.uid), {
-          profile: state.profile,
-          city: state.city,
-          days: state.days,
-          updatedAt: state.updatedAt || Date.now()
+          profile: state.profile, city: state.city, days: state.days, updatedAt: state.updatedAt || Date.now()
         }, { merge: true });
-        $("syncBadge").textContent = "متزامن ✓";
-        $("syncBadge").className = "pill-badge sync-ok";
+        $("syncBadge").textContent = "متزامن ✓"; $("syncBadge").className = "pill-badge sync-ok";
         setSectionSaveHint("تم الحفظ تلقائياً ✓");
       } catch {
-        $("syncBadge").textContent = "محفوظ محلياً";
-        $("syncBadge").className = "pill-badge sync-off";
+        $("syncBadge").textContent = "محفوظ محلياً"; $("syncBadge").className = "pill-badge sync-off";
         setSectionSaveHint("محفوظ على جهازك ✓");
       }
     }
 
-    window.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "hidden") {
-        saveLocal();
-        if (currentUser && firebaseReady) flushCloudSaveNow();
-      }
-    });
+    window.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") { saveLocal(); if (currentUser && firebaseReady) flushCloudSaveNow(); } });
     window.addEventListener("pagehide", () => { saveLocal(); });
 
     async function syncUserFromCloudAndSubscribe(uid) {
@@ -1299,27 +1144,20 @@
       try {
         const snap = await getDoc(userRef);
         if (snap.exists()) {
-          const remote = snap.data();
-          const remoteTs = remote.updatedAt || 0;
-          const localTs = state.updatedAt || 0;
+          const remote = snap.data(), remoteTs = remote.updatedAt || 0, localTs = state.updatedAt || 0;
           if (localTs > remoteTs && Object.keys(state.days || {}).length > 0) {
             state.profile = { ...state.profile, ...(remote.profile || {}) };
-            if (remote.city) state.city = { ...defaultCity(), ...remote.city, ...(state.city || {}) };
+            if (remote.city) state.city = { ...remote.city, ...(state.city || {}) };
             state.days = { ...(remote.days || {}), ...(state.days || {}) };
-            saveLocal();
-            await flushCloudSaveNow();
+            saveLocal(); await flushCloudSaveNow();
           } else {
             if (remote.profile) state.profile = { ...state.profile, ...remote.profile };
-            if (remote.city) state.city = { ...defaultCity(), ...remote.city };
+            if (remote.city) state.city = { ...state.city, ...remote.city };
             if (remote.days && Object.keys(remote.days).length > 0) state.days = { ...(state.days || {}), ...remote.days };
-            state.updatedAt = Math.max(remoteTs, localTs);
-            ensureCity();
-            saveLocal();
+            state.updatedAt = Math.max(remoteTs, localTs); ensurePoints(); saveLocal();
           }
           if (remote.activePomo) applyRemotePomoState(remote.activePomo);
-        } else {
-          await flushCloudSaveNow();
-        }
+        } else await flushCloudSaveNow();
       } catch (e) { showToast(friendlyError(e), "err"); }
 
       if (unsubUserDoc) unsubUserDoc();
@@ -1332,27 +1170,21 @@
         if (Date.now() - lastLocalWriteAt < 4000 && remoteTs <= lastLocalWriteAt) return;
         if (remoteTs > (state.updatedAt || 0)) {
           if (remote.profile) state.profile = { ...state.profile, ...remote.profile };
-          if (remote.city) state.city = { ...defaultCity(), ...remote.city };
+          if (remote.city) state.city = { ...state.city, ...remote.city };
           if (remote.days) state.days = remote.days;
-          state.updatedAt = remoteTs;
-          ensureCity();
-          saveLocal();
+          state.updatedAt = remoteTs; ensurePoints(); saveLocal();
           if (activeTab === "today") { renderTasks(); updateDerivedTodayUI(); }
           else if (activeTab === "stats") renderStats();
-          else if (activeTab === "city") renderCity();
-          renderAccount();
-          updateHeaderBadges();
+          renderAccount(); updateHeaderBadges();
         }
       });
       renderAll();
     }
 
-    /* ===================== 7. METRICS & STREAK ===================== */
     function computeDayMetrics(day) {
       let studyHours = 0, distractHours = 0, focusSum = 0, focusCount = 0;
       for (let i = 0; i < 14; i++) {
-        const sl = day.s?.[i] || {};
-        const dur = TIME_SLOTS[i].dur;
+        const sl = day.s?.[i] || {}, dur = TIME_SLOTS[i].dur;
         if (sl.c === "مذاكرة" || sl.c === "محاضرة") studyHours += dur;
         if (sl.c === "تشتت") distractHours += dur;
         if (Number(sl.f) > 0) { focusSum += Number(sl.f); focusCount++; }
@@ -1360,84 +1192,54 @@
       const totalTasks = (day.t || []).filter(x => String(x || "").trim() !== "").length;
       let doneTasks = 0;
       (day.t || []).forEach((txt, idx) => { if (String(txt || "").trim() !== "" && day["d" + idx]) doneTasks++; });
-      const avgFocusPct = focusCount ? Math.round((focusSum / (focusCount * 5)) * 100) : 0;
-      return { studyHours, distractHours, avgFocusPct, focusCount, totalTasks, doneTasks };
+      return { studyHours, distractHours, avgFocusPct: focusCount ? Math.round((focusSum / (focusCount * 5)) * 100) : 0, focusCount, totalTasks, doneTasks };
     }
 
     function computeStreak() {
-      const dates = Object.keys(state.days || {}).sort();
-      const activeSet = new Set();
-      dates.forEach(dt => {
-        const m = computeDayMetrics(state.days[dt]);
-        if (m.studyHours > 0 || m.doneTasks > 0 || state.days[dt].minOk) activeSet.add(dt);
-      });
+      const dates = Object.keys(state.days || {}).sort(), activeSet = new Set();
+      dates.forEach(dt => { const m = computeDayMetrics(state.days[dt]); if (m.studyHours > 0 || m.doneTasks > 0 || state.days[dt].minOk) activeSet.add(dt); });
       let current = 0, cursor = 0;
       while (true) {
         const dStr = getLogicalDateStr(-cursor);
-        if (activeSet.has(dStr)) { current++; cursor++; }
-        else if (cursor === 0) cursor++;
-        else break;
+        if (activeSet.has(dStr)) { current++; cursor++; } else if (cursor === 0) cursor++; else break;
       }
       let best = 0, run = 0, prevTime = null;
       [...activeSet].sort().forEach(dt => {
         const t = new Date(dt + "T12:00:00").getTime();
-        if (prevTime !== null && Math.round((t - prevTime) / 86400000) === 1) run++;
-        else run = 1;
-        if (run > best) best = run;
-        prevTime = t;
+        if (prevTime !== null && Math.round((t - prevTime) / 86400000) === 1) run++; else run = 1;
+        if (run > best) best = run; prevTime = t;
       });
       return { current, best };
     }
 
     function updateDerivedTodayUI() {
-      const day = ensureDay(currentDate);
-      const m = computeDayMetrics(day);
-      const goal = Number(state.profile.goalHours) || 6;
-      const pct = Math.min(100, Math.round((m.studyHours / goal) * 100));
-
-      $("kpiHours").textContent = m.studyHours;
-      $("kpiGoalSub").textContent = `الهدف: ${goal} س`;
-      $("kpiFocus").textContent = `${m.avgFocusPct}%`;
-      $("kpiLoggedSub").textContent = `${m.focusCount} فترات مسجلة`;
-      $("kpiTasks").textContent = `${m.doneTasks}/${m.totalTasks}`;
-      $("kpiMinSub").textContent = day.minOk ? "الحد الأدنى: منجز ✓" : "الحد الأدنى: غير منجز";
-      $("kpiDistract").textContent = m.distractHours;
-      $("goalProgressPct").textContent = `${pct}%`;
-      $("goalProgressBar").style.width = `${pct}%`;
+      const day = ensureDay(currentDate), m = computeDayMetrics(day);
+      const goal = Number(state.profile.goalHours) || 6, pct = Math.min(100, Math.round((m.studyHours / goal) * 100));
+      $("kpiHours").textContent = m.studyHours; $("kpiGoalSub").textContent = `الهدف: ${goal} س`;
+      $("kpiFocus").textContent = `${m.avgFocusPct}%`; $("kpiLoggedSub").textContent = `${m.focusCount} فترات مسجلة`;
+      $("kpiTasks").textContent = `${m.doneTasks}/${m.totalTasks}`; $("kpiMinSub").textContent = day.minOk ? "الحد الأدنى: منجز ✓" : "الحد الأدنى: غير منجز";
+      $("kpiDistract").textContent = m.distractHours; $("goalProgressPct").textContent = `${pct}%`; $("goalProgressBar").style.width = `${pct}%`;
       updateHeaderBadges();
     }
 
-    /* ===================== 8. RENDER TODAY (NO FOCUS LOSS) ===================== */
     function renderTodayHeaderAndInputs() {
       const day = ensureDay(currentDate);
-      $("dayDateInput").value = currentDate;
-      $("dayTypeSelect").value = day.type || "كلية";
-      $("dayWakeInput").value = day.wake || "07:00";
-      $("daySleepInput").value = day.sleep ?? "7";
-      $("minTextInput").value = day.min || "";
-      $("minOkCheck").checked = !!day.minOk;
-      $("refBest").value = day.best || "";
-      $("refCause").value = day.cause || "";
-      $("refFix").value = day.fix || "";
-
+      $("dayDateInput").value = currentDate; $("dayTypeSelect").value = day.type || "كلية";
+      $("dayWakeInput").value = day.wake || "07:00"; $("daySleepInput").value = day.sleep ?? "7";
+      $("minTextInput").value = day.min || ""; $("minOkCheck").checked = !!day.minOk;
+      $("refBest").value = day.best || ""; $("refCause").value = day.cause || ""; $("refFix").value = day.fix || "";
       const yest = state.days[getLogicalDateStr(-1)];
-      let hasUnfinishedYest = false;
-      if (yest && currentDate === getLogicalDateStr(0)) {
-        hasUnfinishedYest = (yest.t || []).some((txt, i) => String(txt || "").trim() && !yest["d" + i]);
-      }
-      $("carryOverBtn").classList.toggle("hidden", !hasUnfinishedYest);
+      let hasUnf = false;
+      if (yest && currentDate === getLogicalDateStr(0)) hasUnf = (yest.t || []).some((txt, i) => String(txt || "").trim() && !yest["d" + i]);
+      $("carryOverBtn").classList.toggle("hidden", !hasUnf);
     }
 
     function renderTasks() {
-      const day = ensureDay(currentDate);
-      const wrap = $("tasksWrap");
-      wrap.innerHTML = "";
+      const day = ensureDay(currentDate), wrap = $("tasksWrap"); wrap.innerHTML = "";
       day.t.forEach((txt, idx) => {
-        const meta = day.taskMeta[idx] || { startTime: "09:00", duration: 45 };
-        const isDone = !!day["d" + idx];
+        const meta = day.taskMeta[idx] || { startTime: "09:00", duration: 45 }, isDone = !!day["d" + idx];
         const row = document.createElement("div");
-        row.className = "task-item" + (isDone ? " is-done" : "");
-        row.dataset.idx = idx;
+        row.className = "task-item" + (isDone ? " is-done" : ""); row.dataset.idx = idx;
         row.innerHTML = `
           <div class="task-top">
             <input type="checkbox" class="task-check" ${isDone ? "checked" : ""} aria-label="إنهاء المهمة" />
@@ -1448,259 +1250,78 @@
           <div class="task-meta-row">
             <label class="task-meta-chip"><span>وقت البداية:</span><input type="time" class="input task-start-input" value="${escapeHtml(meta.startTime || "09:00")}" /></label>
             <label class="task-meta-chip"><span>المدة (دقيقة):</span><input type="number" min="5" max="180" class="input task-dur-input" value="${Number(meta.duration) || 45}" /></label>
-          </div>
-        `;
+          </div>`;
 
         const cb = row.querySelector(".task-check");
         cb.addEventListener("change", () => {
-          const d = ensureDay(currentDate);
-          d["d" + idx] = cb.checked;
-          row.classList.toggle("is-done", cb.checked);
+          const d = ensureDay(currentDate); d["d" + idx] = cb.checked; row.classList.toggle("is-done", cb.checked);
           if (cb.checked && !d["r" + idx] && String(d.t[idx] || "").trim()) {
-            d["r" + idx] = true;
-            awardCoins(20, "عاش! كسبت +20 عملة 🪙 لإنجاز المهمة");
-          } else {
-            markDirtyAndSave(true);
-          }
+            d["r" + idx] = true; awardCoins(20, "عاش! كسبت +20 عملة 🪙 لإنجاز المهمة");
+          } else markDirtyAndSave(true);
           updateDerivedTodayUI();
         });
-
         const titleInp = row.querySelector(".task-title-input");
-        titleInp.addEventListener("input", () => {
-          ensureDay(currentDate).t[idx] = titleInp.value;
-          markDirtyAndSave(false);
-          updateDerivedTodayUI();
-        });
+        titleInp.addEventListener("input", () => { ensureDay(currentDate).t[idx] = titleInp.value; markDirtyAndSave(false); updateDerivedTodayUI(); });
         titleInp.addEventListener("blur", () => markDirtyAndSave(true));
-
-        row.querySelector(".task-start-input").addEventListener("change", e => {
-          const d = ensureDay(currentDate);
-          d.taskMeta[idx] = { ...(d.taskMeta[idx] || {}), startTime: e.target.value };
-          markDirtyAndSave(true);
-        });
-        row.querySelector(".task-dur-input").addEventListener("change", e => {
-          const d = ensureDay(currentDate);
-          d.taskMeta[idx] = { ...(d.taskMeta[idx] || {}), duration: Math.max(5, Math.min(180, Number(e.target.value) || 45)) };
-          markDirtyAndSave(true);
-        });
-
+        row.querySelector(".task-start-input").addEventListener("change", e => { const d = ensureDay(currentDate); d.taskMeta[idx] = { ...(d.taskMeta[idx] || {}), startTime: e.target.value }; markDirtyAndSave(true); });
+        row.querySelector(".task-dur-input").addEventListener("change", e => { const d = ensureDay(currentDate); d.taskMeta[idx] = { ...(d.taskMeta[idx] || {}), duration: Math.max(5, Math.min(180, Number(e.target.value) || 45)) }; markDirtyAndSave(true); });
         row.querySelector(".start-task-pomo-btn").addEventListener("click", () => {
           const d = ensureDay(currentDate);
-          const title = (d.t[idx] || "").trim() || `مهمة ${idx + 1}`;
-          const mins = Math.max(5, Number(d.taskMeta[idx]?.duration) || 45);
-          startPomodoro({ source: "today", taskIdx: idx, dateStr: currentDate, title, durationSec: mins * 60 });
+          startPomodoro({ source: "today", taskIdx: idx, dateStr: currentDate, title: (d.t[idx] || "").trim() || `مهمة ${idx + 1}`, durationSec: Math.max(5, Number(d.taskMeta[idx]?.duration) || 45) * 60 });
         });
-
         const delBtn = row.querySelector(".del-task-btn");
-        if (delBtn) {
-          delBtn.addEventListener("click", () => {
-            const d = ensureDay(currentDate);
-            const newT = [], newMeta = {}, newDone = [], newRew = [];
-            d.t.forEach((item, i) => {
-              if (i !== idx) {
-                newT.push(item);
-                newMeta[newT.length - 1] = d.taskMeta[i] || { startTime: "09:00", duration: 45 };
-                newDone.push(!!d["d" + i]);
-                newRew.push(!!d["r" + i]);
-              }
-            });
-            for (let i = 0; i < d.t.length; i++) { delete d["d" + i]; delete d["r" + i]; }
-            d.t = newT; d.taskMeta = newMeta;
-            newDone.forEach((v, i) => { d["d" + i] = v; d["r" + i] = newRew[i]; });
-            markDirtyAndSave(true);
-            renderTasks();
-            updateDerivedTodayUI();
-          });
-        }
+        if (delBtn) delBtn.addEventListener("click", () => {
+          const d = ensureDay(currentDate), newT = [], newMeta = {}, newDone = [], newRew = [];
+          d.t.forEach((item, i) => { if (i !== idx) { newT.push(item); newMeta[newT.length - 1] = d.taskMeta[i] || { startTime: "09:00", duration: 45 }; newDone.push(!!d["d" + i]); newRew.push(!!d["r" + i]); } });
+          for (let i = 0; i < d.t.length; i++) { delete d["d" + i]; delete d["r" + i]; }
+          d.t = newT; d.taskMeta = newMeta; newDone.forEach((v, i) => { d["d" + i] = v; d["r" + i] = newRew[i]; });
+          markDirtyAndSave(true); renderTasks(); updateDerivedTodayUI();
+        });
         wrap.appendChild(row);
       });
     }
 
     function renderSlots() {
-      const day = ensureDay(currentDate);
-      const wrap = $("slotsWrap");
-      wrap.innerHTML = "";
+      const day = ensureDay(currentDate), wrap = $("slotsWrap"); wrap.innerHTML = "";
       TIME_SLOTS.forEach((slot, idx) => {
         const val = day.s[idx] || { a: "", c: "", f: 0, m: "", x: "" };
         const row = document.createElement("div");
-        row.className = "slot-row";
-        row.dataset.idx = idx;
-        row.dataset.cat = val.c || "";
+        row.className = "slot-row"; row.dataset.idx = idx; row.dataset.cat = val.c || "";
         row.innerHTML = `
           <div class="slot-time">${slot.label}</div>
           <input type="text" class="input input-sm slot-act" value="${escapeHtml(val.a || "")}" placeholder="عملت إيه فعلًا؟" />
-          <select class="select select-sm slot-cat" aria-label="التصنيف">
-            ${CATEGORIES.map(c => `<option value="${c}" ${val.c === c ? "selected" : ""}>${c || "التصنيف"}</option>`).join("")}
-          </select>
-          <select class="select select-sm slot-focus" aria-label="التركيز">
-            <option value="0" ${Number(val.f) === 0 ? "selected" : ""}>تركيز</option>
-            ${[1,2,3,4,5].map(n => `<option value="${n}" ${Number(val.f) === n ? "selected" : ""}>${n}/5</option>`).join("")}
-          </select>
-        `;
-
+          <select class="select select-sm slot-cat">${CATEGORIES.map(c => `<option value="${c}" ${val.c === c ? "selected" : ""}>${c || "التصنيف"}</option>`).join("")}</select>
+          <select class="select select-sm slot-focus"><option value="0" ${Number(val.f) === 0 ? "selected" : ""}>تركيز</option>${[1,2,3,4,5].map(n => `<option value="${n}" ${Number(val.f) === n ? "selected" : ""}>${n}/5</option>`).join("")}</select>`;
         const actInp = row.querySelector(".slot-act");
-        actInp.addEventListener("input", () => {
-          ensureDay(currentDate).s[idx].a = actInp.value;
-          markDirtyAndSave(false);
-          updateDerivedTodayUI();
-        });
+        actInp.addEventListener("input", () => { ensureDay(currentDate).s[idx].a = actInp.value; markDirtyAndSave(false); updateDerivedTodayUI(); });
         actInp.addEventListener("blur", () => markDirtyAndSave(true));
-
-        const catSel = row.querySelector(".slot-cat");
-        catSel.addEventListener("change", () => {
-          ensureDay(currentDate).s[idx].c = catSel.value;
-          row.dataset.cat = catSel.value;
-          markDirtyAndSave(true);
-          updateDerivedTodayUI();
-        });
-
-        const focusSel = row.querySelector(".slot-focus");
-        focusSel.addEventListener("change", () => {
-          ensureDay(currentDate).s[idx].f = Number(focusSel.value) || 0;
-          markDirtyAndSave(true);
-          updateDerivedTodayUI();
-        });
-
+        row.querySelector(".slot-cat").addEventListener("change", e => { ensureDay(currentDate).s[idx].c = e.target.value; row.dataset.cat = e.target.value; markDirtyAndSave(true); updateDerivedTodayUI(); });
+        row.querySelector(".slot-focus").addEventListener("change", e => { ensureDay(currentDate).s[idx].f = Number(e.target.value) || 0; markDirtyAndSave(true); updateDerivedTodayUI(); });
         wrap.appendChild(row);
       });
     }
 
-    /* ===================== 9. CITY BUILDER (INTERACTIVE SVG MAP) ===================== */
-    function getUpgradeCost(bldg, lvl) {
-      return Math.round(bldg.baseCost * (lvl + 1));
-    }
-
-    function renderCityMapSvg() {
-      const b = state.city.buildings;
-      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      const plot = (x, y, lvl, color, label) => {
-        if (lvl === 0) {
-          return `<g>
-            <ellipse cx="${x}" cy="${y + 24}" rx="34" ry="12" fill="rgba(30,50,70,0.12)" stroke="#7EA4B5" stroke-dasharray="4 3"/>
-            <text x="${x}" y="${y + 28}" text-anchor="middle" font-size="10" fill="${isDark ? '#9EC1D4' : '#537184'}">${label}</text>
-          </g>`;
-        }
-        const h = 24 + lvl * 11;
-        const topY = y + 20 - h;
-        const winRows = Math.min(lvl, 4);
-        let wins = "";
-        for (let r = 0; r < winRows; r++) {
-          wins += `<rect x="${x - 14}" y="${topY + 8 + r * 11}" width="8" height="6" rx="1.5" fill="${isDark ? '#FFE28A' : '#EBF7FB'}"/>`;
-          wins += `<rect x="${x + 6}" y="${topY + 8 + r * 11}" width="8" height="6" rx="1.5" fill="${isDark ? '#FFE28A' : '#EBF7FB'}"/>`;
-        }
-        const crown = lvl >= 4 ? `<circle cx="${x}" cy="${topY - 7}" r="5" fill="#F5B443"/>` : "";
-        return `<g>
-          <ellipse cx="${x}" cy="${y + 24}" rx="34" ry="11" fill="rgba(20,35,51,0.18)"/>
-          <rect x="${x - 22}" y="${topY}" width="44" height="${h}" rx="6" fill="${color}" stroke="#142333" stroke-width="2"/>
-          <polygon points="${x - 25},${topY + 2} ${x},${topY - 12} ${x + 25},${topY + 2}" fill="#1E3246"/>
-          ${wins}${crown}
-          <rect x="${x - 22}" y="${y + 24}" width="44" height="15" rx="7" fill="rgba(20,35,51,0.78)"/>
-          <text x="${x}" y="${y + 35}" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#fff">Lv.${lvl}</text>
-        </g>`;
-      };
-
-      return `<svg viewBox="0 0 600 260" width="100%" style="display:block;" xmlns="http://www.w3.org/2000/svg">
-        ${isDark
-          ? '<circle cx="520" cy="42" r="18" fill="#F7D774"/><circle cx="110" cy="36" r="2" fill="#fff"/><circle cx="240" cy="24" r="2" fill="#fff"/><circle cx="420" cy="32" r="2" fill="#fff"/>'
-          : '<circle cx="520" cy="42" r="20" fill="#F5B443"/><ellipse cx="140" cy="40" rx="34" ry="12" fill="rgba(255,255,255,0.75)"/><ellipse cx="350" cy="34" rx="28" ry="10" fill="rgba(255,255,255,0.7)"/>'}
-        <path d="M0 175 Q180 145 360 170 T600 160 L600 260 L0 260 Z" fill="${isDark ? '#1D4242' : '#B7E2C9'}"/>
-        <path d="M0 218 Q260 198 600 222" fill="none" stroke="${isDark ? '#2B5B72' : '#7BC4DA'}" stroke-width="16" opacity="0.8"/>
-        ${plot(85, 165, b.park, "#2FA87C", "الحديقة")}
-        ${plot(185, 155, b.library, "#45AAB8", "المكتبة")}
-        ${plot(290, 150, b.tower, "#5D91EC", "البرج")}
-        ${plot(395, 155, b.lab, "#8E7CE6", "المعمل")}
-        ${plot(495, 160, b.observatory, "#F5B443", "المرصد")}
-        ${plot(300, 210, b.citadel, "#DF5D7D", "القصر")}
-      </svg>`;
-    }
-
-    function renderCity() {
-      const { totalUpgrades, level } = ensureCity();
-      $("cityLevelVal").textContent = `Lv. ${level}`;
-      $("cityCoinsVal").textContent = `${state.city.coins} 🪙`;
-      $("cityUpgradesVal").textContent = `${totalUpgrades}/30`;
-      const remForNext = 2 - (totalUpgrades % 2);
-      $("cityNextLvSub").textContent = totalUpgrades >= 30 ? "مدينتك في أعلى مستوى 🏆" : `باقي ${remForNext} تطوير للمستوى ${level + 1}`;
-      $("cityMapContainer").innerHTML = renderCityMapSvg();
-
-      const grid = $("cityBuildingsGrid");
-      grid.innerHTML = "";
-      CITY_BUILDINGS.forEach(bldg => {
-        const lvl = state.city.buildings[bldg.id] || 0;
-        const maxed = lvl >= 5;
-        const cost = getUpgradeCost(bldg, lvl);
-        const canAfford = state.city.coins >= cost;
-        const card = document.createElement("div");
-        card.className = "bldg-card";
-        card.innerHTML = `
-          <div class="flex justify-between items-center">
-            <span class="bold">${bldg.icon} ${bldg.name}</span>
-            <span class="pill-badge level">Lv. ${lvl}/5</span>
-          </div>
-          <div class="text-xs muted">${bldg.desc}</div>
-          <div class="progress-track"><div class="progress-fill" style="width:${(lvl / 5) * 100}%"></div></div>
-          <button type="button" class="btn ${maxed ? "btn-green-soft" : canAfford ? "btn-primary" : "btn-soft"} btn-sm w-full mt-1" ${maxed || !canAfford ? "disabled" : ""}>
-            ${maxed ? "مكتمل بالكامل ✓" : `${lvl === 0 ? "بناء" : "تطوير"} (${cost} 🪙)`}
-          </button>
-        `;
-        const btn = card.querySelector("button");
-        btn.addEventListener("click", () => {
-          if (maxed || state.city.coins < cost) return;
-          state.city.coins -= cost;
-          state.city.buildings[bldg.id] = lvl + 1;
-          const prevLv = state.profile.level;
-          const { level: newLv } = ensureCity();
-          markDirtyAndSave(true);
-          syncMyStatsToAllGroups();
-          renderCity();
-          updateHeaderBadges();
-          ambient.playChime();
-          showToast(newLv > prevLv ? `مبروك! طوّرت ${bldg.name} وارتفعت لمستوى Lv. ${newLv} 🎉` : `تم تطوير ${bldg.name} إلى مستوى ${lvl + 1}!`, "ok");
-        });
-        grid.appendChild(card);
-      });
-    }
-
-    /* ===================== 10. STATS CHARTS & CUSTOM RANGE REPORTS ===================== */
     function setupCanvas(canvas) {
-      const rect = canvas.parentElement.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.parentElement.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = Math.max(260, rect.width), h = Math.max(180, rect.height);
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-      const ctx = canvas.getContext("2d");
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, w, h);
+      const ctx = canvas.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
       return { ctx, w, h };
     }
 
     function drawPulseBarChart(day) {
       const canvas = $("pulseBarCanvas"); if (!canvas) return;
-      const { ctx, w, h } = setupCanvas(canvas);
-      const pad = { top: 18, right: 16, bottom: 28, left: 26 };
+      const { ctx, w, h } = setupCanvas(canvas), pad = { top: 18, right: 16, bottom: 28, left: 26 };
       const plotW = w - pad.left - pad.right, plotH = h - pad.top - pad.bottom;
-      const cs = getComputedStyle(document.documentElement);
-      const muted = cs.getPropertyValue("--muted").trim(), primary = cs.getPropertyValue("--primary").trim(), border = cs.getPropertyValue("--border").trim();
-
+      const cs = getComputedStyle(document.documentElement), muted = cs.getPropertyValue("--muted").trim(), primary = cs.getPropertyValue("--primary").trim(), border = cs.getPropertyValue("--border").trim();
       ctx.strokeStyle = border; ctx.lineWidth = 1;
-      for (let g = 1; g <= 5; g++) {
-        const y = pad.top + plotH - (g / 5) * plotH;
-        ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(w - pad.right, y); ctx.stroke();
-      }
+      for (let g = 1; g <= 5; g++) { const y = pad.top + plotH - (g / 5) * plotH; ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(w - pad.right, y); ctx.stroke(); }
       const barW = Math.max(8, (plotW / 14) - 5);
       for (let i = 0; i < 14; i++) {
-        const f = Number(day.s?.[i]?.f) || 0;
-        const x = pad.left + i * (plotW / 14) + 2;
-        const bh = (f / 5) * plotH;
+        const f = Number(day.s?.[i]?.f) || 0, x = pad.left + i * (plotW / 14) + 2, bh = (f / 5) * plotH;
         ctx.fillStyle = f >= 4 ? primary : f >= 2 ? "#5D91EC" : "#F5B443";
-        if (bh > 0) {
-          ctx.beginPath();
-          ctx.roundRect ? ctx.roundRect(x, pad.top + plotH - bh, barW, bh, [5,5,0,0]) : ctx.rect(x, pad.top + plotH - bh, barW, bh);
-          ctx.fill();
-        }
-        if (i % 3 === 0) {
-          ctx.fillStyle = muted; ctx.font = "10px system-ui"; ctx.textAlign = "center";
-          ctx.fillText(TIME_SLOTS[i].label.split("–")[0], x + barW / 2, h - 8);
-        }
+        if (bh > 0) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, pad.top + plotH - bh, barW, bh, [5,5,0,0]) : ctx.rect(x, pad.top + plotH - bh, barW, bh); ctx.fill(); }
+        if (i % 3 === 0) { ctx.fillStyle = muted; ctx.font = "10px system-ui"; ctx.textAlign = "center"; ctx.fillText(TIME_SLOTS[i].label.split("–")[0], x + barW / 2, h - 8); }
       }
     }
 
@@ -1710,221 +1331,88 @@
       const totals = { "مذاكرة": 0, "محاضرة": 0, "راحة": 0, "تشتت": 0, "نوم": 0 };
       const colors = { "مذاكرة": "#45AAB8", "محاضرة": "#5D91EC", "راحة": "#F5B443", "تشتت": "#DF5D7D", "نوم": "#7D8FA3" };
       for (let i = 0; i < 14; i++) { const c = day.s?.[i]?.c; if (totals[c] !== undefined) totals[c] += TIME_SLOTS[i].dur; }
-      const entries = Object.entries(totals).filter(([, v]) => v > 0);
-      const sum = entries.reduce((a, [, v]) => a + v, 0);
+      const entries = Object.entries(totals).filter(([, v]) => v > 0), sum = entries.reduce((a, [, v]) => a + v, 0);
       const cx = w * 0.36, cy = h * 0.5, r = Math.min(w * 0.28, h * 0.38);
-      const cs = getComputedStyle(document.documentElement);
-      const textCol = cs.getPropertyValue("--text").trim(), muted = cs.getPropertyValue("--muted").trim();
-
-      if (!sum) {
-        ctx.fillStyle = muted; ctx.font = "13px system-ui"; ctx.textAlign = "center";
-        ctx.fillText("سجّل ساعات اليوم لعرض التوزيع", w / 2, h / 2); return;
-      }
+      const cs = getComputedStyle(document.documentElement), textCol = cs.getPropertyValue("--text").trim(), muted = cs.getPropertyValue("--muted").trim();
+      if (!sum) { ctx.fillStyle = muted; ctx.font = "13px system-ui"; ctx.textAlign = "center"; ctx.fillText("سجّل ساعات اليوم لعرض التوزيع", w / 2, h / 2); return; }
       let start = -Math.PI / 2;
-      entries.forEach(([k, v]) => {
-        const angle = (v / sum) * Math.PI * 2;
-        ctx.beginPath(); ctx.arc(cx, cy, r, start, start + angle); ctx.arc(cx, cy, r * 0.58, start + angle, start, true);
-        ctx.closePath(); ctx.fillStyle = colors[k]; ctx.fill(); start += angle;
-      });
+      entries.forEach(([k, v]) => { const ang = (v / sum) * Math.PI * 2; ctx.beginPath(); ctx.arc(cx, cy, r, start, start + ang); ctx.arc(cx, cy, r * 0.58, start + ang, start, true); ctx.closePath(); ctx.fillStyle = colors[k]; ctx.fill(); start += ang; });
       ctx.fillStyle = textCol; ctx.font = "bold 16px system-ui"; ctx.textAlign = "center"; ctx.fillText(`${sum} س`, cx, cy + 5);
       let ly = 34;
-      entries.forEach(([k, v]) => {
-        ctx.fillStyle = colors[k]; ctx.fillRect(w * 0.68, ly - 9, 10, 10);
-        ctx.fillStyle = textCol; ctx.font = "12px system-ui"; ctx.textAlign = "right";
-        ctx.fillText(`${k} (${v} س)`, w - 12, ly); ly += 26;
-      });
+      entries.forEach(([k, v]) => { ctx.fillStyle = colors[k]; ctx.fillRect(w * 0.68, ly - 9, 10, 10); ctx.fillStyle = textCol; ctx.font = "12px system-ui"; ctx.textAlign = "right"; ctx.fillText(`${k} (${v} س)`, w - 12, ly); ly += 26; });
     }
 
     function drawTrendLineChart() {
       const canvas = $("trendLineCanvas"); if (!canvas) return;
       const { ctx, w, h } = setupCanvas(canvas);
-      const cs = getComputedStyle(document.documentElement);
-      const primary = cs.getPropertyValue("--primary").trim(), muted = cs.getPropertyValue("--muted").trim(), border = cs.getPropertyValue("--border").trim();
-      const points = Object.keys(state.days || {}).sort().map(dt => ({ dt, m: computeDayMetrics(state.days[dt]) }))
-        .filter(x => x.m.studyHours > 0 || x.m.focusCount > 0 || x.m.doneTasks > 0);
-      if (!points.length) {
-        ctx.fillStyle = muted; ctx.font = "13px system-ui"; ctx.textAlign = "center";
-        ctx.fillText("لا توجد بيانات كافية للرسم بعد", w / 2, h / 2); return;
-      }
-      const recent = points.slice(-14);
-      const maxH = Math.max(4, ...recent.map(p => p.m.studyHours));
-      const pad = { top: 20, right: 20, bottom: 28, left: 32 };
+      const cs = getComputedStyle(document.documentElement), primary = cs.getPropertyValue("--primary").trim(), muted = cs.getPropertyValue("--muted").trim(), border = cs.getPropertyValue("--border").trim();
+      const points = Object.keys(state.days || {}).sort().map(dt => ({ dt, m: computeDayMetrics(state.days[dt]) })).filter(x => x.m.studyHours > 0 || x.m.focusCount > 0 || x.m.doneTasks > 0);
+      if (!points.length) { ctx.fillStyle = muted; ctx.font = "13px system-ui"; ctx.textAlign = "center"; ctx.fillText("لا توجد بيانات كافية للرسم بعد", w / 2, h / 2); return; }
+      const recent = points.slice(-14), maxH = Math.max(4, ...recent.map(p => p.m.studyHours)), pad = { top: 20, right: 20, bottom: 28, left: 32 };
       const plotW = w - pad.left - pad.right, plotH = h - pad.top - pad.bottom;
-
       ctx.strokeStyle = border; ctx.lineWidth = 1;
-      for (let i = 0; i <= 4; i++) {
-        const y = pad.top + (plotH * i) / 4;
-        ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(w - pad.right, y); ctx.stroke();
-      }
-      const coords = recent.map((p, idx) => ({
-        x: pad.left + (recent.length === 1 ? plotW / 2 : (idx / (recent.length - 1)) * plotW),
-        y: pad.top + plotH - (p.m.studyHours / maxH) * plotH, label: p.dt.slice(5)
-      }));
+      for (let i = 0; i <= 4; i++) { const y = pad.top + (plotH * i) / 4; ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(w - pad.right, y); ctx.stroke(); }
+      const coords = recent.map((p, idx) => ({ x: pad.left + (recent.length === 1 ? plotW / 2 : (idx / (recent.length - 1)) * plotW), y: pad.top + plotH - (p.m.studyHours / maxH) * plotH, label: p.dt.slice(5) }));
       ctx.strokeStyle = primary; ctx.lineWidth = 3; ctx.beginPath();
-      coords.forEach((c, idx) => idx === 0 ? ctx.moveTo(c.x, c.y) : ctx.lineTo(c.x, c.y));
-      ctx.stroke();
-      coords.forEach((c, idx) => {
-        ctx.fillStyle = primary; ctx.beginPath(); ctx.arc(c.x, c.y, 4.5, 0, Math.PI * 2); ctx.fill();
-        if (recent.length <= 7 || idx % 2 === 0 || idx === recent.length - 1) {
-          ctx.fillStyle = muted; ctx.font = "10px system-ui"; ctx.textAlign = "center"; ctx.fillText(c.label, c.x, h - 8);
-        }
-      });
+      coords.forEach((c, idx) => idx === 0 ? ctx.moveTo(c.x, c.y) : ctx.lineTo(c.x, c.y)); ctx.stroke();
+      coords.forEach((c, idx) => { ctx.fillStyle = primary; ctx.beginPath(); ctx.arc(c.x, c.y, 4.5, 0, Math.PI * 2); ctx.fill(); if (recent.length <= 7 || idx % 2 === 0 || idx === recent.length - 1) { ctx.fillStyle = muted; ctx.font = "10px system-ui"; ctx.textAlign = "center"; ctx.fillText(c.label, c.x, h - 8); } });
     }
 
     function setReportPreset(preset) {
-      document.querySelectorAll(".report-preset-btn").forEach(b => {
-        b.classList.toggle("btn-primary", b.dataset.preset === preset);
-        b.classList.toggle("btn-soft", b.dataset.preset !== preset);
-      });
-      const to = getLogicalDateStr(0);
-      let from = to;
-      if (preset === "day") from = currentDate;
-      else if (preset === "week") from = getLogicalDateStr(-6);
-      else if (preset === "month") from = getLogicalDateStr(-29);
-      else if (preset === "year") from = getLogicalDateStr(-364);
-      if (preset !== "custom") {
-        $("repFromDate").value = from;
-        $("repToDate").value = preset === "day" ? currentDate : to;
-      }
+      document.querySelectorAll(".report-preset-btn").forEach(b => { b.classList.toggle("btn-primary", b.dataset.preset === preset); b.classList.toggle("btn-soft", b.dataset.preset !== preset); });
+      const to = getLogicalDateStr(0); let from = to;
+      if (preset === "day") from = currentDate; else if (preset === "week") from = getLogicalDateStr(-6); else if (preset === "month") from = getLogicalDateStr(-29); else if (preset === "year") from = getLogicalDateStr(-364);
+      if (preset !== "custom") { $("repFromDate").value = from; $("repToDate").value = preset === "day" ? currentDate : to; }
       renderSummaryTableForRange();
     }
 
-    function getDatesInRange(fromStr, toStr) {
-      return Object.keys(state.days || {})
-        .filter(dt => (!fromStr || dt >= fromStr) && (!toStr || dt <= toStr))
-        .sort()
-        .reverse();
-    }
-
+    function getDatesInRange(fromStr, toStr) { return Object.keys(state.days || {}).filter(dt => (!fromStr || dt >= fromStr) && (!toStr || dt <= toStr)).sort().reverse(); }
     function renderSummaryTableForRange() {
-      const from = $("repFromDate").value;
-      const to = $("repToDate").value;
-      const dates = getDatesInRange(from, to);
+      const from = $("repFromDate").value, to = $("repToDate").value, dates = getDatesInRange(from, to);
       $("summaryRangeInfo").textContent = `${dates.length} يوم (${from || "البداية"} ← ${to || "الآن"})`;
-      $("summaryTableBody").innerHTML = dates.map(dt => {
-        const d = state.days[dt], m = computeDayMetrics(d);
-        return `<tr><td class="bold">${dt}</td><td>${escapeHtml(d.type || "كلية")}</td><td>${m.studyHours} س</td><td>${m.avgFocusPct}%</td><td>${m.doneTasks}/${m.totalTasks}</td></tr>`;
-      }).join("") || `<tr><td colspan="5" class="muted">لا توجد أيام مسجلة في هذه الفترة</td></tr>`;
+      $("summaryTableBody").innerHTML = dates.map(dt => { const d = state.days[dt], m = computeDayMetrics(d); return `<tr><td class="bold">${dt}</td><td>${escapeHtml(d.type || "كلية")}</td><td>${m.studyHours} س</td><td>${m.avgFocusPct}%</td><td>${m.doneTasks}/${m.totalTasks}</td></tr>`; }).join("") || `<tr><td colspan="5" class="muted">لا توجد أيام مسجلة في هذه الفترة</td></tr>`;
     }
 
     function downloadRangeReport() {
-      const from = $("repFromDate").value || getLogicalDateStr(0);
-      const to = $("repToDate").value || getLogicalDateStr(0);
+      const from = $("repFromDate").value || getLogicalDateStr(0), to = $("repToDate").value || getLogicalDateStr(0);
       if (from > to) return showToast("تاريخ البداية لازم يكون قبل تاريخ النهاية.", "err");
       const dates = getDatesInRange(from, to).reverse();
-      if (!dates.length) return showToast("لا توجد بيانات مسجلة في هذه الفترة لتنزيل تقريرها.", "err");
-
+      if (!dates.length) return showToast("لا توجد بيانات مسجلة في هذه الفترة.", "err");
       let totalStudy = 0, totalDistract = 0, focusSum = 0, focusDays = 0, totalDone = 0, totalAllTasks = 0;
       const daysBlocks = dates.map(dt => {
         const d = state.days[dt], m = computeDayMetrics(d);
-        totalStudy += m.studyHours; totalDistract += m.distractHours;
-        if (m.focusCount) { focusSum += m.avgFocusPct; focusDays++; }
-        totalDone += m.doneTasks; totalAllTasks += m.totalTasks;
-
-        const slotRows = TIME_SLOTS.map((sl, i) => {
-          const v = d.s?.[i] || {};
-          if (!v.a && !v.c && !v.f) return "";
-          return `<tr><td>${sl.label}</td><td>${escapeHtml(v.a || "—")}</td><td>${escapeHtml(v.c || "—")}</td><td>${v.f ? v.f + "/5" : "—"}</td></tr>`;
-        }).filter(Boolean).join("");
-
+        totalStudy += m.studyHours; totalDistract += m.distractHours; if (m.focusCount) { focusSum += m.avgFocusPct; focusDays++; } totalDone += m.doneTasks; totalAllTasks += m.totalTasks;
+        const slotRows = TIME_SLOTS.map((sl, i) => { const v = d.s?.[i] || {}; if (!v.a && !v.c && !v.f) return ""; return `<tr><td>${sl.label}</td><td>${escapeHtml(v.a || "—")}</td><td>${escapeHtml(v.c || "—")}</td><td>${v.f ? v.f + "/5" : "—"}</td></tr>`; }).filter(Boolean).join("");
         const tasksHtml = (d.t || []).map((t, i) => String(t || "").trim() ? `<li>${d["d" + i] ? "✅" : "⬜"} ${escapeHtml(t)}</li>` : "").filter(Boolean).join("");
-
-        return `<section class="day-card">
-          <div class="day-head">
-            <h3>📅 ${dt} (${escapeHtml(d.type || "كلية")})</h3>
-            <span>مذاكرة: <strong>${m.studyHours} س</strong> • تركيز: <strong>${m.avgFocusPct}%</strong> • استيقاظ: ${escapeHtml(d.wake || "—")} • نوم: ${escapeHtml(d.sleep || "—")} س</span>
-          </div>
-          ${tasksHtml ? `<div class="sub-box"><strong>المهام:</strong><ul>${tasksHtml}</ul></div>` : ""}
-          ${slotRows ? `<table><thead><tr><th>الفترة</th><th>النشاط الفعلي</th><th>التصنيف</th><th>التركيز</th></tr></thead><tbody>${slotRows}</tbody></table>` : `<p class="muted">لا توجد فترات مسجلة في سجل الساعات.</p>`}
-          ${(d.best || d.cause || d.fix) ? `<div class="ref-box">
-            <div><strong>أفضل إنجاز:</strong> ${escapeHtml(d.best || "—")}</div>
-            <div><strong>أكتر حاجة شتّتك:</strong> ${escapeHtml(d.cause || "—")}</div>
-            <div><strong>تعديل لبكرة:</strong> ${escapeHtml(d.fix || "—")}</div>
-          </div>` : ""}
-        </section>`;
+        return `<section class="day-card"><div class="day-head"><h3>📅 ${dt} (${escapeHtml(d.type || "كلية")})</h3><span>مذاكرة: <strong>${m.studyHours} س</strong> • تركيز: <strong>${m.avgFocusPct}%</strong></span></div>${tasksHtml ? `<div class="sub-box"><strong>المهام:</strong><ul>${tasksHtml}</ul></div>` : ""}${slotRows ? `<table><thead><tr><th>الفترة</th><th>النشاط الفعلي</th><th>التصنيف</th><th>التركيز</th></tr></thead><tbody>${slotRows}</tbody></table>` : ""}${(d.best || d.cause || d.fix) ? `<div class="ref-box"><div><strong>أفضل إنجاز:</strong> ${escapeHtml(d.best || "—")}</div><div><strong>أكتر حاجة شتّتك:</strong> ${escapeHtml(d.cause || "—")}</div><div><strong>تعديل لبكرة:</strong> ${escapeHtml(d.fix || "—")}</div></div>` : ""}</section>`;
       }).join("");
-
       const avgFocus = focusDays ? Math.round(focusSum / focusDays) : 0;
-      const html = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"/><title>تقرير نبض يومك (${from} إلى ${to})</title>
-      <style>
-        body{font-family:"Cairo","Tajawal",system-ui,sans-serif;background:#F1F7F9;color:#1E3246;margin:0;padding:24px;line-height:1.6}
-        .wrap{max-width:860px;margin:0 auto}
-        .header{background:linear-gradient(135deg,#1E3246,#328E9B);color:#fff;padding:22px;border-radius:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-        .print-btn{background:#fff;color:#1E3246;border:none;padding:9px 16px;border-radius:10px;font-weight:700;cursor:pointer}
-        .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
-        .kpi{background:#fff;border:1px solid #D9E6EC;border-radius:14px;padding:14px;text-align:center}
-        .kpi b{display:block;font-size:22px;color:#45AAB8}
-        .day-card{background:#fff;border:1px solid #D9E6EC;border-radius:16px;padding:16px;margin-bottom:14px;page-break-inside:avoid}
-        .day-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid #E8F2F6;padding-bottom:8px;margin-bottom:10px}
-        .day-head h3{margin:0;color:#1E3246}
-        table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
-        th,td{border-bottom:1px solid #E8F2F6;padding:7px 8px;text-align:right}
-        th{background:#F1F7F9;color:#60788D}
-        .sub-box,.ref-box{background:#F7FBFC;border:1px solid #E2EEF3;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:13px}
-        .sub-box ul{margin:6px 0 0;padding-right:18px}
-        .muted{color:#60788D;font-size:13px}
-        @media print{.print-btn{display:none} body{background:#fff;padding:0}}
-        @media (max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}}
-      </style></head><body><div class="wrap">
-        <div class="header">
-          <div><h1 style="margin:0;font-size:22px;">تقرير نبض يومك — ${escapeHtml(state.profile.name || "")}</h1>
-          <div style="opacity:.9;font-size:13px;">الفترة: من ${from} إلى ${to} (${dates.length} يوم) • المستوى: Lv.${state.profile.level}</div></div>
-          <button class="print-btn" onclick="window.print()">طباعة / حفظ كـ PDF</button>
-        </div>
-        <div class="kpis">
-          <div class="kpi"><span>إجمالي المذاكرة</span><b>${totalStudy} س</b></div>
-          <div class="kpi"><span>متوسط التركيز</span><b>${avgFocus}%</b></div>
-          <div class="kpi"><span>المهام المنجزة</span><b>${totalDone}/${totalAllTasks}</b></div>
-          <div class="kpi"><span>ساعات التشتت</span><b style="color:#DF5D7D;">${totalDistract} س</b></div>
-        </div>
-        ${daysBlocks}
-      </div></body></html>`;
-
-      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `nabd-report-${from}-to-${to}.html`;
-      a.click();
-      URL.revokeObjectURL(url);
+      const html = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"/><title>تقرير نبض يومك (${from} إلى ${to})</title><style>body{font-family:"Cairo","Tajawal",system-ui,sans-serif;background:#F1F7F9;color:#1E3246;margin:0;padding:24px;line-height:1.6}.wrap{max-width:860px;margin:0 auto}.header{background:linear-gradient(135deg,#1E3246,#328E9B);color:#fff;padding:22px;border-radius:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}.print-btn{background:#fff;color:#1E3246;border:none;padding:9px 16px;border-radius:10px;font-weight:700;cursor:pointer}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}.kpi{background:#fff;border:1px solid #D9E6EC;border-radius:14px;padding:14px;text-align:center}.kpi b{display:block;font-size:22px;color:#45AAB8}.day-card{background:#fff;border:1px solid #D9E6EC;border-radius:16px;padding:16px;margin-bottom:14px;page-break-inside:avoid}.day-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid #E8F2F6;padding-bottom:8px;margin-bottom:10px}.day-head h3{margin:0}table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}th,td{border-bottom:1px solid #E8F2F6;padding:7px 8px;text-align:right}th{background:#F1F7F9;color:#60788D}.sub-box,.ref-box{background:#F7FBFC;border:1px solid #E2EEF3;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:13px}.sub-box ul{margin:6px 0 0;padding-right:18px}@media print{.print-btn{display:none}body{background:#fff;padding:0}}@media (max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}}</style></head><body><div class="wrap"><div class="header"><div><h1 style="margin:0;font-size:22px;">تقرير نبض يومك — ${escapeHtml(state.profile.name || "")}</h1><div style="opacity:.9;font-size:13px;">الفترة: من ${from} إلى ${to} (${dates.length} يوم)</div></div><button class="print-btn" onclick="window.print()">طباعة / حفظ كـ PDF</button></div><div class="kpis"><div class="kpi"><span>إجمالي المذاكرة</span><b>${totalStudy} س</b></div><div class="kpi"><span>متوسط التركيز</span><b>${avgFocus}%</b></div><div class="kpi"><span>المهام المنجزة</span><b>${totalDone}/${totalAllTasks}</b></div><div class="kpi"><span>ساعات التشتت</span><b style="color:#DF5D7D;">${totalDistract} س</b></div></div>${daysBlocks}</div></body></html>`;
+      const blob = new Blob([html], { type: "text/html;charset=utf-8" }), url = URL.createObjectURL(blob), a = document.createElement("a");
+      a.href = url; a.download = `nabd-report-${from}-to-${to}.html`; a.click(); URL.revokeObjectURL(url);
       showToast("تم تنزيل التقرير! افتحه واضغط طباعة لحفظه PDF.", "ok");
     }
 
     function renderStats() {
-      const dates = Object.keys(state.days || {}).sort().reverse();
-      let totalHours = 0, loggedDays = 0;
+      const dates = Object.keys(state.days || {}).sort().reverse(); let totalHours = 0, loggedDays = 0;
       const periodSums = { "صباحاً (6–12)": [0,0], "ظهراً (12–4)": [0,0], "مساءً (4–10)": [0,0], "ليلاً (10–2)": [0,0] };
       dates.forEach(dt => {
         const d = state.days[dt], m = computeDayMetrics(d);
         if (m.studyHours > 0 || m.focusCount > 0 || m.doneTasks > 0) { loggedDays++; totalHours += m.studyHours; }
-        for (let i = 0; i < 14; i++) {
-          const f = Number(d.s?.[i]?.f) || 0; if (!f) continue;
-          const b = i <= 5 ? "صباحاً (6–12)" : i <= 8 ? "ظهراً (12–4)" : i <= 11 ? "مساءً (4–10)" : "ليلاً (10–2)";
-          periodSums[b][0] += f; periodSums[b][1] += 1;
-        }
+        for (let i = 0; i < 14; i++) { const f = Number(d.s?.[i]?.f) || 0; if (!f) continue; const b = i <= 5 ? "صباحاً (6–12)" : i <= 8 ? "ظهراً (12–4)" : i <= 11 ? "مساءً (4–10)" : "ليلاً (10–2)"; periodSums[b][0] += f; periodSums[b][1] += 1; }
       });
       let bestPeriod = "—", bestAvg = 0;
       Object.entries(periodSums).forEach(([k, [s, c]]) => { if (c > 0 && s / c > bestAvg) { bestAvg = s / c; bestPeriod = k; } });
       const streak = computeStreak();
-      $("statTotalHours").textContent = `${totalHours} س`;
-      $("statStreak").textContent = `${streak.current} يوم`;
-      $("statBestStreak").textContent = `الأطول: ${streak.best} يوم`;
-      $("statPeakPeriod").textContent = bestPeriod;
+      $("statTotalHours").textContent = `${totalHours} س`; $("statStreak").textContent = `${streak.current} يوم`;
+      $("statBestStreak").textContent = `الأطول: ${streak.best} يوم`; $("statPeakPeriod").textContent = bestPeriod;
       $("statPeakSub").textContent = bestAvg ? `متوسط تركيز ${Math.round((bestAvg / 5) * 100)}%` : "سجّل تركيزك لاكتشافه";
       $("statDaysCount").textContent = loggedDays;
-
-      if (!$("repFromDate").value) setReportPreset("week");
-      else renderSummaryTableForRange();
-
+      if (!$("repFromDate").value) setReportPreset("week"); else renderSummaryTableForRange();
       const day = ensureDay(currentDate);
-      requestAnimationFrame(() => {
-        drawPulseBarChart(day);
-        drawCategoryDonutChart(day);
-        drawTrendLineChart();
-      });
+      requestAnimationFrame(() => { drawPulseBarChart(day); drawCategoryDonutChart(day); drawTrendLineChart(); });
     }
 
-    /* ===================== 11. 12 WEB AUDIO AMBIENT SOUNDS ===================== */
     const SOUNDS = [
       { id: "brown", label: "ضوضاء بنية هادئة (Brown)" }, { id: "pink", label: "ضوضاء وردية (Pink)" },
       { id: "softwhite", label: "ضوضاء بيضاء ناعمة" }, { id: "rain_light", label: "مطر خفيف" },
@@ -1938,24 +1426,17 @@
       constructor() {
         this.ctx = null; this.masterGain = null; this.nodes = []; this.playing = false;
         const saved = JSON.parse(localStorage.getItem(LS_NOISE) || "{}");
-        this.soundId = saved.soundId || "brown";
-        this.volume = typeof saved.volume === "number" ? saved.volume : 0.25;
+        this.soundId = saved.soundId || "brown"; this.volume = typeof saved.volume === "number" ? saved.volume : 0.25;
       }
       savePrefs() { localStorage.setItem(LS_NOISE, JSON.stringify({ soundId: this.soundId, volume: this.volume })); }
-      ensureCtx() {
-        if (!this.ctx) { const AC = window.AudioContext || window.webkitAudioContext; this.ctx = new AC(); }
-        if (this.ctx.state === "suspended") this.ctx.resume();
-      }
+      ensureCtx() { if (!this.ctx) { const AC = window.AudioContext || window.webkitAudioContext; this.ctx = new AC(); } if (this.ctx.state === "suspended") this.ctx.resume(); }
       createNoiseBuffer(type = "white", seconds = 6) {
         const sr = this.ctx.sampleRate, len = sr * seconds, buf = this.ctx.createBuffer(1, len, sr), data = buf.getChannelData(0);
         let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0,lastOut=0;
         for (let i = 0; i < len; i++) {
           const w = Math.random() * 2 - 1;
-          if (type === "pink") {
-            b0=0.99886*b0+w*0.0555179; b1=0.99332*b1+w*0.0750759; b2=0.96900*b2+w*0.1538520;
-            b3=0.86650*b3+w*0.3104856; b4=0.55000*b4+w*0.5329522; b5=-0.7616*b5-w*0.0168980;
-            data[i] = (b0+b1+b2+b3+b4+b5+b6+w*0.5362)*0.08; b6 = w*0.115926;
-          } else if (type === "brown") { lastOut = (lastOut + 0.02 * w) / 1.02; data[i] = lastOut * 2.2; }
+          if (type === "pink") { b0=0.99886*b0+w*0.0555179; b1=0.99332*b1+w*0.0750759; b2=0.96900*b2+w*0.1538520; b3=0.86650*b3+w*0.3104856; b4=0.55000*b4+w*0.5329522; b5=-0.7616*b5-w*0.0168980; data[i] = (b0+b1+b2+b3+b4+b5+b6+w*0.5362)*0.08; b6 = w*0.115926; }
+          else if (type === "brown") { lastOut = (lastOut + 0.02 * w) / 1.02; data[i] = lastOut * 2.2; }
           else data[i] = w * 0.45;
         }
         const fade = Math.floor(sr * 0.25);
@@ -1965,191 +1446,110 @@
       start(soundId = this.soundId) {
         this.soundId = soundId; this.savePrefs(); this.stopImmediate(); this.ensureCtx();
         const ctx = this.ctx, master = ctx.createGain();
-        master.gain.setValueAtTime(0.0001, ctx.currentTime);
-        master.gain.linearRampToValueAtTime(Math.min(0.18, this.volume * 0.18), ctx.currentTime + 1.5);
+        master.gain.setValueAtTime(0.0001, ctx.currentTime); master.gain.linearRampToValueAtTime(Math.min(0.18, this.volume * 0.18), ctx.currentTime + 1.5);
         master.connect(ctx.destination); this.masterGain = master;
-
         const addSrc = (bt, ft, freq, q=0.8, gv=1, lf=0, ld=0) => {
           const src = ctx.createBufferSource(); src.buffer = this.createNoiseBuffer(bt, 6); src.loop = true;
           const flt = ctx.createBiquadFilter(); flt.type = ft; flt.frequency.value = freq; flt.Q.value = q;
           const g = ctx.createGain(); g.gain.value = gv;
           src.connect(flt); flt.connect(g); g.connect(master); src.start(); this.nodes.push(src, flt, g);
-          if (lf > 0) {
-            const lfo = ctx.createOscillator(), lg = ctx.createGain();
-            lfo.frequency.value = lf; lg.gain.value = ld; lfo.connect(lg); lg.connect(flt.frequency); lfo.start(); this.nodes.push(lfo, lg);
-          }
+          if (lf > 0) { const lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = lf; lg.gain.value = ld; lfo.connect(lg); lg.connect(flt.frequency); lfo.start(); this.nodes.push(lfo, lg); }
         };
         const map = {
-          brown: () => addSrc("brown","lowpass",360,0.7,1,0.08,60),
-          pink: () => addSrc("pink","lowpass",1200,0.6,0.9,0.06,120),
+          brown: () => addSrc("brown","lowpass",360,0.7,1,0.08,60), pink: () => addSrc("pink","lowpass",1200,0.6,0.9,0.06,120),
           softwhite: () => addSrc("white","lowpass",2200,0.5,0.45,0.05,180),
           rain_light: () => { addSrc("pink","bandpass",1600,0.5,0.65,0.18,280); addSrc("brown","lowpass",420,0.6,0.35); },
           rain_heavy: () => { addSrc("pink","bandpass",1100,0.45,0.9,0.14,300); addSrc("brown","lowpass",520,0.7,0.75,0.09,100); },
           thunder: () => { addSrc("brown","lowpass",140,1.2,1.1,0.07,70); addSrc("pink","bandpass",900,0.6,0.4,0.11,200); },
           ocean: () => { addSrc("brown","lowpass",420,0.8,0.95,0.11,260); addSrc("pink","bandpass",800,0.6,0.35,0.11,320); },
           wind: () => { addSrc("pink","bandpass",520,1.8,0.75,0.13,240); addSrc("brown","lowpass",260,0.8,0.45,0.08,80); },
-          crickets: () => {
-            addSrc("brown","lowpass",240,0.7,0.35);
-            const osc = ctx.createOscillator(), amp = ctx.createGain(), lfo = ctx.createOscillator(), lg = ctx.createGain();
-            osc.type="sine"; osc.frequency.value=4150; amp.gain.value=0.03; lfo.frequency.value=3.2; lg.gain.value=0.028;
-            lfo.connect(lg); lg.connect(amp.gain); osc.connect(amp); amp.connect(master); osc.start(); lfo.start();
-            this.nodes.push(osc,amp,lfo,lg);
-          },
+          crickets: () => { addSrc("brown","lowpass",240,0.7,0.35); const osc = ctx.createOscillator(), amp = ctx.createGain(), lfo = ctx.createOscillator(), lg = ctx.createGain(); osc.type="sine"; osc.frequency.value=4150; amp.gain.value=0.03; lfo.frequency.value=3.2; lg.gain.value=0.028; lfo.connect(lg); lg.connect(amp.gain); osc.connect(amp); amp.connect(master); osc.start(); lfo.start(); this.nodes.push(osc,amp,lfo,lg); },
           cafe: () => { addSrc("brown","bandpass",320,0.9,0.85,0.16,90); addSrc("pink","bandpass",950,1.2,0.45,0.22,160); },
           library: () => { addSrc("brown","lowpass",210,0.6,0.65); addSrc("pink","bandpass",650,0.7,0.18,0.05,50); },
           fireplace: () => { addSrc("brown","lowpass",240,0.9,0.95,0.25,80); addSrc("white","bandpass",2800,2.2,0.22,1.7,700); }
         };
-        (map[soundId] || map.brown)();
-        this.playing = true; updateNoiseUI();
+        (map[soundId] || map.brown)(); this.playing = true; updateNoiseUI();
       }
-      setVolume(v) {
-        this.volume = Math.max(0, Math.min(1, Number(v))); this.savePrefs();
-        if (this.masterGain && this.ctx && this.playing) this.masterGain.gain.setTargetAtTime(Math.min(0.18, this.volume * 0.18), this.ctx.currentTime, 0.12);
-      }
+      setVolume(v) { this.volume = Math.max(0, Math.min(1, Number(v))); this.savePrefs(); if (this.masterGain && this.ctx && this.playing) this.masterGain.gain.setTargetAtTime(Math.min(0.18, this.volume * 0.18), this.ctx.currentTime, 0.12); }
       stop() {
         if (!this.playing || !this.masterGain || !this.ctx) return this.stopImmediate();
-        const now = this.ctx.currentTime;
-        this.masterGain.gain.cancelScheduledValues(now);
-        this.masterGain.gain.setValueAtTime(this.masterGain.gain.value, now);
-        this.masterGain.gain.linearRampToValueAtTime(0.0001, now + 1.4);
-        const oldN = [...this.nodes], oldM = this.masterGain;
-        this.nodes = []; this.masterGain = null; this.playing = false; updateNoiseUI();
+        const now = this.ctx.currentTime; this.masterGain.gain.cancelScheduledValues(now); this.masterGain.gain.setValueAtTime(this.masterGain.gain.value, now); this.masterGain.gain.linearRampToValueAtTime(0.0001, now + 1.4);
+        const oldN = [...this.nodes], oldM = this.masterGain; this.nodes = []; this.masterGain = null; this.playing = false; updateNoiseUI();
         setTimeout(() => { oldN.forEach(n => { try { n.stop?.(); n.disconnect?.(); } catch {} }); try { oldM.disconnect(); } catch {} }, 1500);
       }
-      stopImmediate() {
-        this.nodes.forEach(n => { try { n.stop?.(); n.disconnect?.(); } catch {} });
-        if (this.masterGain) { try { this.masterGain.disconnect(); } catch {} }
-        this.nodes = []; this.masterGain = null; this.playing = false; updateNoiseUI();
-      }
+      stopImmediate() { this.nodes.forEach(n => { try { n.stop?.(); n.disconnect?.(); } catch {} }); if (this.masterGain) { try { this.masterGain.disconnect(); } catch {} } this.nodes = []; this.masterGain = null; this.playing = false; updateNoiseUI(); }
       playChime() {
         try {
           this.ensureCtx(); const ctx = this.ctx, now = ctx.currentTime;
-          [523.25, 659.25, 783.99].forEach((freq, i) => {
-            const osc = ctx.createOscillator(), g = ctx.createGain();
-            osc.type = "sine"; osc.frequency.value = freq;
-            g.gain.setValueAtTime(0.0001, now + i * 0.14);
-            g.gain.linearRampToValueAtTime(0.08, now + i * 0.14 + 0.04);
-            g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.14 + 0.85);
-            osc.connect(g); g.connect(ctx.destination); osc.start(now + i * 0.14); osc.stop(now + i * 0.14 + 0.9);
-          });
+          [523.25, 659.25, 783.99].forEach((freq, i) => { const osc = ctx.createOscillator(), g = ctx.createGain(); osc.type = "sine"; osc.frequency.value = freq; g.gain.setValueAtTime(0.0001, now + i * 0.14); g.gain.linearRampToValueAtTime(0.08, now + i * 0.14 + 0.04); g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.14 + 0.85); osc.connect(g); g.connect(ctx.destination); osc.start(now + i * 0.14); osc.stop(now + i * 0.14 + 0.9); });
         } catch {}
       }
     }
     const ambient = new AmbientEngine();
-    function initNoiseUI() {
-      $("noiseSelect").innerHTML = SOUNDS.map(s => `<option value="${s.id}">${s.label}</option>`).join("");
-      $("noiseSelect").value = ambient.soundId;
-      $("noiseVolSlider").value = ambient.volume;
-      updateNoiseUI();
-    }
+    function initNoiseUI() { $("noiseSelect").innerHTML = SOUNDS.map(s => `<option value="${s.id}">${s.label}</option>`).join(""); $("noiseSelect").value = ambient.soundId; $("noiseVolSlider").value = ambient.volume; updateNoiseUI(); }
     function updateNoiseUI() { $("noiseToggleBtn").textContent = ambient.playing ? "إيقاف الصوت" : "تشغيل الصوت"; }
 
-    /* ===================== 12. POMODORO + WAKE LOCK + CROSS-DEVICE SYNC ===================== */
     let pomo = null, pomoTick = null, wakeLock = null;
     async function requestWakeLock() { try { if ("wakeLock" in navigator && !wakeLock) { wakeLock = await navigator.wakeLock.request("screen"); wakeLock.addEventListener("release", () => wakeLock = null); } } catch {} }
     async function releaseWakeLock() { try { if (wakeLock) { await wakeLock.release(); wakeLock = null; } } catch {} }
-    function getPomoRemainingSec(p = pomo) {
-      if (!p) return 0;
-      if (!p.running) return Math.max(0, Math.round(p.pausedRemaining ?? p.durationSec));
-      return Math.max(0, p.durationSec - Math.floor((Date.now() - p.startedAt) / 1000));
-    }
+    function getPomoRemainingSec(p = pomo) { if (!p) return 0; if (!p.running) return Math.max(0, Math.round(p.pausedRemaining ?? p.durationSec)); return Math.max(0, p.durationSec - Math.floor((Date.now() - p.startedAt) / 1000)); }
     function formatMMSS(sec) { return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`; }
 
     function persistPomo(syncCloud = true) {
-      if (pomo) { pomo.deviceId = DEVICE_ID; pomo.updatedAt = Date.now(); localStorage.setItem(LS_POMO, JSON.stringify(pomo)); }
-      else localStorage.removeItem(LS_POMO);
-      if (syncCloud && currentUser && firebaseReady) {
-        setDoc(doc(db, "users", currentUser.uid), { activePomo: pomo ? { ...pomo } : null }, { merge: true }).catch(() => {});
-      }
+      if (pomo) { pomo.deviceId = DEVICE_ID; pomo.updatedAt = Date.now(); localStorage.setItem(LS_POMO, JSON.stringify(pomo)); } else localStorage.removeItem(LS_POMO);
+      if (syncCloud && currentUser && firebaseReady) setDoc(doc(db, "users", currentUser.uid), { activePomo: pomo ? { ...pomo } : null }, { merge: true }).catch(() => {});
     }
-
     async function broadcastGroupFocusStatus(status, taskTitle = "", goalId = "") {
       if (!currentUser || !firebaseReady || !pomo?.groupId) return;
-      updateDoc(doc(db, "groups", pomo.groupId), {
-        [`members.${currentUser.uid}.focusStatus`]: status,
-        [`members.${currentUser.uid}.activeTaskTitle`]: taskTitle,
-        [`members.${currentUser.uid}.activeGoalId`]: goalId
-      }).catch(() => {});
+      updateDoc(doc(db, "groups", pomo.groupId), { [`members.${currentUser.uid}.focusStatus`]: status, [`members.${currentUser.uid}.activeTaskTitle`]: taskTitle, [`members.${currentUser.uid}.activeGoalId`]: goalId }).catch(() => {});
     }
-
     function startPomodoro({ source="today", taskIdx=null, dateStr=currentDate, groupId=null, goalId=null, title="جلسة تركيز", durationSec=2700 }) {
       pomo = { mode:"focus", durationSec, running:true, startedAt:Date.now(), pausedRemaining:durationSec, source, taskIdx, dateStr, groupId, goalId, title, minimized:false, deviceId:DEVICE_ID, updatedAt:Date.now() };
-      persistPomo(true);
-      if (groupId) broadcastGroupFocusStatus("focusing", title, goalId || "");
-      requestWakeLock(); startPomoLoop(); renderPomoDock();
+      persistPomo(true); if (groupId) broadcastGroupFocusStatus("focusing", title, goalId || ""); requestWakeLock(); startPomoLoop(); renderPomoDock();
     }
-
     function startPomoLoop() {
       clearInterval(pomoTick);
       pomoTick = setInterval(() => {
         if (!pomo) return clearInterval(pomoTick);
-        const rem = getPomoRemainingSec();
-        $("pomoTimeDisplay").textContent = formatMMSS(rem);
-        $("pomoMiniTime").textContent = formatMMSS(rem);
+        const rem = getPomoRemainingSec(); $("pomoTimeDisplay").textContent = formatMMSS(rem); $("pomoMiniTime").textContent = formatMMSS(rem);
         if (pomo.running && rem <= 0) {
           clearInterval(pomoTick); ambient.playChime();
           try { if ("Notification" in window && Notification.permission === "granted") new Notification("انتهى وقت البومودورو!", { body: pomo.title }); } catch {}
-          if (pomo.mode === "focus") completeCurrentPomoTask();
-          else { showToast("انتهت الاستراحة!", "ok"); stopPomodoro(true); }
+          if (pomo.mode === "focus") completeCurrentPomoTask(); else { showToast("انتهت الاستراحة!", "ok"); stopPomodoro(true); }
         }
       }, 500);
     }
-
     function logElapsedIntoTodaySlot(title, elapsedMin, dateStr = currentDate) {
-      const day = ensureDay(dateStr);
-      const hr = new Date().getHours();
-      let slotIdx = TIME_SLOTS.findIndex(s => hr >= s.hour && hr < s.hour + s.dur);
-      if (slotIdx < 0) slotIdx = hr < 6 ? 13 : 11;
+      const day = ensureDay(dateStr), hr = new Date().getHours();
+      let slotIdx = TIME_SLOTS.findIndex(s => hr >= s.hour && hr < s.hour + s.dur); if (slotIdx < 0) slotIdx = hr < 6 ? 13 : 11;
       const note = `${title} (${Math.max(1, elapsedMin)} د)`;
       day.s[slotIdx].a = day.s[slotIdx].a ? `${day.s[slotIdx].a} + ${note}` : note;
-      if (!day.s[slotIdx].c) day.s[slotIdx].c = "مذاكرة";
-      if (!day.s[slotIdx].f) day.s[slotIdx].f = 4;
-      markDirtyAndSave(true);
-      if (activeTab === "today" && currentDate === dateStr) { renderSlots(); updateDerivedTodayUI(); }
+      if (!day.s[slotIdx].c) day.s[slotIdx].c = "مذاكرة"; if (!day.s[slotIdx].f) day.s[slotIdx].f = 4;
+      markDirtyAndSave(true); if (activeTab === "today" && currentDate === dateStr) { renderSlots(); updateDerivedTodayUI(); }
     }
-
     async function completeCurrentPomoTask() {
       if (!pomo) return;
       const elapsedSec = pomo.running ? Math.min(pomo.durationSec, Math.floor((Date.now() - pomo.startedAt) / 1000)) : Math.max(0, pomo.durationSec - (pomo.pausedRemaining ?? 0));
       const elapsedMin = Math.max(1, Math.round(elapsedSec / 60));
-
       if (pomo.source === "today" && pomo.taskIdx !== null) {
-        const d = ensureDay(pomo.dateStr || currentDate);
-        d["d" + pomo.taskIdx] = true;
+        const d = ensureDay(pomo.dateStr || currentDate); d["d" + pomo.taskIdx] = true;
         if (!d["r" + pomo.taskIdx]) { d["r" + pomo.taskIdx] = true; awardCoins(20, `عاش! أنهيت "${pomo.title}" وكسبت +20 🪙`); }
-        logElapsedIntoTodaySlot(pomo.title, elapsedMin, pomo.dateStr || currentDate);
-        renderTasks(); updateDerivedTodayUI();
+        logElapsedIntoTodaySlot(pomo.title, elapsedMin, pomo.dateStr || currentDate); renderTasks(); updateDerivedTodayUI();
       } else if (pomo.source === "group" && pomo.groupId && pomo.goalId) {
-        await markGroupGoalDone(pomo.groupId, pomo.goalId, true);
-        logElapsedIntoTodaySlot(pomo.title, elapsedMin, currentDate);
+        await markGroupGoalDone(pomo.groupId, pomo.goalId, true); logElapsedIntoTodaySlot(pomo.title, elapsedMin, currentDate);
       }
       stopPomodoro(true);
     }
-
-    function stopPomodoro(syncCloud = true) {
-      if (pomo?.groupId) broadcastGroupFocusStatus("idle", "", "");
-      clearInterval(pomoTick); pomo = null; persistPomo(syncCloud);
-      ambient.stop(); releaseWakeLock(); exitPomoFullscreen();
-      $("pomoDock").classList.add("hidden");
-    }
-
+    function stopPomodoro(syncCloud = true) { if (pomo?.groupId) broadcastGroupFocusStatus("idle", "", ""); clearInterval(pomoTick); pomo = null; persistPomo(syncCloud); ambient.stop(); releaseWakeLock(); exitPomoFullscreen(); $("pomoDock").classList.add("hidden"); }
     function renderPomoDock() {
-      const dock = $("pomoDock");
-      if (!pomo) { dock.classList.add("hidden"); return; }
-      dock.classList.remove("hidden");
-      dock.classList.toggle("minimized", !!pomo.minimized);
-      $("pomoMiniView").classList.toggle("hidden", !pomo.minimized);
-      $("pomoFullView").classList.toggle("hidden", !!pomo.minimized);
-      const rem = getPomoRemainingSec();
-      $("pomoTimeDisplay").textContent = formatMMSS(rem);
-      $("pomoMiniTime").textContent = formatMMSS(rem);
-      $("pomoTaskLabel").textContent = pomo.title || "مهمة تركيز";
-      $("pomoMiniTitle").textContent = pomo.title || "تركيز";
+      const dock = $("pomoDock"); if (!pomo) { dock.classList.add("hidden"); return; }
+      dock.classList.remove("hidden"); dock.classList.toggle("minimized", !!pomo.minimized);
+      $("pomoMiniView").classList.toggle("hidden", !pomo.minimized); $("pomoFullView").classList.toggle("hidden", !!pomo.minimized);
+      const rem = getPomoRemainingSec(); $("pomoTimeDisplay").textContent = formatMMSS(rem); $("pomoMiniTime").textContent = formatMMSS(rem);
+      $("pomoTaskLabel").textContent = pomo.title || "مهمة تركيز"; $("pomoMiniTitle").textContent = pomo.title || "تركيز";
       $("pomoModePill").textContent = pomo.mode === "focus" ? "وضع التركيز" : "استراحة هادئة";
-      $("pomoToggleBtn").textContent = pomo.running ? "إيقاف مؤقت" : "استكمال";
-      $("pomoSwitchModeBtn").textContent = pomo.mode === "focus" ? "استراحة 10 د" : "عودة للتركيز";
+      $("pomoToggleBtn").textContent = pomo.running ? "إيقاف مؤقت" : "استكمال"; $("pomoSwitchModeBtn").textContent = pomo.mode === "focus" ? "استراحة 10 د" : "عودة للتركيز";
     }
-
     function togglePomoFullscreen() {
       const dock = $("pomoDock");
       if (document.fullscreenElement === dock) document.exitFullscreen().catch(() => {});
@@ -2157,160 +1557,85 @@
       else if (dock.requestFullscreen) dock.requestFullscreen().catch(() => dock.classList.add("fullscreen-fallback"));
       else dock.classList.add("fullscreen-fallback");
     }
-    function exitPomoFullscreen() {
-      $("pomoDock").classList.remove("fullscreen-fallback");
-      if (document.fullscreenElement === $("pomoDock")) document.exitFullscreen().catch(() => {});
-    }
-
-    function restorePomoFromLocal() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(LS_POMO) || "null");
-        if (saved && saved.durationSec) applyRemotePomoState(saved, true);
-      } catch {}
-    }
-
-    function handleRemotePomoSnapshot(remotePomo) {
-      if (!remotePomo) { if (pomo && pomo.deviceId !== DEVICE_ID) stopPomodoro(false); return; }
-      if (remotePomo.deviceId === DEVICE_ID) return;
-      if (pomo && (pomo.updatedAt || 0) >= (remotePomo.updatedAt || 0)) return;
-      applyRemotePomoState(remotePomo, false);
-    }
-
-    function applyRemotePomoState(incoming, fromLocalReload = false) {
-      const rem = getPomoRemainingSec(incoming);
-      if (incoming.running && rem <= 0) {
-        if (fromLocalReload) {
-          $("pomoRecoveryText").textContent = `انتهى مؤقت "${incoming.title}" (${Math.round(incoming.durationSec / 60)} دقيقة) أثناء إغلاق الصفحة. تحب نسجله؟`;
+    function exitPomoFullscreen() { $("pomoDock").classList.remove("fullscreen-fallback"); if (document.fullscreenElement === $("pomoDock")) document.exitFullscreen().catch(() => {}); }
+    function restorePomoFromLocal() { try { const saved = JSON.parse(localStorage.getItem(LS_POMO) || "null"); if (saved && saved.durationSec) applyRemotePomoState(saved, true); } catch {} }
+    function handleRemotePomoSnapshot(rp) { if (!rp) { if (pomo && pomo.deviceId !== DEVICE_ID) stopPomodoro(false); return; } if (rp.deviceId === DEVICE_ID) return; if (pomo && (pomo.updatedAt || 0) >= (rp.updatedAt || 0)) return; applyRemotePomoState(rp, false); }
+    function applyRemotePomoState(inc, fromLocal = false) {
+      const rem = getPomoRemainingSec(inc);
+      if (inc.running && rem <= 0) {
+        if (fromLocal) {
+          $("pomoRecoveryText").textContent = `انتهى مؤقت "${inc.title}" (${Math.round(inc.durationSec / 60)} دقيقة) أثناء إغلاق الصفحة. تحب نسجله؟`;
           $("pomoRecoveryBanner").classList.remove("hidden");
-          $("pomoRecoverySaveBtn").onclick = () => { pomo = incoming; completeCurrentPomoTask(); $("pomoRecoveryBanner").classList.add("hidden"); };
+          $("pomoRecoverySaveBtn").onclick = () => { pomo = inc; completeCurrentPomoTask(); $("pomoRecoveryBanner").classList.add("hidden"); };
           $("pomoRecoveryDismissBtn").onclick = () => { localStorage.removeItem(LS_POMO); $("pomoRecoveryBanner").classList.add("hidden"); };
         }
         return;
       }
-      pomo = { ...incoming };
-      localStorage.setItem(LS_POMO, JSON.stringify(pomo));
-      if (pomo.running) requestWakeLock();
-      startPomoLoop(); renderPomoDock();
+      pomo = { ...inc }; localStorage.setItem(LS_POMO, JSON.stringify(pomo)); if (pomo.running) requestWakeLock(); startPomoLoop(); renderPomoDock();
     }
 
-    /* ===================== 13. GROUPS + CHAT + 2X BONUS + OWNER CONTROLS ===================== */
     function subscribeUserGroups(uid) {
-      if (!firebaseReady) return;
-      if (unsubGroupsList) unsubGroupsList();
+      if (!firebaseReady) return; if (unsubGroupsList) unsubGroupsList();
       const q = query(collection(db, "groups"), where("memberIds", "array-contains", uid));
       unsubGroupsList = onSnapshot(q, snap => {
-        userGroups = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        renderGroupsList();
-        if (activeGroupId && !userGroups.some(g => g.id === activeGroupId)) {
-          activeGroupId = null; activeGroupData = null;
-          if (unsubActiveGroup) { unsubActiveGroup(); unsubActiveGroup = null; }
-          $("activeGroupWrap").classList.add("hidden");
-        }
+        userGroups = snap.docs.map(d => ({ id: d.id, ...d.data() })); renderGroupsList();
+        if (activeGroupId && !userGroups.some(g => g.id === activeGroupId)) { activeGroupId = null; activeGroupData = null; if (unsubActiveGroup) { unsubActiveGroup(); unsubActiveGroup = null; } $("activeGroupWrap").classList.add("hidden"); }
         if (!activeGroupId && userGroups.length > 0) selectGroup(userGroups[0].id);
       });
     }
-
     function renderGroupsList() {
-      $("groupsCountLabel").textContent = `${userGroups.length} مجموعة`;
-      const wrap = $("groupsListWrap");
-      if (!userGroups.length) {
-        wrap.innerHTML = `<span class="text-sm muted">لسه مفيش مجموعات. أنشئ مجموعة جديدة أو انضم بكود من صاحبك.</span>`;
-        return;
-      }
+      $("groupsCountLabel").textContent = `${userGroups.length} مجموعة`; const wrap = $("groupsListWrap");
+      if (!userGroups.length) { wrap.innerHTML = `<span class="text-sm muted">لسه مفيش مجموعات. أنشئ مجموعة جديدة أو انضم بكود من صاحبك.</span>`; return; }
       wrap.innerHTML = userGroups.map(g => `<button type="button" class="btn ${g.id === activeGroupId ? "btn-primary" : "btn-soft"} btn-sm grp-pick-btn" data-id="${escapeHtml(g.id)}">${escapeHtml(g.name)} (${escapeHtml(g.id)})</button>`).join("");
       wrap.querySelectorAll(".grp-pick-btn").forEach(b => b.addEventListener("click", () => selectGroup(b.dataset.id)));
     }
-
     function selectGroup(code) {
-      activeGroupId = code; renderGroupsList();
-      if (unsubActiveGroup) unsubActiveGroup();
+      activeGroupId = code; renderGroupsList(); if (unsubActiveGroup) unsubActiveGroup();
       unsubActiveGroup = onSnapshot(doc(db, "groups", code), snap => {
-        if (!snap.exists()) {
-          activeGroupId = null; activeGroupData = null;
-          $("activeGroupWrap").classList.add("hidden");
-          showToast("تم إقفال المجموعة.", "err"); return;
-        }
-        activeGroupData = { id: snap.id, ...snap.data() };
-        renderActiveGroup();
+        if (!snap.exists()) { activeGroupId = null; activeGroupData = null; $("activeGroupWrap").classList.add("hidden"); showToast("تم إقفال المجموعة.", "err"); return; }
+        activeGroupData = { id: snap.id, ...snap.data() }; renderActiveGroup();
       });
     }
-
     async function createGroup() {
       if (!currentUser) return showToast("سجّل دخول الأول.", "err");
-      const name = $("newGroupNameInput").value.trim();
-      if (!name) return showToast("اكتب اسم المجموعة.", "err");
-      const code = "NBD-" + Math.random().toString(36).slice(2, 6).toUpperCase();
-      const { level } = ensureCity();
+      const name = $("newGroupNameInput").value.trim(); if (!name) return showToast("اكتب اسم المجموعة.", "err");
+      const code = "NBD-" + Math.random().toString(36).slice(2, 6).toUpperCase(), { level, totalEarned } = ensurePoints();
       try {
         await setDoc(doc(db, "groups", code), {
-          name, ownerId: currentUser.uid, memberIds: [currentUser.uid],
-          session: { active: false, title: "", startedAt: null },
-          members: {
-            [currentUser.uid]: {
-              name: state.profile.name || "عضو", avatar: state.profile.avatar || "av_tech",
-              level, coins: state.city.coins, focusStatus: "idle", activeTaskTitle: "", activeGoalId: "", goals: []
-            }
-          },
-          sessionHistory: [],
-          feed: [{ author: state.profile.name || "عضو", text: "أنشأ المجموعة 🎉", at: Date.now(), kind: "sys" }],
-          createdAt: Date.now()
+          name, ownerId: currentUser.uid, memberIds: [currentUser.uid], session: { active: false, title: "", startedAt: null },
+          members: { [currentUser.uid]: { name: state.profile.name || "عضو", avatar: state.profile.avatar || "av_tech", level, coins: totalEarned, focusStatus: "idle", activeTaskTitle: "", activeGoalId: "", goals: [] } },
+          sessionHistory: [], feed: [{ author: state.profile.name || "عضو", text: "أنشأ المجموعة 🎉", at: Date.now(), kind: "sys" }], createdAt: Date.now()
         });
-        $("newGroupNameInput").value = "";
-        selectGroup(code);
-        showToast(`تم إنشاء المجموعة! الكود: ${code}`, "ok");
+        $("newGroupNameInput").value = ""; selectGroup(code); showToast(`تم إنشاء المجموعة! الكود: ${code}`, "ok");
       } catch (e) { showToast(friendlyError(e), "err"); }
     }
-
     async function joinGroup() {
       if (!currentUser) return showToast("سجّل دخول الأول.", "err");
-      const code = $("joinGroupCodeInput").value.trim().toUpperCase();
-      if (!code) return showToast("اكتب كود المجموعة.", "err");
-      const { level } = ensureCity();
+      const code = $("joinGroupCodeInput").value.trim().toUpperCase(); if (!code) return showToast("اكتب كود المجموعة.", "err");
+      const { level, totalEarned } = ensurePoints();
       try {
         const ref = doc(db, "groups", code), snap = await getDoc(ref);
         if (!snap.exists()) return showToast("الكود غير صحيح أو المجموعة غير موجودة.", "err");
         const data = snap.data();
-        if (Array.isArray(data.memberIds) && data.memberIds.includes(currentUser.uid)) {
-          selectGroup(code); return showToast("أنت عضو بالفعل في المجموعة دي.", "");
-        }
+        if (Array.isArray(data.memberIds) && data.memberIds.includes(currentUser.uid)) { selectGroup(code); return showToast("أنت عضو بالفعل في المجموعة دي.", ""); }
         await updateDoc(ref, {
           memberIds: arrayUnion(currentUser.uid),
-          [`members.${currentUser.uid}`]: {
-            name: state.profile.name || "عضو", avatar: state.profile.avatar || "av_tech",
-            level, coins: state.city.coins, focusStatus: "idle", activeTaskTitle: "", activeGoalId: "", goals: []
-          },
+          [`members.${currentUser.uid}`]: { name: state.profile.name || "عضو", avatar: state.profile.avatar || "av_tech", level, coins: totalEarned, focusStatus: "idle", activeTaskTitle: "", activeGoalId: "", goals: [] },
           feed: arrayUnion({ author: state.profile.name || "عضو", text: "انضم للمجموعة 👋", at: Date.now(), kind: "sys" })
         });
-        $("joinGroupCodeInput").value = "";
-        selectGroup(code);
-        showToast("تم الانضمام! دلوقتي المهام الجماعية بضعف النقاط (40 🪙) 🔥", "ok");
+        $("joinGroupCodeInput").value = ""; selectGroup(code); showToast("تم الانضمام! دلوقتي المهام الجماعية بضعف النقاط (40 🪙) 🔥", "ok");
       } catch (e) { showToast(friendlyError(e), "err"); }
     }
-
     async function leaveCurrentGroup() {
       if (!currentUser || !activeGroupId || !activeGroupData) return;
-      const uid = currentUser.uid, isOwner = activeGroupData.ownerId === uid;
-      const remaining = (activeGroupData.memberIds || []).filter(id => id !== uid);
+      const uid = currentUser.uid, isOwner = activeGroupData.ownerId === uid, remaining = (activeGroupData.memberIds || []).filter(id => id !== uid);
       if (isOwner && remaining.length === 0) return promptCloseGroupPermanently();
-
-      const nextOwnerId = remaining[0];
-      const nextOwnerName = activeGroupData.members?.[nextOwnerId]?.name || "العضو التالي";
-      openModal(`
-        <h3 style="margin:0 0 8px;">مغادرة المجموعة</h3>
-        <p class="text-sm muted">${isOwner ? `أنت مدير المجموعة حالياً. لو غادرت، هتنتقل الإدارة تلقائياً إلى <strong>${escapeHtml(nextOwnerName)}</strong>.` : `متأكد إنك عاوز تغادر مجموعة "${escapeHtml(activeGroupData.name)}"؟`}</p>
-        <div class="flex gap-2 mt-3" style="justify-content:flex-end;">
-          <button id="cancelModalBtn" class="btn btn-soft btn-sm" type="button">إلغاء</button>
-          <button id="confirmLeaveBtn" class="btn btn-danger btn-sm" type="button">تأكيد المغادرة</button>
-        </div>
-      `);
+      const nextOwnerId = remaining[0], nextOwnerName = activeGroupData.members?.[nextOwnerId]?.name || "العضو التالي";
+      openModal(`<h3 style="margin:0 0 8px;">مغادرة المجموعة</h3><p class="text-sm muted">${isOwner ? `أنت مدير المجموعة حالياً. لو غادرت، هتنتقل الإدارة تلقائياً إلى <strong>${escapeHtml(nextOwnerName)}</strong>.` : `متأكد إنك عاوز تغادر مجموعة "${escapeHtml(activeGroupData.name)}"؟`}</p><div class="flex gap-2 mt-3" style="justify-content:flex-end;"><button id="cancelModalBtn" class="btn btn-soft btn-sm" type="button">إلغاء</button><button id="confirmLeaveBtn" class="btn btn-danger btn-sm" type="button">تأكيد المغادرة</button></div>`);
       $("cancelModalBtn").onclick = closeModal;
       $("confirmLeaveBtn").onclick = async () => {
         try {
-          const payload = {
-            memberIds: arrayRemove(uid),
-            [`members.${uid}`]: deleteField(),
-            feed: arrayUnion({ author: state.profile.name || "عضو", text: isOwner ? `غادر المجموعة وانتقلت الإدارة إلى ${nextOwnerName}` : "غادر المجموعة", at: Date.now(), kind: "sys" })
-          };
+          const payload = { memberIds: arrayRemove(uid), [`members.${uid}`]: deleteField(), feed: arrayUnion({ author: state.profile.name || "عضو", text: isOwner ? `غادر المجموعة وانتقلت الإدارة إلى ${nextOwnerName}` : "غادر المجموعة", at: Date.now(), kind: "sys" }) };
           if (isOwner && nextOwnerId) payload.ownerId = nextOwnerId;
           await updateDoc(doc(db, "groups", activeGroupId), payload);
           closeModal(); activeGroupId = null; activeGroupData = null; $("activeGroupWrap").classList.add("hidden");
@@ -2318,328 +1643,107 @@
         } catch (e) { closeModal(); showToast(friendlyError(e), "err"); }
       };
     }
-
     function promptCloseGroupPermanently() {
       if (!currentUser || !activeGroupId || !activeGroupData || activeGroupData.ownerId !== currentUser.uid) return;
-      openModal(`
-        <h3 style="margin:0 0 8px; color:var(--rose);">إقفال المجموعة نهائياً</h3>
-        <p class="text-sm muted">سيتم حذف مجموعة <strong>"${escapeHtml(activeGroupData.name)}"</strong> نهائياً لكل الأعضاء مع أرشيف جلساتها ولا يمكن استرجاعها.</p>
-        <div class="flex gap-2 mt-3" style="justify-content:flex-end;">
-          <button id="cancelCloseGrpBtn" class="btn btn-soft btn-sm" type="button">إلغاء</button>
-          <button id="confirmCloseGrpBtn" class="btn btn-danger btn-sm" type="button">إقفال نهائي</button>
-        </div>
-      `);
+      openModal(`<h3 style="margin:0 0 8px; color:var(--rose);">إقفال المجموعة نهائياً</h3><p class="text-sm muted">سيتم حذف مجموعة <strong>"${escapeHtml(activeGroupData.name)}"</strong> نهائياً لكل الأعضاء مع أرشيف جلساتها ولا يمكن استرجاعها.</p><div class="flex gap-2 mt-3" style="justify-content:flex-end;"><button id="cancelCloseGrpBtn" class="btn btn-soft btn-sm" type="button">إلغاء</button><button id="confirmCloseGrpBtn" class="btn btn-danger btn-sm" type="button">إقفال نهائي</button></div>`);
       $("cancelCloseGrpBtn").onclick = closeModal;
-      $("confirmCloseGrpBtn").onclick = async () => {
-        try {
-          await deleteDoc(doc(db, "groups", activeGroupId));
-          closeModal(); activeGroupId = null; activeGroupData = null; $("activeGroupWrap").classList.add("hidden");
-          showToast("تم إقفال المجموعة وحذفها نهائياً.", "ok");
-        } catch (e) { closeModal(); showToast(friendlyError(e), "err"); }
-      };
+      $("confirmCloseGrpBtn").onclick = async () => { try { await deleteDoc(doc(db, "groups", activeGroupId)); closeModal(); activeGroupId = null; activeGroupData = null; $("activeGroupWrap").classList.add("hidden"); showToast("تم إقفال المجموعة وحذفها نهائياً.", "ok"); } catch (e) { closeModal(); showToast(friendlyError(e), "err"); } };
     }
-
     async function addGroupGoal() {
       if (!currentUser || !activeGroupId || !activeGroupData) return;
-      const title = $("grpGoalTitle").value.trim();
-      if (!title) return showToast("اكتب عنوان الهدف الأول.", "err");
-      const startTime = $("grpGoalStart").value || "20:00";
-      const duration = Math.max(5, Math.min(180, Number($("grpGoalDur").value) || 45));
+      const title = $("grpGoalTitle").value.trim(); if (!title) return showToast("اكتب عنوان الهدف الأول.", "err");
+      const startTime = $("grpGoalStart").value || "20:00", duration = Math.max(5, Math.min(180, Number($("grpGoalDur").value) || 45));
       const myM = activeGroupData.members?.[currentUser.uid] || { goals: [] };
       const goals = [...(myM.goals || []), { id: "g_" + Date.now().toString(36), title, startTime, duration, done: false, rewarded: false }];
-      try {
-        await updateDoc(doc(db, "groups", activeGroupId), {
-          [`members.${currentUser.uid}.goals`]: goals,
-          feed: arrayUnion({ author: state.profile.name || "عضو", text: `أضاف هدف: ${title} (${duration} د)`, at: Date.now(), kind: "sys" })
-        });
-        $("grpGoalTitle").value = "";
-      } catch (e) { showToast(friendlyError(e), "err"); }
+      try { await updateDoc(doc(db, "groups", activeGroupId), { [`members.${currentUser.uid}.goals`]: goals, feed: arrayUnion({ author: state.profile.name || "عضو", text: `أضاف هدف: ${title} (${duration} د)`, at: Date.now(), kind: "sys" }) }); $("grpGoalTitle").value = ""; } catch (e) { showToast(friendlyError(e), "err"); }
     }
-
     async function markGroupGoalDone(groupId, goalId, doneState) {
       if (!currentUser || !firebaseReady) return;
       try {
-        const ref = doc(db, "groups", groupId), snap = await getDoc(ref);
-        if (!snap.exists()) return;
-        const gData = snap.data(), myM = gData.members?.[currentUser.uid];
-        if (!myM) return;
-        const memberCount = (gData.memberIds || []).length;
-        let goalTitle = "", shouldReward = false;
-        const updatedGoals = (myM.goals || []).map(g => {
-          if (g.id === goalId) {
-            goalTitle = g.title;
-            if (doneState && !g.rewarded) shouldReward = true;
-            return { ...g, done: doneState, rewarded: g.rewarded || doneState };
-          }
-          return g;
-        });
-
-        await updateDoc(ref, {
-          [`members.${currentUser.uid}.goals`]: updatedGoals,
-          feed: arrayUnion({ author: state.profile.name || "عضو", text: doneState ? `أنهى المهمة: ${goalTitle} ✅` : `أعاد فتح: ${goalTitle}`, at: Date.now(), kind: "sys" })
-        });
-
+        const ref = doc(db, "groups", groupId), snap = await getDoc(ref); if (!snap.exists()) return;
+        const gData = snap.data(), myM = gData.members?.[currentUser.uid]; if (!myM) return;
+        const memberCount = (gData.memberIds || []).length; let goalTitle = "", shouldReward = false;
+        const updatedGoals = (myM.goals || []).map(g => { if (g.id === goalId) { goalTitle = g.title; if (doneState && !g.rewarded) shouldReward = true; return { ...g, done: doneState, rewarded: g.rewarded || doneState }; } return g; });
+        await updateDoc(ref, { [`members.${currentUser.uid}.goals`]: updatedGoals, feed: arrayUnion({ author: state.profile.name || "عضو", text: doneState ? `أنهى المهمة: ${goalTitle} ✅` : `أعاد فتح: ${goalTitle}`, at: Date.now(), kind: "sys" }) });
         if (shouldReward) {
-          if (memberCount >= 2) {
-            awardCoins(40, "عاش! كسبت +40 عملة 🪙🔥 (ضعف النقاط للمذاكرة الجماعية!)");
-          } else {
-            awardCoins(20, "كسبت +20 عملة 🪙 — ضيف صاحبك للمجموعة عشان تاخد ضعف النقاط (40 🪙)!");
-          }
+          if (memberCount >= 2) awardCoins(40, "عاش! كسبت +40 عملة 🪙🔥 (ضعف النقاط للمذاكرة الجماعية!)");
+          else awardCoins(20, "كسبت +20 عملة 🪙 — ضيف صاحبك للمجموعة عشان تاخد ضعف النقاط (40 🪙)!");
         }
       } catch (e) { showToast(friendlyError(e), "err"); }
     }
-
     async function sendGroupChatMessage(text) {
       if (!currentUser || !activeGroupId || !text.trim()) return;
-      try {
-        await updateDoc(doc(db, "groups", activeGroupId), {
-          feed: arrayUnion({
-            uid: currentUser.uid,
-            author: state.profile.name || "عضو",
-            avatar: state.profile.avatar || "av_tech",
-            text: text.trim(),
-            at: Date.now(),
-            kind: "chat"
-          })
-        });
-      } catch (e) { showToast(friendlyError(e), "err"); }
+      try { await updateDoc(doc(db, "groups", activeGroupId), { feed: arrayUnion({ uid: currentUser.uid, author: state.profile.name || "عضو", avatar: state.profile.avatar || "av_tech", text: text.trim(), at: Date.now(), kind: "chat" }) }); } catch (e) { showToast(friendlyError(e), "err"); }
     }
-
-    async function cheerMember(targetName) {
-      if (!currentUser || !activeGroupId) return;
-      updateDoc(doc(db, "groups", activeGroupId), {
-        feed: arrayUnion({ author: state.profile.name || "عضو", text: `بعت تشجيع لـ ${targetName} 👏🔥 عاش استمر!`, at: Date.now(), kind: "sys" })
-      }).then(() => showToast(`بعتّ تشجيع لـ ${targetName} 👏`, "ok")).catch(() => {});
-    }
-
-    async function startGroupSession() {
-      if (!currentUser || !activeGroupId) return;
-      const title = `جلسة ${new Date().toLocaleDateString("ar-EG", { weekday: "long" })}`;
-      updateDoc(doc(db, "groups", activeGroupId), {
-        session: { active: true, title, startedAt: Date.now() },
-        feed: arrayUnion({ author: state.profile.name || "المدير", text: "بدأ جلسة مذاكرة جديدة 🚀", at: Date.now(), kind: "sys" })
-      }).catch(e => showToast(friendlyError(e), "err"));
-    }
-
+    async function cheerMember(targetName) { if (!currentUser || !activeGroupId) return; updateDoc(doc(db, "groups", activeGroupId), { feed: arrayUnion({ author: state.profile.name || "عضو", text: `بعت تشجيع لـ ${targetName} 👏🔥 عاش استمر!`, at: Date.now(), kind: "sys" }) }).then(() => showToast(`بعتّ تشجيع لـ ${targetName} 👏`, "ok")).catch(() => {}); }
+    async function startGroupSession() { if (!currentUser || !activeGroupId) return; updateDoc(doc(db, "groups", activeGroupId), { session: { active: true, title: `جلسة ${new Date().toLocaleDateString("ar-EG", { weekday: "long" })}`, startedAt: Date.now() }, feed: arrayUnion({ author: state.profile.name || "المدير", text: "بدأ جلسة مذاكرة جديدة 🚀", at: Date.now(), kind: "sys" }) }).catch(e => showToast(friendlyError(e), "err")); }
     async function endGroupSessionAndArchive() {
       if (!currentUser || !activeGroupId || !activeGroupData) return;
-      const sess = activeGroupData.session || {};
-      const elapsedSec = sess.startedAt ? Math.max(60, Math.floor((Date.now() - sess.startedAt) / 1000)) : 0;
-      const hrs = Math.floor(elapsedSec / 3600), mins = Math.floor((elapsedSec % 3600) / 60);
-      const durationText = hrs > 0 ? `${hrs} س ${mins} د` : `${mins} دقيقة`;
-      const memberIds = activeGroupData.memberIds || [];
-      const membersSummary = memberIds.map(uid => {
-        const m = activeGroupData.members?.[uid]; if (!m) return null;
-        return `${m.name}: ${(m.goals||[]).filter(g=>g.done).length}/${(m.goals||[]).length}`;
-      }).filter(Boolean).join(" • ");
-
-      const resetMembers = {};
-      memberIds.forEach(uid => {
-        if (activeGroupData.members?.[uid]) {
-          resetMembers[`members.${uid}.focusStatus`] = "idle";
-          resetMembers[`members.${uid}.activeTaskTitle`] = "";
-          resetMembers[`members.${uid}.goals`] = [];
-        }
-      });
+      const sess = activeGroupData.session || {}, elapsedSec = sess.startedAt ? Math.max(60, Math.floor((Date.now() - sess.startedAt) / 1000)) : 0;
+      const hrs = Math.floor(elapsedSec / 3600), mins = Math.floor((elapsedSec % 3600) / 60), durationText = hrs > 0 ? `${hrs} س ${mins} د` : `${mins} دقيقة`;
+      const memberIds = activeGroupData.memberIds || [], membersSummary = memberIds.map(uid => { const m = activeGroupData.members?.[uid]; return m ? `${m.name}: ${(m.goals||[]).filter(g=>g.done).length}/${(m.goals||[]).length}` : null; }).filter(Boolean).join(" • ");
+      const resetMembers = {}; memberIds.forEach(uid => { if (activeGroupData.members?.[uid]) { resetMembers[`members.${uid}.focusStatus`] = "idle"; resetMembers[`members.${uid}.activeTaskTitle`] = ""; resetMembers[`members.${uid}.goals`] = []; } });
       try {
-        await updateDoc(doc(db, "groups", activeGroupId), {
-          session: { active: false, title: "", startedAt: null },
-          sessionHistory: arrayUnion({ id: "s_" + Date.now().toString(36), title: sess.title || "جلسة مذاكرة", dateStr: getLogicalDateStr(0), durationText, endedAt: Date.now(), membersSummary }),
-          feed: arrayUnion({ author: state.profile.name || "المدير", text: `أنهى الجلسة وحفظها في الأرشيف (${durationText})`, at: Date.now(), kind: "sys" }),
-          ...resetMembers
-        });
+        await updateDoc(doc(db, "groups", activeGroupId), { session: { active: false, title: "", startedAt: null }, sessionHistory: arrayUnion({ id: "s_" + Date.now().toString(36), title: sess.title || "جلسة مذاكرة", dateStr: getLogicalDateStr(0), durationText, endedAt: Date.now(), membersSummary }), feed: arrayUnion({ author: state.profile.name || "المدير", text: `أنهى الجلسة وحفظها في الأرشيف (${durationText})`, at: Date.now(), kind: "sys" }), ...resetMembers });
         showToast("تم إنهاء الجلسة وحفظها في الأرشيف!", "ok");
       } catch (e) { showToast(friendlyError(e), "err"); }
     }
-
     function renderActiveGroup() {
       const grp = activeGroupData; if (!grp || !currentUser) return;
-      $("activeGroupWrap").classList.remove("hidden");
-      $("grpNameTitle").textContent = grp.name;
-      $("grpCodeBadge").textContent = grp.id;
-
-      const isOwner = grp.ownerId === currentUser.uid;
-      const sess = grp.session || {};
-      $("startSessionBtn").classList.toggle("hidden", !isOwner || !!sess.active);
-      $("endSessionBtn").classList.toggle("hidden", !isOwner || !sess.active);
-      $("closeGroupBtn").classList.toggle("hidden", !isOwner);
-      $("grpSessionClock").classList.toggle("hidden", !sess.active);
+      $("activeGroupWrap").classList.remove("hidden"); $("grpNameTitle").textContent = grp.name; $("grpCodeBadge").textContent = grp.id;
+      const isOwner = grp.ownerId === currentUser.uid, sess = grp.session || {};
+      $("startSessionBtn").classList.toggle("hidden", !isOwner || !!sess.active); $("endSessionBtn").classList.toggle("hidden", !isOwner || !sess.active);
+      $("closeGroupBtn").classList.toggle("hidden", !isOwner); $("grpSessionClock").classList.toggle("hidden", !sess.active);
       $("grpSessionSub").textContent = sess.active ? `جلسة شغالة الآن — ${sess.title || "مذاكرة جماعية"}` : (isOwner ? "أنت مدير المجموعة — ابدأ جلسة جديدة وقت ما تحب" : "في انتظار مدير المجموعة يبدأ الجلسة");
-
       clearInterval(sessionClockInterval);
       if (sess.active && sess.startedAt) {
-        const tick = () => {
-          const sec = Math.max(0, Math.floor((Date.now() - sess.startedAt) / 1000));
-          $("grpSessionClock").textContent = `${String(Math.floor(sec/3600)).padStart(2,"0")}:${String(Math.floor((sec%3600)/60)).padStart(2,"0")}:${String(sec%60).padStart(2,"0")}`;
-        };
+        const tick = () => { const sec = Math.max(0, Math.floor((Date.now() - sess.startedAt) / 1000)); $("grpSessionClock").textContent = `${String(Math.floor(sec/3600)).padStart(2,"0")}:${String(Math.floor((sec%3600)/60)).padStart(2,"0")}:${String(sec%60).padStart(2,"0")}`; };
         tick(); sessionClockInterval = setInterval(tick, 1000);
       }
-
       const activeIds = Array.isArray(grp.memberIds) ? grp.memberIds : [];
       $("grpBonusBanner").innerHTML = activeIds.length >= 2
         ? `<span>🔥 <strong>بونص المذاكرة الجماعية مفعّل!</strong> كل مهمة تنجزها هنا بتديك <strong>40 عملة 🪙</strong> (ضعف النقاط) بدلاً من 20.</span>`
         : `<span>💡 أنت لوحدك في المجموعة حالياً (20 🪙 للمهمة). ابعت الكود <strong>${escapeHtml(grp.id)}</strong> لصاحبك عشان تفعّل <strong>ضعف النقاط (40 🪙)</strong>!</span>`;
-
-      const membersArr = activeIds
-        .map(uid => ({ uid, ...(grp.members?.[uid] || { name: "عضو", avatar: "av_tech", level: 1, coins: 0, focusStatus: "idle", goals: [] }) }))
-        .sort((a, b) => (b.goals || []).filter(g => g.done).length - (a.goals || []).filter(g => g.done).length);
-
-      $("grpMembersCount").textContent = `${membersArr.length} أعضاء`;
-      const mWrap = $("grpMembersWrap");
-      mWrap.innerHTML = "";
-
+      const membersArr = activeIds.map(uid => ({ uid, ...(grp.members?.[uid] || { name: "عضو", avatar: "av_tech", level: 1, coins: 0, focusStatus: "idle", goals: [] }) })).sort((a, b) => (b.goals || []).filter(g => g.done).length - (a.goals || []).filter(g => g.done).length);
+      $("grpMembersCount").textContent = `${membersArr.length} أعضاء`; const mWrap = $("grpMembersWrap"); mWrap.innerHTML = "";
       membersArr.forEach((m, rankIdx) => {
-        const isMe = m.uid === currentUser.uid;
-        const isThisOwner = m.uid === grp.ownerId;
-        const goals = m.goals || [], doneCount = goals.filter(g => g.done).length;
-        const pct = goals.length ? Math.round((doneCount / goals.length) * 100) : 0;
-        const mLevel = m.level || 1, mCoins = m.coins || 0;
+        const isMe = m.uid === currentUser.uid, isThisOwner = m.uid === grp.ownerId, goals = m.goals || [], doneCount = goals.filter(g => g.done).length, pct = goals.length ? Math.round((doneCount / goals.length) * 100) : 0;
         const stCls = m.focusStatus === "focusing" ? "focusing" : m.focusStatus === "break" ? "break" : "idle";
         const stTxt = m.focusStatus === "focusing" ? `في التركيز: ${m.activeTaskTitle || ""}` : m.focusStatus === "break" ? "استراحة" : "متاح";
-
-        const card = document.createElement("div");
-        card.className = "member-card";
-        card.innerHTML = `
-          <div class="flex justify-between items-center gap-2 wrap">
-            <div class="flex items-center gap-2">
-              ${renderAvatarHtml(m.avatar, 42)}
-              <div>
-                <div class="flex items-center gap-1 wrap">
-                  <span class="bold">${escapeHtml(m.name)}</span>
-                  ${isThisOwner ? '<span class="text-xs" style="color:var(--primary);">(المدير)</span>' : ""}
-                  ${rankIdx === 0 && doneCount > 0 ? "🏆" : ""}
-                </div>
-                <div class="flex items-center gap-1 mt-1 wrap">
-                  <span class="pill-badge level" style="padding:2px 7px; font-size:11px;">⭐ Lv. ${mLevel}</span>
-                  <span class="pill-badge coins" style="padding:2px 7px; font-size:11px;">🪙 ${mCoins}</span>
-                  <span class="text-xs muted">(${doneCount}/${goals.length})</span>
-                </div>
-              </div>
-            </div>
-            <div class="flex items-center gap-1">
-              <span class="status-dot ${stCls}">${stCls === "focusing" ? '<span class="pulse-circle"></span>' : ""}${escapeHtml(stTxt)}</span>
-              ${!isMe ? `<button type="button" class="btn btn-soft btn-sm cheer-btn" title="بعت تشجيع">👏</button>` : ""}
-            </div>
-          </div>
-          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
-          <div class="flex" style="flex-direction:column; gap:6px;">
-            ${goals.length === 0 ? `<span class="text-xs muted">لم يضف أهدافاً للجلسة بعد</span>` : goals.map(g => `
-              <div class="goal-row ${g.done ? "done" : ""}">
-                <div>
-                  <div class="goal-title bold text-sm">${escapeHtml(g.title)}</div>
-                  <div class="text-xs muted">⏰ ${escapeHtml(g.startTime || "—")} • ${Number(g.duration) || 45} د</div>
-                </div>
-                ${isMe ? `
-                  <div class="flex gap-1">
-                    ${!g.done ? `<button type="button" class="btn btn-primary btn-sm grp-start-pomo" data-gid="${g.id}" data-title="${escapeHtml(g.title)}" data-dur="${Number(g.duration) || 45}">البدء في التنفيذ</button>` : ""}
-                    <button type="button" class="btn ${g.done ? "btn-soft" : "btn-green-soft"} btn-sm grp-toggle-done" data-gid="${g.id}" data-done="${g.done ? "1" : "0"}">${g.done ? "إعادة" : "تم إنهاء المهمة"}</button>
-                  </div>
-                ` : `<span class="text-xs bold" style="color:${g.done ? "var(--green)" : "var(--muted)"};">${g.done ? "انتهت ✓" : "جاري"}</span>`}
-              </div>
-            `).join("")}
-          </div>
-        `;
-        const cheerBtn = card.querySelector(".cheer-btn");
-        if (cheerBtn) cheerBtn.addEventListener("click", () => cheerMember(m.name));
+        const card = document.createElement("div"); card.className = "member-card";
+        card.innerHTML = `<div class="flex justify-between items-center gap-2 wrap"><div class="flex items-center gap-2">${renderAvatarHtml(m.avatar, 42)}<div><div class="flex items-center gap-1 wrap"><span class="bold">${escapeHtml(m.name)}</span>${isThisOwner ? '<span class="text-xs" style="color:var(--primary);">(المدير)</span>' : ""}${rankIdx === 0 && doneCount > 0 ? "🏆" : ""}</div><div class="flex items-center gap-1 mt-1 wrap"><span class="pill-badge level" style="padding:2px 7px; font-size:11px;">⭐ Lv. ${m.level || 1}</span><span class="pill-badge coins" style="padding:2px 7px; font-size:11px;">🪙 ${m.coins || 0}</span><span class="text-xs muted">(${doneCount}/${goals.length})</span></div></div></div><div class="flex items-center gap-1"><span class="status-dot ${stCls}">${stCls === "focusing" ? '<span class="pulse-circle"></span>' : ""}${escapeHtml(stTxt)}</span>${!isMe ? `<button type="button" class="btn btn-soft btn-sm cheer-btn">👏</button>` : ""}</div></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div><div class="flex" style="flex-direction:column; gap:6px;">${goals.length === 0 ? `<span class="text-xs muted">لم يضف أهدافاً للجلسة بعد</span>` : goals.map(g => `<div class="goal-row ${g.done ? "done" : ""}"><div><div class="goal-title bold text-sm">${escapeHtml(g.title)}</div><div class="text-xs muted">⏰ ${escapeHtml(g.startTime || "—")} • ${Number(g.duration) || 45} د</div></div>${isMe ? `<div class="flex gap-1">${!g.done ? `<button type="button" class="btn btn-primary btn-sm grp-start-pomo" data-gid="${g.id}" data-title="${escapeHtml(g.title)}" data-dur="${Number(g.duration) || 45}">البدء في التنفيذ</button>` : ""}<button type="button" class="btn ${g.done ? "btn-soft" : "btn-green-soft"} btn-sm grp-toggle-done" data-gid="${g.id}" data-done="${g.done ? "1" : "0"}">${g.done ? "إعادة" : "تم إنهاء المهمة"}</button></div>` : `<span class="text-xs bold" style="color:${g.done ? "var(--green)" : "var(--muted)"};">${g.done ? "انتهت ✓" : "جاري"}</span>`}</div>`).join("")}</div>`;
+        const cheerBtn = card.querySelector(".cheer-btn"); if (cheerBtn) cheerBtn.addEventListener("click", () => cheerMember(m.name));
         card.querySelectorAll(".grp-start-pomo").forEach(btn => btn.addEventListener("click", () => startPomodoro({ source: "group", groupId: grp.id, goalId: btn.dataset.gid, title: btn.dataset.title, durationSec: (Number(btn.dataset.dur) || 45) * 60 })));
         card.querySelectorAll(".grp-toggle-done").forEach(btn => btn.addEventListener("click", () => markGroupGoalDone(grp.id, btn.dataset.gid, btn.dataset.done !== "1")));
         mWrap.appendChild(card);
       });
-
-      // Live Chat + System Feed
-      const feed = (grp.feed || []).slice(-40);
       const feedWrap = $("grpFeedWrap");
-      feedWrap.innerHTML = feed.map(f => {
+      feedWrap.innerHTML = (grp.feed || []).slice(-40).map(f => {
         const timeStr = f.at ? new Date(f.at).toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" }) : "";
-        if (f.kind === "chat") {
-          const isMine = f.uid === currentUser.uid;
-          return `<div class="chat-msg ${isMine ? "mine" : ""}">
-            ${renderAvatarHtml(f.avatar || "av_tech", 30)}
-            <div style="flex:1; min-width:0;">
-              <div class="flex justify-between text-xs"><strong>${escapeHtml(f.author)}</strong><span class="muted">${timeStr}</span></div>
-              <div style="word-break:break-word;">${escapeHtml(f.text)}</div>
-            </div>
-          </div>`;
-        }
+        if (f.kind === "chat") return `<div class="chat-msg ${f.uid === currentUser.uid ? "mine" : ""}">${renderAvatarHtml(f.avatar || "av_tech", 30)}<div style="flex:1; min-width:0;"><div class="flex justify-between text-xs"><strong>${escapeHtml(f.author)}</strong><span class="muted">${timeStr}</span></div><div style="word-break:break-word;">${escapeHtml(f.text)}</div></div></div>`;
         return `<div class="chat-msg sys">• <strong>${escapeHtml(f.author)}</strong> ${escapeHtml(f.text)} <span style="opacity:.7;">(${timeStr})</span></div>`;
       }).join("") || `<span class="text-xs muted">ابدأ الكلام مع أصحابك في المجموعة!</span>`;
       feedWrap.scrollTop = feedWrap.scrollHeight;
-
-      const hist = [...(grp.sessionHistory || [])].reverse();
-      $("grpHistoryWrap").innerHTML = hist.map(h => `
-        <div style="background:var(--bg); padding:9px 11px; border-radius:11px; border:1px solid var(--border);">
-          <div class="flex justify-between text-xs bold"><span>${escapeHtml(h.title)}</span><span style="color:var(--primary);">${escapeHtml(h.durationText)}</span></div>
-          <div class="text-xs muted mt-1">${escapeHtml(h.dateStr)} — ${escapeHtml(h.membersSummary || "")}</div>
-        </div>
-      `).join("") || `<span class="text-xs muted">لا توجد جلسات محفوظة بعد</span>`;
+      $("grpHistoryWrap").innerHTML = [...(grp.sessionHistory || [])].reverse().map(h => `<div style="background:var(--bg); padding:9px 11px; border-radius:11px; border:1px solid var(--border);"><div class="flex justify-between text-xs bold"><span>${escapeHtml(h.title)}</span><span style="color:var(--primary);">${escapeHtml(h.durationText)}</span></div><div class="text-xs muted mt-1">${escapeHtml(h.dateStr)} — ${escapeHtml(h.membersSummary || "")}</div></div>`).join("") || `<span class="text-xs muted">لا توجد جلسات محفوظة بعد</span>`;
     }
 
-    /* ===================== 14. ACCOUNT, AVATAR PICKER & BACKUP ===================== */
     function renderAccount() {
-      $("accNameInput").value = state.profile.name || "";
-      $("accGoalHours").value = state.profile.goalHours || 6;
+      $("accNameInput").value = state.profile.name || ""; $("accGoalHours").value = state.profile.goalHours || 6;
       $("accEmailLabel").textContent = currentUser ? currentUser.email : "وضع بدون حساب (محلي)";
       $("sideUserLabel").textContent = currentUser ? (state.profile.name || currentUser.email) : "وضع الجهاز";
-      $("signOutBtn").classList.toggle("hidden", !currentUser);
-      $("dangerZoneCard").classList.toggle("hidden", !currentUser);
-      $("switchToAuthBtn").classList.toggle("hidden", !!currentUser);
-
-      $("avatarPicker").innerHTML = AVATAR_LIST.map(av => `
-        <button type="button" class="avatar-pick-btn ${state.profile.avatar === av.id ? "active" : ""}" data-av="${av.id}">
-          ${renderAvatarHtml(av.id, 52)}
-          <span class="text-xs bold">${av.name}</span>
-        </button>
-      `).join("");
-      $("avatarPicker").querySelectorAll(".avatar-pick-btn").forEach(b => {
-        b.addEventListener("click", () => {
-          state.profile.avatar = b.dataset.av;
-          renderAccount();
-          updateHeaderBadges();
-        });
-      });
+      $("signOutBtn").classList.toggle("hidden", !currentUser); $("dangerZoneCard").classList.toggle("hidden", !currentUser); $("switchToAuthBtn").classList.toggle("hidden", !!currentUser);
+      $("avatarPicker").innerHTML = AVATAR_LIST.map(av => `<button type="button" class="avatar-pick-btn ${state.profile.avatar === av.id ? "active" : ""}" data-av="${av.id}">${renderAvatarHtml(av.id, 52)}<span class="text-xs bold">${av.name}</span></button>`).join("");
+      $("avatarPicker").querySelectorAll(".avatar-pick-btn").forEach(b => b.addEventListener("click", () => { state.profile.avatar = b.dataset.av; renderAccount(); updateHeaderBadges(); }));
     }
 
-    function buildSelfContainedHtml() {
-      const clone = document.documentElement.cloneNode(true);
-      const dataScript = clone.querySelector("#nabd-embedded-data");
-      if (dataScript) dataScript.textContent = JSON.stringify(state);
-      return "<!DOCTYPE html>\n" + clone.outerHTML;
-    }
-
-    function downloadSelfHtml() {
-      const blob = new Blob([buildSelfContainedHtml()], { type: "text/html;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url; a.download = `nabd-backup-${getLogicalDateStr(0)}.html`; a.click(); URL.revokeObjectURL(url);
-      showToast("تم تحميل نسخة HTML محفوظ فيها كل بياناتك!", "ok");
-    }
-
-    async function linkHtmlFile() {
-      if (!window.showSaveFilePicker) return showToast("متصفحك لا يدعم الربط المباشر، استخدم تحميل نسخة HTML.", "err");
-      try {
-        linkedFileHandle = await window.showSaveFilePicker({ suggestedName: "nabd-day.html", types: [{ description: "HTML File", accept: { "text/html": [".html"] } }] });
-        await autoWriteLinkedHtml();
-        showToast("تم ربط الملف! أي تعديل هيتحفظ جواه تلقائياً.", "ok");
-      } catch {}
-    }
-
-    async function autoWriteLinkedHtml() {
-      if (!linkedFileHandle) return;
-      try { const w = await linkedFileHandle.createWritable(); await w.write(buildSelfContainedHtml()); await w.close(); } catch {}
-    }
+    function buildSelfContainedHtml() { const clone = document.documentElement.cloneNode(true), ds = clone.querySelector("#nabd-embedded-data"); if (ds) ds.textContent = JSON.stringify(state); return "<!DOCTYPE html>\n" + clone.outerHTML; }
+    function downloadSelfHtml() { const blob = new Blob([buildSelfContainedHtml()], { type: "text/html;charset=utf-8" }), url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = `nabd-backup-${getLogicalDateStr(0)}.html`; a.click(); URL.revokeObjectURL(url); showToast("تم تحميل نسخة HTML محفوظ فيها كل بياناتك!", "ok"); }
+    async function linkHtmlFile() { if (!window.showSaveFilePicker) return showToast("متصفحك لا يدعم الربط المباشر، استخدم تحميل نسخة HTML.", "err"); try { linkedFileHandle = await window.showSaveFilePicker({ suggestedName: "nabd-day.html", types: [{ description: "HTML File", accept: { "text/html": [".html"] } }] }); await autoWriteLinkedHtml(); showToast("تم ربط الملف! أي تعديل هيتحفظ جواه تلقائياً.", "ok"); } catch {} }
+    async function autoWriteLinkedHtml() { if (!linkedFileHandle) return; try { const w = await linkedFileHandle.createWritable(); await w.write(buildSelfContainedHtml()); await w.close(); } catch {} }
 
     function openDeleteAccountModal() {
       if (!currentUser) return;
-      openModal(`
-        <h3 style="margin:0 0 8px; color:var(--rose);">مسح الحساب والبيانات نهائياً</h3>
-        <p class="text-xs muted">تحذير: هيتم حذف كل بياناتك السحابية ومدينتك ومغادرة مجموعاتك وحذف حسابك نهائياً بدون إمكانية استرجاع.</p>
-        <div class="mt-2"><label class="field-label">كلمة المرور الحالية</label><input id="delAccPass" class="input input-sm" type="password" /></div>
-        <div class="mt-2"><label class="field-label">اكتب الجملة دي بالضبط: <strong>امسح حسابي</strong></label><input id="delAccConfirm" class="input input-sm" type="text" placeholder="امسح حسابي" /></div>
-        <div class="flex gap-2 mt-3" style="justify-content:flex-end;">
-          <button id="cancelDelAccBtn" class="btn btn-soft btn-sm" type="button">إلغاء</button>
-          <button id="confirmDelAccBtn" class="btn btn-danger btn-sm" type="button">تأكيد المسح</button>
-        </div>
-      `);
+      openModal(`<h3 style="margin:0 0 8px; color:var(--rose);">مسح الحساب والبيانات نهائياً</h3><p class="text-xs muted">تحذير: هيتم حذف كل بياناتك السحابية ومغادرة مجموعاتك وحذف حسابك نهائياً بدون إمكانية استرجاع.</p><div class="mt-2"><label class="field-label">كلمة المرور الحالية</label><input id="delAccPass" class="input input-sm" type="password" /></div><div class="mt-2"><label class="field-label">اكتب الجملة دي بالضبط: <strong>امسح حسابي</strong></label><input id="delAccConfirm" class="input input-sm" type="text" placeholder="امسح حسابي" /></div><div class="flex gap-2 mt-3" style="justify-content:flex-end;"><button id="cancelDelAccBtn" class="btn btn-soft btn-sm" type="button">إلغاء</button><button id="confirmDelAccBtn" class="btn btn-danger btn-sm" type="button">تأكيد المسح</button></div>`);
       $("cancelDelAccBtn").onclick = closeModal;
       $("confirmDelAccBtn").onclick = async () => {
         const pass = $("delAccPass").value, phrase = $("delAccConfirm").value.trim();
@@ -2651,91 +1755,52 @@
           for (const g of userGroups) {
             const rem = (g.memberIds || []).filter(id => id !== uid);
             if (g.ownerId === uid && rem.length === 0) await deleteDoc(doc(db, "groups", g.id));
-            else {
-              const upd = { memberIds: arrayRemove(uid), [`members.${uid}`]: deleteField() };
-              if (g.ownerId === uid && rem[0]) upd.ownerId = rem[0];
-              await updateDoc(doc(db, "groups", g.id), upd);
-            }
+            else { const upd = { memberIds: arrayRemove(uid), [`members.${uid}`]: deleteField() }; if (g.ownerId === uid && rem[0]) upd.ownerId = rem[0]; await updateDoc(doc(db, "groups", g.id), upd); }
           }
-          await deleteDoc(doc(db, "users", uid));
-          await deleteUser(currentUser);
+          await deleteDoc(doc(db, "users", uid)); await deleteUser(currentUser);
           localStorage.clear(); closeModal(); showToast("تم مسح حسابك وكل بياناتك.", "ok"); location.reload();
         } catch (e) { showToast(friendlyError(e), "err"); }
       };
     }
 
-    /* ===================== 15. NAVIGATION & EVENTS ===================== */
     function switchTab(tab) {
       activeTab = tab;
-      ["today", "stats", "city", "groups", "account"].forEach(t => $("tab-" + t).classList.toggle("hidden", t !== tab));
+      ["today", "stats", "groups", "account"].forEach(t => $("tab-" + t).classList.toggle("hidden", t !== tab));
       document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-      const titles = {
-        today: ["نبض اليوم", "سجّل مهامك وساعاتك أول بأول"],
-        stats: ["الإحصائيات والتقارير", "تطور تركيزك وتنزيل التقارير المفصّلة"],
-        city: ["مدينتي", "حوّل إنجازاتك لعملات وابنِ مدينتك"],
-        groups: ["مجموعات المذاكرة", "ذاكر لايف وخد ضعف النقاط مع أصحابك"],
-        account: ["الحساب والإعدادات", "أفاتارك ومزامنة ونسخ بياناتك"]
-      };
-      $("pageTitle").textContent = titles[tab][0];
-      $("pageSub").textContent = titles[tab][1];
+      const titles = { today: ["نبض اليوم", "سجّل مهامك وساعاتك أول بأول"], stats: ["الإحصائيات والتقارير", "تطور تركيزك وتنزيل التقارير المفصّلة"], groups: ["مجموعات المذاكرة", "ذاكر لايف وخد ضعف النقاط مع أصحابك"], account: ["الحساب والإعدادات", "أفاتارك ومزامنة ونسخ بياناتك"] };
+      $("pageTitle").textContent = titles[tab][0]; $("pageSub").textContent = titles[tab][1];
       if (tab === "stats") renderStats();
-      if (tab === "city") renderCity();
       if (tab === "groups") { $("groupsOfflineNotice").classList.toggle("hidden", !!currentUser); $("groupsMainWrap").classList.toggle("hidden", !currentUser); }
       if (tab === "account") renderAccount();
     }
 
-    function renderAll() {
-      ensureCity();
-      renderTodayHeaderAndInputs();
-      renderTasks();
-      renderSlots();
-      updateDerivedTodayUI();
-      renderAccount();
-      if (activeTab === "stats") renderStats();
-      if (activeTab === "city") renderCity();
-    }
-
+    function renderAll() { ensurePoints(); renderTodayHeaderAndInputs(); renderTasks(); renderSlots(); updateDerivedTodayUI(); renderAccount(); if (activeTab === "stats") renderStats(); }
     function showApp() { $("authScreen").classList.add("hidden"); $("appShell").classList.remove("hidden"); $("bottomNav").classList.remove("hidden"); renderAll(); switchTab(activeTab); }
     function showAuth() { $("authScreen").classList.remove("hidden"); $("appShell").classList.add("hidden"); $("bottomNav").classList.add("hidden"); }
 
     let authMode = "login";
     $("tabLoginBtn").onclick = () => { authMode="login"; $("tabLoginBtn").classList.add("active"); $("tabSignupBtn").classList.remove("active"); $("signupNameWrap").classList.add("hidden"); $("authSubmitBtn").textContent="دخول"; };
     $("tabSignupBtn").onclick = () => { authMode="signup"; $("tabSignupBtn").classList.add("active"); $("tabLoginBtn").classList.remove("active"); $("signupNameWrap").classList.remove("hidden"); $("authSubmitBtn").textContent="إنشاء حساب"; };
-
     $("authForm").addEventListener("submit", async e => {
       e.preventDefault();
       if (!firebaseReady) return showToast("خدمة الحسابات غير متاحة حالياً، تقدر تكمل بدون حساب.", "err");
       const email = $("authEmail").value.trim(), pass = $("authPass").value, name = $("authName").value.trim();
       $("authSubmitBtn").disabled = true;
       try {
-        if (authMode === "signup") {
-          await createUserWithEmailAndPassword(auth, email, pass);
-          if (name) state.profile.name = name;
-          localStorage.removeItem(LS_MODE); await flushCloudSaveNow();
-          showToast("أهلاً بيك في نبض يومك!", "ok");
-        } else {
-          await signInWithEmailAndPassword(auth, email, pass);
-          localStorage.removeItem(LS_MODE); showToast("نورتنا من تاني!", "ok");
-        }
+        if (authMode === "signup") { await createUserWithEmailAndPassword(auth, email, pass); if (name) state.profile.name = name; localStorage.removeItem(LS_MODE); await flushCloudSaveNow(); showToast("أهلاً بيك في نبض يومك!", "ok"); }
+        else { await signInWithEmailAndPassword(auth, email, pass); localStorage.removeItem(LS_MODE); showToast("نورتنا من تاني!", "ok"); }
       } catch (err) { showToast(friendlyError(err), "err"); }
       finally { $("authSubmitBtn").disabled = false; }
     });
-
-    $("forgotPassBtn").onclick = async () => {
-      const email = $("authEmail").value.trim();
-      if (!email) return showToast("اكتب بريدك الإلكتروني فوق الأول.", "err");
-      try { if (firebaseReady) await sendPasswordResetEmail(auth, email); } catch {}
-      showToast("لو البريد ده مسجل عندنا، بعتنالك رابط إعادة تعيين كلمة المرور عليه.", "ok");
-    };
+    $("forgotPassBtn").onclick = async () => { const email = $("authEmail").value.trim(); if (!email) return showToast("اكتب بريدك الإلكتروني فوق الأول.", "err"); try { if (firebaseReady) await sendPasswordResetEmail(auth, email); } catch {} showToast("لو البريد ده مسجل عندنا، بعتنالك رابط إعادة تعيين كلمة المرور عليه.", "ok"); };
     $("continueOfflineBtn").onclick = () => { localStorage.setItem(LS_MODE, "offline"); showApp(); };
     document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
 
-    function applyTheme(t) { document.documentElement.setAttribute("data-theme", t); localStorage.setItem(LS_THEME, t); if (activeTab === "city") renderCity(); }
+    function applyTheme(t) { document.documentElement.setAttribute("data-theme", t); localStorage.setItem(LS_THEME, t); }
     const toggleTheme = () => applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
-    $("themeToggleSide").onclick = toggleTheme; $("themeToggleTop").onclick = toggleTheme;
-    applyTheme(localStorage.getItem(LS_THEME) || "light");
+    $("themeToggleSide").onclick = toggleTheme; $("themeToggleTop").onclick = toggleTheme; applyTheme(localStorage.getItem(LS_THEME) || "light");
 
-    $("clearSeedBtn").onclick = () => { state.days[getLogicalDateStr(0)] = emptyDay(); state.city = defaultCity(); localStorage.setItem(LS_SEEDED, "done"); $("seedBanner").classList.add("hidden"); markDirtyAndSave(true); renderAll(); showToast("صفحتك جاهزة! ابدأ يومك.", "ok"); };
+    $("clearSeedBtn").onclick = () => { state.days[getLogicalDateStr(0)] = emptyDay(); state.city = { coins: 0, totalEarned: 0 }; localStorage.setItem(LS_SEEDED, "done"); $("seedBanner").classList.add("hidden"); markDirtyAndSave(true); renderAll(); showToast("صفحتك جاهزة! ابدأ يومك.", "ok"); };
     $("keepSeedBtn").onclick = () => { localStorage.setItem(LS_SEEDED, "done"); $("seedBanner").classList.add("hidden"); };
 
     $("dayDateInput").addEventListener("change", () => { currentDate = $("dayDateInput").value || getLogicalDateStr(0); renderAll(); });
@@ -2745,134 +1810,60 @@
     $("minTextInput").addEventListener("input", () => { ensureDay(currentDate).min = $("minTextInput").value; markDirtyAndSave(false); });
     $("minTextInput").addEventListener("blur", () => markDirtyAndSave(true));
     $("minOkCheck").addEventListener("change", () => {
-      const d = ensureDay(currentDate);
-      d.minOk = $("minOkCheck").checked;
-      if (d.minOk && !d.minRewarded) { d.minRewarded = true; awardCoins(15, "برافو! أنجزت الحد الأدنى وكسبت +15 🪙"); }
-      else markDirtyAndSave(true);
+      const d = ensureDay(currentDate); d.minOk = $("minOkCheck").checked;
+      if (d.minOk && !d.minRewarded) { d.minRewarded = true; awardCoins(15, "برافو! أنجزت الحد الأدنى وكسبت +15 🪙"); } else markDirtyAndSave(true);
       updateDerivedTodayUI();
     });
-
     ["refBest", "refCause", "refFix"].forEach(id => {
       const key = id === "refBest" ? "best" : id === "refCause" ? "cause" : "fix";
       $(id).addEventListener("input", () => { ensureDay(currentDate)[key] = $(id).value; markDirtyAndSave(false); });
       $(id).addEventListener("blur", () => markDirtyAndSave(true));
     });
-
-    $("addTaskBtn").onclick = () => {
-      const d = ensureDay(currentDate), idx = d.t.length;
-      d.t.push(""); d.taskMeta[idx] = { startTime: "10:00", duration: 45 }; d["d" + idx] = false;
-      markDirtyAndSave(true); renderTasks(); updateDerivedTodayUI();
-    };
+    $("addTaskBtn").onclick = () => { const d = ensureDay(currentDate), idx = d.t.length; d.t.push(""); d.taskMeta[idx] = { startTime: "10:00", duration: 45 }; d["d" + idx] = false; markDirtyAndSave(true); renderTasks(); updateDerivedTodayUI(); };
     $("carryOverBtn").onclick = () => {
       const yest = state.days[getLogicalDateStr(-1)]; if (!yest) return;
       const d = ensureDay(currentDate); let added = 0;
-      (yest.t || []).forEach((txt, i) => {
-        const clean = String(txt || "").trim();
-        if (clean && !yest["d" + i] && !d.t.includes(clean)) {
-          const emptyIdx = d.t.findIndex(x => !String(x || "").trim());
-          const targetIdx = emptyIdx >= 0 ? emptyIdx : d.t.length;
-          d.t[targetIdx] = clean; d.taskMeta[targetIdx] = { ...(yest.taskMeta?.[i] || { startTime: "09:00", duration: 45 }) }; d["d" + targetIdx] = false; added++;
-        }
-      });
+      (yest.t || []).forEach((txt, i) => { const clean = String(txt || "").trim(); if (clean && !yest["d" + i] && !d.t.includes(clean)) { const eIdx = d.t.findIndex(x => !String(x || "").trim()), tIdx = eIdx >= 0 ? eIdx : d.t.length; d.t[tIdx] = clean; d.taskMeta[tIdx] = { ...(yest.taskMeta?.[i] || { startTime: "09:00", duration: 45 }) }; d["d" + tIdx] = false; added++; } });
       if (added) { markDirtyAndSave(true); renderTasks(); updateDerivedTodayUI(); $("carryOverBtn").classList.add("hidden"); showToast(`تم ترحيل ${added} مهمة من أمس.`, "ok"); }
     };
 
-    // Report Presets & Download
     document.querySelectorAll(".report-preset-btn").forEach(btn => btn.addEventListener("click", () => setReportPreset(btn.dataset.preset)));
-    $("repFromDate").addEventListener("change", () => { setReportPreset("custom"); });
-    $("repToDate").addEventListener("change", () => { setReportPreset("custom"); });
+    $("repFromDate").addEventListener("change", () => setReportPreset("custom"));
+    $("repToDate").addEventListener("change", () => setReportPreset("custom"));
     $("downloadReportBtn").onclick = downloadRangeReport;
 
-    // Pomodoro events
     $("pomoMiniView").onclick = () => { if (pomo) { pomo.minimized = false; renderPomoDock(); } };
     $("pomoMinBtn").onclick = () => { if (pomo) { exitPomoFullscreen(); pomo.minimized = true; renderPomoDock(); } };
-    $("pomoFsBtn").onclick = togglePomoFullscreen;
-    $("pomoCloseBtn").onclick = () => stopPomodoro(true);
-    $("pomoFinishBtn").onclick = () => completeCurrentPomoTask();
-    $("pomoToggleBtn").onclick = () => {
-      if (!pomo) return;
-      if (pomo.running) { pomo.pausedRemaining = getPomoRemainingSec(); pomo.running = false; releaseWakeLock(); }
-      else { pomo.durationSec = pomo.pausedRemaining || 2700; pomo.startedAt = Date.now(); pomo.running = true; requestWakeLock(); }
-      persistPomo(true); renderPomoDock();
-    };
-    $("pomoSwitchModeBtn").onclick = () => {
-      if (!pomo) return;
-      pomo.mode = pomo.mode === "focus" ? "break" : "focus";
-      pomo.durationSec = pomo.mode === "focus" ? 2700 : 600;
-      pomo.startedAt = Date.now(); pomo.pausedRemaining = pomo.durationSec; pomo.running = true;
-      if (pomo.groupId) broadcastGroupFocusStatus(pomo.mode === "focus" ? "focusing" : "break", pomo.title, pomo.goalId || "");
-      persistPomo(true); renderPomoDock();
-    };
+    $("pomoFsBtn").onclick = togglePomoFullscreen; $("pomoCloseBtn").onclick = () => stopPomodoro(true); $("pomoFinishBtn").onclick = () => completeCurrentPomoTask();
+    $("pomoToggleBtn").onclick = () => { if (!pomo) return; if (pomo.running) { pomo.pausedRemaining = getPomoRemainingSec(); pomo.running = false; releaseWakeLock(); } else { pomo.durationSec = pomo.pausedRemaining || 2700; pomo.startedAt = Date.now(); pomo.running = true; requestWakeLock(); } persistPomo(true); renderPomoDock(); };
+    $("pomoSwitchModeBtn").onclick = () => { if (!pomo) return; pomo.mode = pomo.mode === "focus" ? "break" : "focus"; pomo.durationSec = pomo.mode === "focus" ? 2700 : 600; pomo.startedAt = Date.now(); pomo.pausedRemaining = pomo.durationSec; pomo.running = true; if (pomo.groupId) broadcastGroupFocusStatus(pomo.mode === "focus" ? "focusing" : "break", pomo.title, pomo.goalId || ""); persistPomo(true); renderPomoDock(); };
     $("noiseToggleBtn").onclick = () => { if (ambient.playing) ambient.stop(); else ambient.start($("noiseSelect").value); };
     $("noiseSelect").addEventListener("change", () => { ambient.soundId = $("noiseSelect").value; ambient.savePrefs(); if (ambient.playing) ambient.start(ambient.soundId); });
     $("noiseVolSlider").addEventListener("input", () => ambient.setVolume($("noiseVolSlider").value));
 
-    // Groups events
-    $("createGroupBtn").onclick = createGroup;
-    $("joinGroupBtn").onclick = joinGroup;
-    $("addGrpGoalBtn").onclick = addGroupGoal;
-    $("startSessionBtn").onclick = startGroupSession;
-    $("endSessionBtn").onclick = endGroupSessionAndArchive;
-    $("leaveGroupBtn").onclick = leaveCurrentGroup;
-    $("closeGroupBtn").onclick = promptCloseGroupPermanently;
+    $("createGroupBtn").onclick = createGroup; $("joinGroupBtn").onclick = joinGroup; $("addGrpGoalBtn").onclick = addGroupGoal;
+    $("startSessionBtn").onclick = startGroupSession; $("endSessionBtn").onclick = endGroupSessionAndArchive;
+    $("leaveGroupBtn").onclick = leaveCurrentGroup; $("closeGroupBtn").onclick = promptCloseGroupPermanently;
     $("copyGroupCodeBtn").onclick = () => { if (activeGroupId) { navigator.clipboard?.writeText(activeGroupId); showToast("تم نسخ كود المجموعة!", "ok"); } };
     $("goAuthFromGroupsBtn").onclick = showAuth;
-    $("grpChatForm").addEventListener("submit", e => {
-      e.preventDefault();
-      const txt = $("grpChatInput").value;
-      if (!txt.trim()) return;
-      $("grpChatInput").value = "";
-      sendGroupChatMessage(txt);
-    });
+    $("grpChatForm").addEventListener("submit", e => { e.preventDefault(); const txt = $("grpChatInput").value; if (!txt.trim()) return; $("grpChatInput").value = ""; sendGroupChatMessage(txt); });
 
-    // Account events
-    $("saveProfileBtn").onclick = () => {
-      state.profile.name = $("accNameInput").value.trim() || "طالب مجتهد";
-      state.profile.goalHours = Math.max(1, Math.min(18, Number($("accGoalHours").value) || 6));
-      markDirtyAndSave(true); syncMyStatsToAllGroups(); renderAccount(); updateDerivedTodayUI();
-      showToast("تم حفظ بياناتك وأفاتارك!", "ok");
-    };
-    $("enableNotifBtn").onclick = async () => {
-      if (!("Notification" in window)) return showToast("متصفحك لا يدعم الإشعارات.", "err");
-      const perm = await Notification.requestPermission();
-      showToast(perm === "granted" ? "تم تفعيل التنبيهات!" : "لم يتم السماح بالإشعارات.", perm === "granted" ? "ok" : "err");
-    };
+    $("saveProfileBtn").onclick = () => { state.profile.name = $("accNameInput").value.trim() || "طالب مجتهد"; state.profile.goalHours = Math.max(1, Math.min(18, Number($("accGoalHours").value) || 6)); markDirtyAndSave(true); syncMyStatsToAllGroups(); renderAccount(); updateDerivedTodayUI(); showToast("تم حفظ بياناتك وأفاتارك!", "ok"); };
+    $("enableNotifBtn").onclick = async () => { if (!("Notification" in window)) return showToast("متصفحك لا يدعم الإشعارات.", "err"); const perm = await Notification.requestPermission(); showToast(perm === "granted" ? "تم تفعيل التنبيهات!" : "لم يتم السماح بالإشعارات.", perm === "granted" ? "ok" : "err"); };
     $("switchToAuthBtn").onclick = showAuth;
     $("signOutBtn").onclick = async () => { if (auth) await signOut(auth); localStorage.removeItem(LS_MODE); showToast("تم تسجيل الخروج.", ""); };
-    $("downloadSelfHtmlBtn").onclick = downloadSelfHtml;
-    $("linkHtmlFileBtn").onclick = linkHtmlFile;
-    $("exportJsonBtn").onclick = () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob), a = document.createElement("a");
-      a.href = url; a.download = `nabd-data-${getLogicalDateStr(0)}.json`; a.click(); URL.revokeObjectURL(url);
-    };
-    $("importJsonInput").addEventListener("change", e => {
-      const file = e.target.files?.[0]; if (!file) return;
-      const r = new FileReader();
-      r.onload = () => {
-        try {
-          const parsed = JSON.parse(r.result);
-          if (!parsed || typeof parsed !== "object") throw new Error();
-          state = { ...defaultState(), ...parsed }; ensureCity(); markDirtyAndSave(true); renderAll();
-          showToast("تم استيراد بياناتك بنجاح!", "ok");
-        } catch { showToast("الملف غير صالح.", "err"); }
-      };
-      r.readAsText(file);
-    });
+    $("downloadSelfHtmlBtn").onclick = downloadSelfHtml; $("linkHtmlFileBtn").onclick = linkHtmlFile;
+    $("exportJsonBtn").onclick = () => { const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }), url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = `nabd-data-${getLogicalDateStr(0)}.json`; a.click(); URL.revokeObjectURL(url); };
+    $("importJsonInput").addEventListener("change", e => { const file = e.target.files?.[0]; if (!file) return; const r = new FileReader(); r.onload = () => { try { const parsed = JSON.parse(r.result); if (!parsed || typeof parsed !== "object") throw new Error(); state = { ...defaultState(), ...parsed }; ensurePoints(); markDirtyAndSave(true); renderAll(); showToast("تم استيراد بياناتك بنجاح!", "ok"); } catch { showToast("الملف غير صالح.", "err"); } }; r.readAsText(file); });
     $("openDeleteAccBtn").onclick = openDeleteAccountModal;
 
-    /* ===================== 16. BOOTSTRAP ===================== */
     renderIcons(); initNoiseUI(); loadLocalState(); restorePomoFromLocal();
     if (firebaseReady) {
       onAuthStateChanged(auth, async user => {
         currentUser = user;
-        if (user) {
-          $("syncBadge").textContent = "متزامن ✓"; $("syncBadge").className = "pill-badge sync-ok";
-          showApp(); await syncUserFromCloudAndSubscribe(user.uid); subscribeUserGroups(user.uid);
-        } else {
-          if (unsubUserDoc) { unsubUserDoc(); unsubUserDoc = null; }
-          if (unsubGroupsList) { unsubGroupsList(); unsubGroupsList = null; }
-          if (unsubActiveGroup) { unsubActiveGroup(); unsubActiveGroup = null; }
+        if (user) { $("syncBadge").textContent = "متزامن ✓"; $("syncBadge").className = "pill-badge sync-ok"; showApp(); await syncUserFromCloudAndSubscribe(user.uid); subscribeUserGroups(user.uid); }
+        else {
+          if (unsubUserDoc) { unsubUserDoc(); unsubUserDoc = null; } if (unsubGroupsList) { unsubGroupsList(); unsubGroupsList = null; } if (unsubActiveGroup) { unsubActiveGroup(); unsubActiveGroup = null; }
           $("syncBadge").textContent = "محلي"; $("syncBadge").className = "pill-badge sync-off";
           if (localStorage.getItem(LS_MODE) === "offline") showApp(); else showAuth();
         }
