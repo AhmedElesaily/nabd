@@ -7,33 +7,26 @@
 <meta name="theme-color" content="#0f1724" />
 <style>
   :root {
-    --panel: rgba(15, 23, 36, 0.92);
-    --border: rgba(148, 163, 184, 0.22);
-    --gold: #f59e0b;
-    --teal: #14b8a6;
-    --text: #f8fafc;
-    --muted: #94a3b8;
+    --panel: rgba(15, 23, 36, 0.93); --border: rgba(148, 163, 184, 0.22);
+    --gold: #f59e0b; --teal: #14b8a6; --text: #f8fafc; --muted: #94a3b8;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
     margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
     font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-    background: #1d5770; color: var(--text); user-select: none; touch-action: none;
+    background: #1a546d; color: var(--text); user-select: none; touch-action: none;
   }
   .ic { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
 
   #viewport {
     position: fixed; inset: 0; overflow: hidden; cursor: grab;
-    background: radial-gradient(circle at 28% 22%, #3d92b0 0%, #246480 54%, #163f54 100%);
+    background: radial-gradient(circle at 26% 20%, #44a1bf 0%, #246682 54%, #153c52 100%);
     transition: background .6s ease;
   }
   #viewport:active { cursor: grabbing; }
-  body.night #viewport {
-    background: radial-gradient(circle at 28% 22%, #152e45 0%, #0b1b2d 55%, #060f1c 100%);
-  }
+  body.night #viewport { background: radial-gradient(circle at 26% 20%, #153048 0%, #0b1b2d 55%, #060f1c 100%); }
   #world { position: absolute; top: 0; left: 0; transform-origin: 0 0; will-change: transform; }
 
-  /* Top HUD */
   .hud-top { position: fixed; top: 10px; left: 10px; right: 10px; z-index: 35; display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
   .hud-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
   .hud-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -49,49 +42,30 @@
   .balance-num { color: #fbbf24; font-size: 14px; font-variant-numeric: tabular-nums; }
 
   .rank-strip {
-    pointer-events: auto; align-self: flex-start; background: rgba(15,23,36,0.85);
+    pointer-events: auto; align-self: flex-start; background: rgba(15,23,36,0.86);
     border: 1px solid var(--border); backdrop-filter: blur(10px); border-radius: 11px;
     padding: 5px 10px; display: flex; align-items: center; gap: 10px; font-size: 11.5px; font-weight: 700; flex-wrap: wrap;
   }
   .prog-track { width: 70px; height: 6px; border-radius: 99px; background: rgba(255,255,255,0.12); overflow: hidden; }
   .prog-fill { height: 100%; background: linear-gradient(90deg, var(--teal), var(--gold)); transition: width .4s ease; }
 
-  .side-tools { position: fixed; left: 10px; top: 108px; z-index: 28; display: flex; flex-direction: column; gap: 6px; }
-  .icon-btn {
-    width: 38px; height: 38px; border-radius: 11px; border: 1px solid var(--border);
-    background: var(--panel); color: var(--text); cursor: pointer; display: grid; place-items: center;
-    box-shadow: 0 6px 16px rgba(0,0,0,0.28);
-  }
+  .side-tools { position: fixed; left: 10px; top: 110px; z-index: 28; display: flex; flex-direction: column; gap: 6px; }
+  .icon-btn { width: 38px; height: 38px; border-radius: 11px; border: 1px solid var(--border); background: var(--panel); color: var(--text); cursor: pointer; display: grid; place-items: center; }
   .icon-btn.active { border-color: var(--gold); color: #fde68a; background: rgba(245,158,11,0.18); }
 
   .dock { position: fixed; bottom: 10px; left: 10px; right: 10px; z-index: 30; display: flex; justify-content: center; pointer-events: none; }
-  .dock-bar {
-    pointer-events: auto; max-width: 100%; overflow-x: auto; scrollbar-width: none;
-    display: flex; align-items: center; gap: 6px; padding: 6px;
-    background: var(--panel); border: 1px solid var(--border); backdrop-filter: blur(12px); border-radius: 15px;
-  }
+  .dock-bar { pointer-events: auto; max-width: 100%; overflow-x: auto; scrollbar-width: none; display: flex; align-items: center; gap: 6px; padding: 6px; background: var(--panel); border: 1px solid var(--border); backdrop-filter: blur(12px); border-radius: 15px; }
   .dock-bar::-webkit-scrollbar { display: none; }
-  .isl-tab {
-    flex: 0 0 auto; border: 1px solid rgba(148,163,184,0.16); background: rgba(255,255,255,0.04); color: var(--muted);
-    padding: 7px 11px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
-    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
-  }
+  .isl-tab { flex: 0 0 auto; border: 1px solid rgba(148,163,184,0.16); background: rgba(255,255,255,0.04); color: var(--muted); padding: 7px 11px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
   .isl-tab.active { background: rgba(20,184,166,0.2); border-color: var(--teal); color: #f8fafc; }
   .isl-tab.locked { opacity: 0.65; }
 
-  .toast {
-    position: fixed; top: 96px; left: 50%; transform: translateX(-50%) translateY(-16px); z-index: 60;
-    background: rgba(15,23,36,0.96); border: 1px solid var(--teal); color: var(--text);
-    padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 700;
-    opacity: 0; pointer-events: none; transition: .25s; max-width: 92vw; text-align: center;
-  }
+  .toast { position: fixed; top: 96px; left: 50%; transform: translateX(-50%) translateY(-16px); z-index: 60; background: rgba(15,23,36,0.96); border: 1px solid var(--teal); color: var(--text); padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: .25s; max-width: 92vw; text-align: center; }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
   .sheet {
-    position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 50;
-    max-width: 460px; margin: 0 auto; max-height: 78vh; overflow-y: auto;
-    background: var(--panel); border: 1px solid var(--border); backdrop-filter: blur(16px);
-    border-radius: 20px; padding: 16px; box-shadow: 0 18px 46px rgba(0,0,0,0.52);
+    position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 50; max-width: 460px; margin: 0 auto; max-height: 78vh; overflow-y: auto;
+    background: var(--panel); border: 1px solid var(--border); backdrop-filter: blur(16px); border-radius: 20px; padding: 16px; box-shadow: 0 18px 46px rgba(0,0,0,0.52);
     transform: translateY(130%); transition: transform .26s cubic-bezier(.2,.9,.3,1);
   }
   .sheet.open { transform: translateY(0); }
@@ -107,7 +81,6 @@
   .btn-main { flex: 1; border: none; border-radius: 12px; padding: 11px 14px; font-size: 13.5px; font-weight: 800; background: var(--teal); color: #042f2e; cursor: pointer; }
   .btn-main:disabled { opacity: 0.45; cursor: not-allowed; }
   .btn-sec { border: 1px solid var(--border); background: rgba(255,255,255,0.06); color: var(--text); border-radius: 12px; padding: 11px 14px; font-size: 13px; font-weight: 700; cursor: pointer; }
-
   .card-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
   .mini-card { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
   .mini-card.owned { border-color: var(--teal); background: rgba(20,184,166,0.12); }
@@ -116,25 +89,25 @@
   .mini-card button { margin-top: auto; border: none; border-radius: 9px; padding: 6px 8px; background: rgba(245,158,11,0.2); color: #fde68a; font-size: 12px; font-weight: 800; cursor: pointer; }
   .mini-card button:disabled { opacity: .45; cursor: not-allowed; }
 
-  /* Scene Effects */
-  .island-wrap { filter: drop-shadow(0 26px 32px rgba(6, 24, 38, 0.45)); }
+  .island-wrap { filter: drop-shadow(0 28px 36px rgba(6, 24, 38, 0.5)); }
   .plot-hit, .citizen-hit { cursor: pointer; transition: filter .18s ease; }
   .plot-hit:hover { filter: brightness(1.07); }
   .night-tint { opacity: 0; transition: opacity .6s ease; pointer-events: none; }
-  body.night .night-tint { opacity: 0.42; }
+  body.night .night-tint { opacity: 0.44; }
   .lamp-glow { opacity: 0.16; transition: opacity .6s ease; pointer-events: none; }
-  body.night .lamp-glow { opacity: 0.96; }
+  body.night .lamp-glow { opacity: 0.98; }
   .night-stars { opacity: 0; transition: opacity .7s ease; pointer-events: none; }
-  body.night .night-stars { opacity: 0.85; }
+  body.night .night-stars { opacity: 0.9; }
 
-  @keyframes waterPulse { 0%,100% { opacity: .35; } 50% { opacity: .68; } }
+  @keyframes waterPulse { 0%,100% { opacity: .35; } 50% { opacity: .72; } }
   @keyframes boatBob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-6px) rotate(2deg); } }
   @keyframes cloudFloatA { 0%,100% { transform: translateX(-28px); } 50% { transform: translateX(28px); } }
   @keyframes cloudFloatB { 0%,100% { transform: translateX(24px); } 50% { transform: translateX(-24px); } }
   @keyframes cloudPart { 0% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.45); } }
-  @keyframes popBuild { 0% { transform: scale(0.76) translateY(14px); opacity: .4; } 65% { transform: scale(1.06) translateY(-4px); opacity: 1; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
+  @keyframes popBuild { 0% { transform: scale(0.75) translateY(14px); opacity: .4; } 65% { transform: scale(1.07) translateY(-4px); opacity: 1; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
   @keyframes carMoveV { 0% { transform: translateY(-10px); } 100% { transform: translateY(620px); } }
   @keyframes carMoveVUp { 0% { transform: translateY(620px); } 100% { transform: translateY(-10px); } }
+  @keyframes stepBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
 
   .water-ring { animation: waterPulse 5s ease-in-out infinite; }
   .boat { animation: boatBob 4.2s ease-in-out infinite; }
@@ -144,6 +117,7 @@
   .pop-build { transform-box: fill-box; transform-origin: bottom center; animation: popBuild .44s cubic-bezier(.2,.9,.3,1.1); }
   .car-down { animation: carMoveV 13s linear infinite; }
   .car-up { animation: carMoveVUp 15s linear infinite; }
+  .cit-body { animation: stepBob 0.55s ease-in-out infinite; }
   body.no-anim *, body.no-anim *::before, body.no-anim *::after { animation: none !important; transition: none !important; }
 </style>
 </head>
@@ -160,8 +134,9 @@
     </div>
     <div class="hud-group">
       <button class="hud-btn cta" id="btnNextUpgrade"><svg class="ic" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>أقرب ترقية</button>
-      <button class="hud-btn" id="btnWorldMap"><svg class="ic" viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>خريطة العالم</button>
-      <button class="hud-btn" id="btnExtras"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>زينة ومواسم</button>
+      <button class="hud-btn" id="btnStudyPulse"><svg class="ic" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>نبض المذاكرة</button>
+      <button class="hud-btn" id="btnWorldMap"><svg class="ic" viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/></svg>العالم</button>
+      <button class="hud-btn" id="btnExtras"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>شجر وزينة</button>
     </div>
   </div>
   <div class="rank-strip">
@@ -177,19 +152,13 @@
 <div class="side-tools">
   <button class="icon-btn" id="zoomIn" title="تكبير"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
   <button class="icon-btn" id="zoomOut" title="تصغير"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
-  <button class="icon-btn" id="btnDayNight" title="تبديل الليل والنهار"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg></button>
+  <button class="icon-btn" id="btnDayNight" title="تبديل الليل والنهار"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg></button>
   <button class="icon-btn" id="btnSound" title="تشغيل/كتم الصوت"><svg class="ic" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
   <button class="icon-btn" id="btnAnim" title="إيقاف/تشغيل الحركات"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg></button>
 </div>
 
 <div class="toast" id="toast"></div>
-
-<div id="viewport">
-  <div id="world">
-    <svg id="worldSvg" width="1960" height="1320" viewBox="0 0 1960 1320" xmlns="http://www.w3.org/2000/svg"></svg>
-  </div>
-</div>
-
+<div id="viewport"><div id="world"><svg id="worldSvg" width="1960" height="1320" viewBox="0 0 1960 1320" xmlns="http://www.w3.org/2000/svg"></svg></div></div>
 <div class="dock"><div class="dock-bar" id="islandDock"></div></div>
 <div class="sheet" id="sheet"></div>
 
@@ -214,25 +183,23 @@
   const LOCAL_ANIM_KEY = 'nabd_city_no_anim';
   const LOCAL_MUTE_KEY = 'nabd_city_mute';
 
-  // Crisp inline SVG icon library (zero emojis)
   const SVG_IC = {
     lock: `<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
     island: `<svg class="ic" viewBox="0 0 24 24"><path d="M3 18c3-2 6-2 9 0s6 2 9 0"/><path d="M5 14c2-4 5-6 7-6s5 2 7 6"/></svg>`,
     tree: `<svg class="ic" style="color:#4ade80" viewBox="0 0 24 24"><path d="M12 22v-7"/><circle cx="12" cy="9" r="6"/></svg>`,
     flower: `<svg class="ic" style="color:#f472b6" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="6" r="2.5"/><circle cx="18" cy="12" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="6" cy="12" r="2.5"/></svg>`,
     bench: `<svg class="ic" style="color:#fbbf24" viewBox="0 0 24 24"><path d="M4 12h16M6 12v6M18 12v6M5 8h14"/></svg>`,
-    fountain: `<svg class="ic" style="color:#38bdf8" viewBox="0 0 24 24"><path d="M3 18h18M6 18v-3h12v3M12 15V7M12 7c-2-3-5-2-5 1M12 7c2-3 5-2 5 1"/></svg>`,
+    fountain: `<svg class="ic" style="color:#38bdf8" viewBox="0 0 24 24"><path d="M3 18h18M6 18v-3h12v3M12 15V7"/></svg>`,
     car: `<svg class="ic" style="color:#fb7185" viewBox="0 0 24 24"><path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>`,
     book: `<svg class="ic" style="color:#a78bfa" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
-    landmark: `<svg class="ic" style="color:#fbbf24" viewBox="0 0 24 24"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>`,
+    landmark: `<svg class="ic" style="color:#fbbf24" viewBox="0 0 24 24"><line x1="3" y1="22" x2="21" y2="22"/><polygon points="12 2 20 7 4 7"/></svg>`,
     award: `<svg class="ic" style="color:#fbbf24" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>`,
     star: `<svg class="ic" style="color:#fbbf24" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
     sun: `<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>`,
     moon: `<svg class="ic" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
-    tent: `<svg class="ic" viewBox="0 0 24 24"><path d="M3 20L12 4l9 16H3z"/><path d="M12 4v16"/></svg>`
+    tent: `<svg class="ic" viewBox="0 0 24 24"><path d="M3 20L12 4l9 16H3z"/></svg>`
   };
 
-  // Web Audio SFX
   let audioCtx = null, muted = localStorage.getItem(LOCAL_MUTE_KEY) === '1';
   function playTone(freqs, dur = 0.14, type = 'sine', vol = 0.08) {
     if (muted) return;
@@ -243,11 +210,8 @@
       freqs.forEach((f, idx) => {
         const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
         osc.type = type; osc.frequency.setValueAtTime(f, now + idx * 0.07);
-        g.gain.setValueAtTime(0.001, now + idx * 0.07);
-        g.gain.exponentialRampToValueAtTime(vol, now + idx * 0.07 + 0.02);
-        g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.07 + dur);
-        osc.connect(g); g.connect(audioCtx.destination);
-        osc.start(now + idx * 0.07); osc.stop(now + idx * 0.07 + dur + 0.02);
+        g.gain.setValueAtTime(0.001, now + idx * 0.07); g.gain.exponentialRampToValueAtTime(vol, now + idx * 0.07 + 0.02); g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.07 + dur);
+        osc.connect(g); g.connect(audioCtx.destination); osc.start(now + idx * 0.07); osc.stop(now + idx * 0.07 + dur + 0.02);
       });
     } catch {}
   }
@@ -259,29 +223,28 @@
   function defaultCityState() {
     const buildings = {};
     CFG.islands.forEach(isl => isl.buildings.forEach(b => { buildings[b.id] = b.freeLv1 ? 1 : 0; }));
-    return {
-      pointsSpent: 0, buildings,
-      decorations: { island_1: [], island_2: [], island_3: [], island_4: [], island_5: [] },
-      season: 'normal', timeMode: 'auto', unlockedSeen: ['island_1']
-    };
+    return { pointsSpent: 0, buildings, decorations: { island_1: [], island_2: [], island_3: [], island_4: [], island_5: [] }, season: 'normal', timeMode: 'auto', unlockedSeen: ['island_1'] };
   }
 
-  let uid = null, totalEarned = 0, city = loadLocalCity(), activeIslandId = 'island_1';
-  let worldMapMode = false, lastBuiltId = null, unsubUser = null, unsubCity = null;
+  let uid = null, totalEarned = 0, todayStudyMins = 0, todayTasksDone = 0;
+  let city = loadLocalCity(), activeIslandId = 'island_1', worldMapMode = false, lastBuiltId = null;
+  let unsubUser = null, unsubCity = null;
 
   function loadLocalCity() {
     try {
-      const raw = JSON.parse(localStorage.getItem(LOCAL_CITY_KEY) || 'null');
-      const base = defaultCityState();
-      if (!raw) return base;
-      return { ...base, ...raw, buildings: { ...base.buildings, ...(raw.buildings || {}) }, decorations: { ...base.decorations, ...(raw.decorations || {}) } };
+      const raw = JSON.parse(localStorage.getItem(LOCAL_CITY_KEY) || 'null'), base = defaultCityState();
+      return raw ? { ...base, ...raw, buildings: { ...base.buildings, ...(raw.buildings || {}) }, decorations: { ...base.decorations, ...(raw.decorations || {}) } } : base;
     } catch { return defaultCityState(); }
   }
 
-  function readLocalNabdPoints() {
+  function readLocalNabdStats() {
     try {
       const key = uid ? `nabd_user_${uid}_v1` : 'nabd_guest_v1';
       const d = JSON.parse(localStorage.getItem(key) || '{}');
+      const td = d?.days?.[new Date().toISOString().slice(0, 10)] || {};
+      const slotM = Object.values(td.s || {}).reduce((a, x) => a + (Number(x.f) || 0), 0);
+      todayStudyMins = Math.max(slotM, Number(td.pomoMins || 0));
+      todayTasksDone = (td.t || []).filter((_, i) => td[`d${i}`]).length;
       return Number(d?.city?.totalEarned ?? d?.profile?.coins ?? 0) || 0;
     } catch { return 0; }
   }
@@ -293,22 +256,14 @@
   const getBuildingCost = (isl, targetLv) => Math.round((CFG.baseCosts[targetLv] || 200) * isl.multiplier);
 
   function getCityRank(lv) {
-    if (lv >= 75) return 'عميد المدينة الطبية';
-    if (lv >= 55) return 'استشاري متميز';
-    if (lv >= 38) return 'أخصائي أول';
-    if (lv >= 24) return 'طبيب مقيم';
-    if (lv >= 14) return 'طبيب امتياز';
-    if (lv >= 7)  return 'طالب متفوق';
-    return 'طالب مستجد';
+    if (lv >= 75) return 'عميد المدينة الطبية'; if (lv >= 55) return 'استشاري متميز'; if (lv >= 38) return 'أخصائي أول';
+    if (lv >= 24) return 'طبيب مقيم'; if (lv >= 14) return 'طبيب امتياز'; if (lv >= 7) return 'طالب متفوق'; return 'طالب مستجد';
   }
-
   function computeVitality() {
     const decs = city.decorations[activeIslandId] || [];
     const isl = CFG.islands.find(x => x.id === activeIslandId) || CFG.islands[0];
-    const lv = islandLevelsCount(isl);
-    return Math.min(100, 50 + lv * 2 + decs.length * 4);
+    return Math.min(100, 48 + islandLevelsCount(isl) * 2 + decs.length * 4 + (todayStudyMins >= 45 ? 10 : 0));
   }
-
   function toast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2800); }
 
   let auth = null, db = null;
@@ -322,21 +277,26 @@
           pointsSpent: city.pointsSpent, buildings: city.buildings, decorations: city.decorations,
           season: city.season, timeMode: city.timeMode, unlockedSeen: city.unlockedSeen, updatedAt: Date.now()
         }, { merge: true });
-      } catch { toast('تم الحفظ محلياً — تحقق من قواعد Firestore'); }
+      } catch { toast('تم الحفظ محلياً'); }
     }
   }
 
   if (auth && db) {
     onAuthStateChanged(auth, (user) => {
       if (unsubUser) unsubUser(); if (unsubCity) unsubCity();
-      if (!user) { uid = null; totalEarned = readLocalNabdPoints(); updateHud(); renderDock(); renderWorld(); return; }
+      if (!user) { uid = null; totalEarned = readLocalNabdStats(); updateHud(); renderDock(); renderWorld(); return; }
       uid = user.uid;
-      // READ-ONLY listener on users/{uid}
       unsubUser = onSnapshot(doc(db, 'users', uid), (snap) => {
-        const cloudEarned = snap.exists() ? (Number(snap.data()?.city?.totalEarned ?? snap.data()?.profile?.coins ?? 0) || 0) : 0;
-        totalEarned = Math.max(cloudEarned, readLocalNabdPoints());
+        if (snap.exists()) {
+          const data = snap.data();
+          const td = data?.days?.[new Date().toISOString().slice(0, 10)] || {};
+          const slotM = Object.values(td.s || {}).reduce((a, x) => a + (Number(x.f) || 0), 0);
+          todayStudyMins = Math.max(slotM, Number(td.pomoMins || 0));
+          todayTasksDone = (td.t || []).filter((_, i) => td[`d${i}`]).length;
+          totalEarned = Math.max(Number(data?.city?.totalEarned ?? data?.profile?.coins ?? 0) || 0, readLocalNabdStats());
+        } else { totalEarned = readLocalNabdStats(); }
         updateHud(); renderDock();
-      }, () => { totalEarned = readLocalNabdPoints(); updateHud(); });
+      }, () => { totalEarned = readLocalNabdStats(); updateHud(); });
 
       unsubCity = onSnapshot(doc(db, 'medical_cities', uid), (snap) => {
         if (snap.exists()) {
@@ -347,14 +307,13 @@
         applyDayNight(); updateHud(); renderDock(); renderWorld();
       });
     });
-  } else { totalEarned = readLocalNabdPoints(); }
+  } else { totalEarned = readLocalNabdStats(); }
 
   function updateHud() {
     document.getElementById('balanceEl').textContent = getBalance().toLocaleString('ar-EG');
     const lv = totalCityLevels();
     document.getElementById('rankLabel').textContent = getCityRank(lv);
     document.getElementById('vitalityLabel').textContent = `الحيوية: ${computeVitality()}%`;
-
     const nextLockedIdx = CFG.islands.findIndex((_, i) => !isIslandUnlocked(i));
     if (nextLockedIdx === -1) {
       document.getElementById('nextIslLabel').textContent = `كل الجزر مفتوحة (${lv}/90)`;
@@ -366,84 +325,123 @@
     }
   }
 
-  function applyDayNight() {
-    const h = new Date().getHours();
-    const isNight = city.timeMode === 'night' || (city.timeMode === 'auto' && (h >= 19 || h < 6));
-    document.body.classList.toggle('night', isNight);
-    document.getElementById('btnDayNight').classList.toggle('active', isNight);
-  }
+  function applyDayNight() { const h = new Date().getHours(); const n = city.timeMode === 'night' || (city.timeMode === 'auto' && (h >= 19 || h < 6)); document.body.classList.toggle('night', n); document.getElementById('btnDayNight').classList.toggle('active', n); }
+  function applyPrefs() { const off = localStorage.getItem(LOCAL_ANIM_KEY) === '1'; document.body.classList.toggle('no-anim', off); document.getElementById('btnAnim').classList.toggle('active', off); document.getElementById('btnSound').classList.toggle('active', !muted); }
 
-  function applyPrefs() {
-    const off = localStorage.getItem(LOCAL_ANIM_KEY) === '1';
-    document.body.classList.toggle('no-anim', off);
-    document.getElementById('btnAnim').classList.toggle('active', off);
-    document.getElementById('btnSound').classList.toggle('active', !muted);
-  }
-
-  // Lazy-Loaded Nano Banana PNG + Enhanced Top-Down 3/4 SVG
+  // High-Detail Top-Down 3/4 Building Engine + Lazy Nano Banana PNG Loader
   const pngCache = new Map();
-  function tryLazyPng(id, lvl, containerEl, x, y, w, h) {
+  function tryLazyPng(id, lvl, el, x, y, w, h) {
     const key = `${id}_${lvl}`, url = `./assets/buildings/${key}.png`;
     if (pngCache.get(key) === false) return;
-    if (pngCache.get(key) === true) { containerEl.innerHTML = `<image href="${url}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMax meet"/>`; return; }
+    if (pngCache.get(key) === true) { el.innerHTML = `<image href="${url}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMax meet"/>`; return; }
     const img = new Image();
-    img.onload = () => { pngCache.set(key, true); if (containerEl.isConnected) containerEl.innerHTML = `<image href="${url}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMax meet"/>`; };
+    img.onload = () => { pngCache.set(key, true); if (el.isConnected) el.innerHTML = `<image href="${url}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMax meet"/>`; };
     img.onerror = () => pngCache.set(key, false);
     img.src = url;
+  }
+
+  function richTreeSvg(x, y, r = 20) {
+    return `<g transform="translate(${x},${y})">
+      <ellipse cx="4" cy="${r * 0.72}" rx="${r}" ry="${r * 0.55}" fill="#173010" opacity="0.34"/>
+      <rect x="-3" y="${r * 0.1}" width="6" height="${r * 0.65}" rx="2" fill="#6b4423" stroke="#2c190a" stroke-width="1.5"/>
+      <circle cx="-${r * 0.35}" cy="-${r * 0.1}" r="${r * 0.68}" fill="#3c7a2d" stroke="#1b3b16" stroke-width="2"/>
+      <circle cx="${r * 0.35}" cy="-${r * 0.05}" r="${r * 0.64}" fill="#488e35" stroke="#1b3b16" stroke-width="2"/>
+      <circle cx="0" cy="-${r * 0.35}" r="${r * 0.76}" fill="url(#treeGrad)" stroke="#1b3b16" stroke-width="2.2"/>
+      <circle cx="-${r * 0.25}" cy="-${r * 0.55}" r="${r * 0.32}" fill="#a3e665" opacity="0.48"/>
+    </g>`;
   }
 
   function buildingSvgArt(b, lvl) {
     if (lvl <= 0) {
       return `
         <rect x="14" y="28" width="152" height="122" rx="10" fill="#82bd42" stroke="#6d4c2c" stroke-width="3" stroke-dasharray="10 6"/>
+        <ellipse cx="62" cy="68" rx="22" ry="12" fill="#95cf53" opacity="0.45"/>
         <g fill="#7a512b" stroke="#2c1d10" stroke-width="2">
           <rect x="10" y="24" width="9" height="11" rx="2"/><rect x="161" y="24" width="9" height="11" rx="2"/>
           <rect x="10" y="143" width="9" height="11" rx="2"/><rect x="161" y="143" width="9" height="11" rx="2"/>
         </g>
         <g transform="translate(90, 92)">
           <rect x="-3" y="4" width="6" height="22" fill="#6b4423" stroke="#2a190c" stroke-width="1.5"/>
-          <rect x="-42" y="-20" width="84" height="30" rx="6" fill="#dfb074" stroke="#3c2614" stroke-width="2.2"/>
-          <text x="0" y="0" text-anchor="middle" fill="#2c190a" font-size="11.5" font-weight="800">+ بناء</text>
+          <rect x="-44" y="-20" width="88" height="30" rx="6" fill="#dfb074" stroke="#3c2614" stroke-width="2.2"/>
+          <text x="0" y="0" text-anchor="middle" fill="#2c190a" font-size="11.5" font-weight="800">+ أرض للبناء</text>
         </g>`;
     }
+
+    if (b.icon === 'playground') {
+      return `<rect x="12" y="30" width="156" height="120" rx="10" fill="#3f8f37" stroke="#1e3819" stroke-width="3"/>
+        <g fill="#4ca342" opacity="0.65"><rect x="26" y="42" width="18" height="96"/><rect x="62" y="42" width="18" height="96"/><rect x="98" y="42" width="18" height="96"/><rect x="134" y="42" width="18" height="96"/></g>
+        <rect x="24" y="42" width="132" height="96" fill="none" stroke="#f0f9eb" stroke-width="2.2"/>
+        <line x1="90" y1="42" x2="90" y2="138" stroke="#f0f9eb" stroke-width="2"/><circle cx="90" cy="90" r="16" fill="none" stroke="#f0f9eb" stroke-width="2"/>
+        <rect x="16" y="74" width="8" height="32" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.5"/><rect x="156" y="74" width="8" height="32" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.5"/>
+        ${lvl >= 2 ? `<rect x="26" y="18" width="128" height="18" rx="4" fill="#b88450" stroke="#2c1d10" stroke-width="2"/><line x1="30" y1="24" x2="150" y2="24" stroke="#7c4f26" stroke-width="2"/>` : ''}
+        ${lvl === 3 ? `<rect x="26" y="142" width="128" height="16" rx="4" fill="#b88450" stroke="#2c1d10" stroke-width="2"/><circle class="lamp-glow" cx="18" cy="28" r="28" fill="url(#lampHalo)"/><circle class="lamp-glow" cx="162" cy="28" r="28" fill="url(#lampHalo)"/><circle cx="18" cy="28" r="5" fill="#fff6bd" stroke="#1e293b" stroke-width="1.8"/><circle cx="162" cy="28" r="5" fill="#fff6bd" stroke="#1e293b" stroke-width="1.8"/>` : ''}`;
+    }
+
+    if (b.icon === 'airfield') {
+      return `<rect x="12" y="30" width="156" height="120" rx="12" fill="#475569" stroke="#1e293b" stroke-width="3"/>
+        <circle cx="90" cy="90" r="40" fill="#334155" stroke="#fbbf24" stroke-width="3.5" stroke-dasharray="10 6"/>
+        <text x="90" y="102" text-anchor="middle" fill="#fbbf24" font-size="36" font-weight="900">H</text>
+        ${lvl >= 2 ? `<rect x="134" y="34" width="26" height="34" rx="4" fill="#64748b" stroke="#0f172a" stroke-width="2"/>` : ''}
+        ${lvl === 3 ? `<g transform="translate(88,88)"><ellipse rx="18" ry="9" fill="#ef4444" stroke="#1e293b" stroke-width="2"/><line x1="-26" y1="0" x2="26" y2="0" stroke="#f8fafc" stroke-width="3"/></g>` : ''}`;
+    }
+
     const r = b.roof, w = b.wall, a = b.accent;
-    const hWall = lvl === 1 ? 54 : lvl === 2 ? 78 : 104, topY = lvl === 1 ? 74 : lvl === 2 ? 50 : 24, roofH = lvl === 1 ? 44 : lvl === 2 ? 42 : 38, facadeY = topY + roofH;
+    const hWall = lvl === 1 ? 56 : lvl === 2 ? 80 : 106, topY = lvl === 1 ? 72 : lvl === 2 ? 48 : 22, roofH = lvl === 1 ? 46 : lvl === 2 ? 44 : 40, facadeY = topY + roofH;
+
     let roofExtra = '';
     if (b.icon === 'mosque') {
-      roofExtra = `<circle cx="90" cy="${topY + 20}" r="${lvl === 3 ? 22 : 16}" fill="${r}" stroke="#231c16" stroke-width="2.5"/><circle cx="90" cy="${topY + 15}" r="4" fill="${a}"/>
-        ${lvl >= 2 ? `<rect x="144" y="${topY - 22}" width="12" height="58" rx="3" fill="${w}" stroke="#231c16" stroke-width="2"/><polygon points="142,${topY - 20} 150,${topY - 34} 158,${topY - 20}" fill="${r}" stroke="#231c16" stroke-width="2"/>` : ''}
-        ${lvl === 3 ? `<rect x="24" y="${topY - 22}" width="12" height="58" rx="3" fill="${w}" stroke="#231c16" stroke-width="2"/><polygon points="22,${topY - 20} 30,${topY - 34} 38,${topY - 20}" fill="${r}" stroke="#231c16" stroke-width="2"/>` : ''}`;
+      roofExtra = `<circle cx="90" cy="${topY + 21}" r="${lvl === 3 ? 23 : 17}" fill="#1d8f82" stroke="#1c1917" stroke-width="2.5"/><circle cx="90" cy="${topY + 17}" r="4.5" fill="#fbbf24"/>
+        ${lvl >= 2 ? `<rect x="144" y="${topY - 24}" width="12" height="62" rx="3" fill="#d8c7a3" stroke="#1c1917" stroke-width="2"/><polygon points="142,${topY - 22} 150,${topY - 38} 158,${topY - 22}" fill="#1d8f82" stroke="#1c1917" stroke-width="2"/>` : ''}
+        ${lvl === 3 ? `<rect x="24" y="${topY - 24}" width="12" height="62" rx="3" fill="#d8c7a3" stroke="#1c1917" stroke-width="2"/><polygon points="22,${topY - 22} 30,${topY - 38} 38,${topY - 22}" fill="#1d8f82" stroke="#1c1917" stroke-width="2"/>` : ''}`;
     } else if (b.icon === 'pharmacy') {
-      roofExtra = `<g transform="translate(90, ${topY + 21})"><rect x="-15" y="-15" width="30" height="30" rx="6" fill="#eefaf2" stroke="#1b4d33" stroke-width="2"/><rect x="-4" y="-11" width="8" height="22" rx="1.5" fill="#1eb86b"/><rect x="-11" y="-4" width="22" height="8" rx="1.5" fill="#1eb86b"/></g>`;
+      roofExtra = `<g transform="translate(90, ${topY + 22})"><rect x="-15" y="-15" width="30" height="30" rx="6" fill="#ecfdf5" stroke="#065f46" stroke-width="2"/><rect x="-4" y="-11" width="8" height="22" rx="1.5" fill="#10b981"/><rect x="-11" y="-4" width="22" height="8" rx="1.5" fill="#10b981"/></g>`;
     } else if (b.icon === 'emergency' || b.icon === 'ambulance') {
-      roofExtra = `<rect x="64" y="${topY + 10}" width="52" height="22" rx="5" fill="#fff3f3" stroke="#7a1b1b" stroke-width="2"/><rect x="86" y="${topY + 13}" width="8" height="16" fill="#d92b2b"/><rect x="82" y="${topY + 17}" width="16" height="8" fill="#d92b2b"/>`;
-    } else if (b.icon === 'playground') {
-      return `<rect x="14" y="34" width="152" height="114" rx="10" fill="#46993d" stroke="#23381c" stroke-width="3"/><rect x="26" y="46" width="128" height="90" fill="none" stroke="#eef7e6" stroke-width="2.2"/><line x1="90" y1="46" x2="90" y2="136" stroke="#eef7e6" stroke-width="2"/><circle cx="90" cy="91" r="16" fill="none" stroke="#eef7e6" stroke-width="2"/>${lvl >= 2 ? `<rect x="26" y="24" width="128" height="16" rx="4" fill="#c79e6b" stroke="#2c2016" stroke-width="2"/>` : ''}${lvl === 3 ? `<circle class="lamp-glow" cx="22" cy="36" r="26" fill="url(#lampHalo)"/><circle class="lamp-glow" cx="158" cy="36" r="26" fill="url(#lampHalo)"/>` : ''}`;
-    } else if (b.icon === 'airfield') {
-      return `<rect x="14" y="34" width="152" height="114" rx="12" fill="#4b545e" stroke="#1e2329" stroke-width="3"/><circle cx="90" cy="91" r="38" fill="#3a424a" stroke="#ffd54f" stroke-width="3.5" stroke-dasharray="10 6"/><text x="90" y="103" text-anchor="middle" fill="#ffd54f" font-size="34" font-weight="900">H</text>`;
+      roofExtra = `<rect x="64" y="${topY + 10}" width="52" height="22" rx="5" fill="#fff1f2" stroke="#881337" stroke-width="2"/><rect x="86" y="${topY + 13}" width="8" height="16" fill="#e11d48"/><rect x="82" y="${topY + 17}" width="16" height="8" fill="#e11d48"/>`;
     } else if (['observatory','genelab'].includes(b.icon) || (['lecture','library'].includes(b.icon) && lvl === 3)) {
-      roofExtra = `<ellipse cx="90" cy="${topY + 20}" rx="${lvl === 3 ? 34 : 24}" ry="${lvl === 3 ? 20 : 14}" fill="${a}" opacity="0.88" stroke="#231c16" stroke-width="2.5"/>`;
+      roofExtra = `<ellipse cx="90" cy="${topY + 20}" rx="${lvl === 3 ? 34 : 24}" ry="${lvl === 3 ? 20 : 14}" fill="${a}" opacity="0.9" stroke="#1c1917" stroke-width="2.5"/><path d="M${90 - 18},${topY + 15} Q90,${topY + 5} ${90 + 18},${topY + 15}" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.7"/>`;
+    } else if (b.icon === 'dorm' && lvl === 3) {
+      roofExtra = `<rect x="28" y="${topY + 5}" width="124" height="26" rx="4" fill="#d4bf98" stroke="#2c1f18" stroke-width="2"/><circle cx="42" cy="${topY + 18}" r="7" fill="#4f9e38"/><circle cx="138" cy="${topY + 18}" r="7" fill="#4f9e38"/><line x1="56" y1="${topY + 16}" x2="124" y2="${topY + 16}" stroke="#7d4b24" stroke-width="3.5"/>`;
+    } else if (b.icon === 'cafe' && lvl >= 2) {
+      roofExtra = `<rect x="24" y="${facadeY - 5}" width="132" height="13" rx="2" fill="#dc4c36" stroke="#2c1f18" stroke-width="2"/><g stroke="#fef3c7" stroke-width="4"><line x1="44" y1="${facadeY - 4}" x2="44" y2="${facadeY + 7}"/><line x1="74" y1="${facadeY - 4}" x2="74" y2="${facadeY + 7}"/><line x1="106" y1="${facadeY - 4}" x2="106" y2="${facadeY + 7}"/><line x1="136" y1="${facadeY - 4}" x2="136" y2="${facadeY + 7}"/></g>`;
+    } else if (b.icon === 'achievement') {
+      roofExtra = `<polygon points="90,${topY - 22} 72,${topY + 18} 108,${topY + 18}" fill="#f59e0b" stroke="#2b1e08" stroke-width="2.5"/><circle cx="90" cy="${topY - 24}" r="6" fill="#fef08a"/>`;
     }
+
+    // Detailed multi-pane windows + sandstone ledges
     let windows = '';
     for (let row = 0; row < lvl; row++) {
       const wy = facadeY + 10 + row * 28;
-      if (wy + 18 > facadeY + hWall - 12) continue;
-      [30, 58, 106, 134].forEach(wx => { windows += `<rect x="${wx}" y="${wy}" width="16" height="18" rx="2" fill="url(#winGlow)" stroke="#30231b" stroke-width="1.8"/>`; });
+      if (wy + 18 > facadeY + hWall - 14) continue;
+      [30, 58, 106, 134].forEach(wx => {
+        windows += `<rect x="${wx}" y="${wy}" width="16" height="18" rx="2" fill="url(#winGlow)" stroke="#30231b" stroke-width="1.8"/><line x1="${wx + 8}" y1="${wy}" x2="${wx + 8}" y2="${wy + 18}" stroke="#5c3d28" stroke-width="1"/><rect x="${wx - 2}" y="${wy + 18}" width="20" height="3" fill="#c7b89e"/>`;
+      });
     }
-    return `<path d="M22,${topY} L158,${topY} L164,${facadeY} L16,${facadeY} Z" fill="${r}" stroke="#261d17" stroke-width="3"/>
-      <rect x="22" y="${facadeY}" width="136" height="${hWall}" fill="${w}" stroke="#261d17" stroke-width="3"/>
-      <rect x="22" y="${facadeY + hWall - 8}" width="136" height="8" fill="#a89d8c" stroke="#261d17" stroke-width="1.8"/>
-      <rect x="78" y="${facadeY + hWall - 32}" width="24" height="32" rx="2" fill="#87542f" stroke="#261d17" stroke-width="2"/>
+
+    return `
+      <!-- Pitched Roof with Tile Shading & Ridge -->
+      <path d="M20,${topY} L160,${topY} L166,${facadeY} L14,${facadeY} Z" fill="${r}" stroke="#231a14" stroke-width="3"/>
+      <rect x="20" y="${topY}" width="140" height="6" fill="#ffffff" opacity="0.18"/>
+      <g stroke="#000000" stroke-width="1.4" opacity="0.24">
+        <line x1="38" y1="${topY + 2}" x2="34" y2="${facadeY - 1}"/><line x1="60" y1="${topY + 2}" x2="58" y2="${facadeY - 1}"/>
+        <line x1="82" y1="${topY + 2}" x2="82" y2="${facadeY - 1}"/><line x1="104" y1="${topY + 2}" x2="105" y2="${facadeY - 1}"/>
+        <line x1="126" y1="${topY + 2}" x2="128" y2="${facadeY - 1}"/><line x1="146" y1="${topY + 2}" x2="150" y2="${facadeY - 1}"/>
+      </g>
+      <!-- Masonry Front Facade + Eave Shadow -->
+      <rect x="20" y="${facadeY}" width="140" height="${hWall}" fill="${w}" stroke="#231a14" stroke-width="3"/>
+      <rect x="22" y="${facadeY}" width="136" height="6" fill="#000000" opacity="0.22"/>
+      <rect x="20" y="${facadeY + hWall - 9}" width="140" height="9" fill="#b0a28e" stroke="#231a14" stroke-width="1.8"/>
+      <!-- Arched Entrance + Stone Steps -->
+      <path d="M77,${facadeY + hWall - 4} L77,${facadeY + hWall - 26} A13,13 0 0,1 103,${facadeY + hWall - 26} L103,${facadeY + hWall - 4} Z" fill="#87542f" stroke="#231a14" stroke-width="2"/>
+      <rect x="72" y="${facadeY + hWall - 4}" width="36" height="7" rx="2" fill="#c7b89e" stroke="#231a14" stroke-width="1.6"/>
       ${windows}${roofExtra}`;
   }
 
-  // Render SVG Decoration on the Island (no emojis!)
   function renderDecSvg(decId, x, y) {
-    if (decId === 'dec_tree') return `<g transform="translate(${x},${y})"><ellipse cx="4" cy="14" rx="18" ry="11" fill="#1e3b14" opacity="0.3"/><circle r="18" fill="url(#treeGrad)" stroke="#1e3b1c" stroke-width="2.2"/><circle cx="-5" cy="-5" r="7" fill="#98dc59" opacity="0.45"/></g>`;
-    if (decId === 'dec_fountain') return `<g transform="translate(${x},${y})"><circle r="17" fill="#cbd5e1" stroke="#334155" stroke-width="2"/><circle r="12" fill="#38bdf8"/><circle r="4" fill="#e0f2fe"/></g>`;
-    if (decId === 'dec_flowers') return `<g transform="translate(${x},${y})"><rect x="-15" y="-10" width="30" height="20" rx="6" fill="#6b4423" stroke="#2c190a" stroke-width="1.8"/><circle cx="-7" cy="-2" r="4" fill="#f472b6"/><circle cx="0" cy="3" r="4" fill="#fbbf24"/><circle cx="7" cy="-2" r="4" fill="#a78bfa"/></g>`;
-    if (decId === 'dec_bench') return `<g transform="translate(${x},${y})"><rect x="-14" y="-5" width="28" height="10" rx="3" fill="#9c6236" stroke="#2c190a" stroke-width="1.8"/><circle cx="14" cy="-8" r="4" fill="#fde68a"/></g>`;
-    if (decId === 'dec_kiosk') return `<g transform="translate(${x},${y})"><rect x="-13" y="-11" width="26" height="22" rx="4" fill="#46748c" stroke="#1e293b" stroke-width="2"/><rect x="-8" y="-4" width="16" height="10" fill="#fef3c7"/></g>`;
+    if (decId === 'dec_tree') return richTreeSvg(x, y, 18);
+    if (decId === 'dec_fountain') return `<g transform="translate(${x},${y})"><circle r="18" fill="#cbd5e1" stroke="#334155" stroke-width="2.2"/><circle r="13" fill="#38bdf8"/><circle r="6" fill="#bae6fd"/><circle r="2.5" fill="#ffffff"/></g>`;
+    if (decId === 'dec_flowers') return `<g transform="translate(${x},${y})"><rect x="-16" y="-10" width="32" height="20" rx="6" fill="#6b4423" stroke="#2c190a" stroke-width="1.8"/><circle cx="-8" cy="-2" r="4.2" fill="#f472b6"/><circle cx="0" cy="3" r="4.2" fill="#fbbf24"/><circle cx="8" cy="-2" r="4.2" fill="#a78bfa"/></g>`;
+    if (decId === 'dec_bench') return `<g transform="translate(${x},${y})"><rect x="-14" y="-5" width="28" height="10" rx="3" fill="#9c6236" stroke="#2c190a" stroke-width="1.8"/><circle cx="15" cy="-8" r="4.5" fill="#fde68a"/></g>`;
+    if (decId === 'dec_kiosk') return `<g transform="translate(${x},${y})"><rect x="-14" y="-11" width="28" height="22" rx="4" fill="#3b6982" stroke="#1e293b" stroke-width="2"/><rect x="-8" y="-4" width="16" height="10" fill="#fef3c7"/></g>`;
     return '';
   }
 
@@ -453,17 +451,17 @@
     { x: 102, y: 454, doorX: 294, doorY: 540 }, { x: 400, y: 454, doorX: 386, doorY: 540 }
   ];
 
-  // Living AI Citizens with SVG Activity Badges
+  // Expressive Chibi Citizens
   const ACTIVITY_MAP = {
-    dorm: { tag: 'راحة', color: '#f59e0b', lines: ['نمت كويس وجاهز للمذاكرة', 'السكن بقى مريح جداً بعد التطوير'] },
-    cafe: { tag: 'قهوة', color: '#d97706', lines: ['قهوة الكافيه فوقتني للأناتومي', 'أحلى استراحة بين الجلسات'] },
-    lecture_hall: { tag: 'محاضرة', color: '#38bdf8', lines: ['محاضرة اليوم كانت ممتازة', 'لخصت كل نقاط الدكتور'] },
-    library: { tag: 'قراءة', color: '#14b8a6', lines: ['المكتبة هادية جداً للتركيز', 'لقيت المرجع اللي بدور عليه'] },
-    playground: { tag: 'رياضة', color: '#4ade80', lines: ['ماتش سريع يفصلنا من ضغط المذاكرة', 'العقل السليم في الجسم السليم'] },
-    mosque: { tag: 'صلاة', color: '#2dd4bf', lines: ['راحة نفسية وطمأنينة قبل الامتحان', 'اللهم بارك لنا في وقتنا'] },
-    pharmacy: { tag: 'دواء', color: '#22c55e', lines: ['مراجعة جرعات الأدوية في الصيدلية', 'كل العلاجات متوفرة هنا'] },
-    emergency: { tag: 'طوارئ', color: '#f43f5e', lines: ['جاهزين لأي حالة طوارئ', 'استجابة سريعة وتنظيم ممتاز'] },
-    default: { tag: 'نشاط', color: '#94a3b8', lines: ['المدينة الطبية بتكبر كل يوم', 'كمّل مذاكرة عشان نفتح الجزيرة الجاية'] }
+    dorm: { tag: 'راحة', lines: ['نمت كويس وجاهز للمذاكرة', 'السكن بقى مريح جداً بعد التطوير'] },
+    cafe: { tag: 'قهوة', lines: ['قهوة الكافيه فوقتني للأناتومي', 'أحلى استراحة بين الجلسات'] },
+    lecture_hall: { tag: 'محاضرة', lines: ['محاضرة اليوم كانت ممتازة', 'لخصت كل نقاط الدكتور'] },
+    library: { tag: 'قراءة', lines: ['المكتبة هادية جداً للتركيز', 'لقيت المرجع اللي بدور عليه'] },
+    playground: { tag: 'رياضة', lines: ['ماتش سريع يفصلنا من ضغط المذاكرة', 'العقل السليم في الجسم السليم'] },
+    mosque: { tag: 'صلاة', lines: ['راحة نفسية وطمأنينة قبل الامتحان', 'اللهم بارك لنا في وقتنا'] },
+    pharmacy: { tag: 'دواء', lines: ['مراجعة جرعات الأدوية في الصيدلية', 'كل العلاجات متوفرة هنا'] },
+    emergency: { tag: 'طوارئ', lines: ['جاهزين لأي حالة طوارئ', 'استجابة سريعة وتنظيم ممتاز'] },
+    default: { tag: 'نشاط', lines: ['المدينة الطبية بتكبر كل يوم', 'كمّل مذاكرة عشان نفتح الجزيرة الجاية'] }
   };
 
   let citizens = [];
@@ -474,14 +472,16 @@
       const built = isl.buildings.filter(b => (city.buildings[b.id] || 0) > 0);
       if (!built.length) return;
       const count = Math.min(8, Math.max(3, Math.floor(islandLevelsCount(isl) / 2) + 2));
-      const shirts = ['#3b82f6', '#e6553b', '#10b981', '#f59e0b', '#8b5cf6', '#ffffff'];
+      const shirts = ['#2563eb', '#dc2626', '#059669', '#d97706', '#7c3aed', '#f8fafc'];
+      const hairs = ['#1e293b', '#451a03', '#78350f', '#0f172a'];
       for (let i = 0; i < count; i++) {
         const target = built[i % built.length], p = PLOT_COORDS[target.plotIdx];
         citizens.push({
           id: `cit_${isl.id}_${i}`, islandId: isl.id,
           x: 320 + Math.random() * 40, y: 95 + Math.random() * 480,
           tx: p.doorX, ty: p.doorY, state: 'walk', timer: 0,
-          targetBuilding: target.id, color: i % 3 === 0 ? '#ffffff' : shirts[i % shirts.length], isDoctor: i % 3 === 0
+          targetBuilding: target.id, color: i % 3 === 0 ? '#f8fafc' : shirts[i % shirts.length],
+          hair: hairs[i % hairs.length], isDoctor: i % 3 === 0
         });
       }
     });
@@ -493,15 +493,13 @@
       if (c.state === 'interact') {
         c.timer -= dt;
         if (c.timer <= 0) {
-          const isl = CFG.islands.find(x => x.id === c.islandId);
-          const built = isl.buildings.filter(b => (city.buildings[b.id] || 0) > 0);
-          const nextB = built[Math.floor(Math.random() * built.length)] || isl.buildings[0];
-          const p = PLOT_COORDS[nextB.plotIdx];
+          const isl = CFG.islands.find(x => x.id === c.islandId), built = isl.buildings.filter(b => (city.buildings[b.id] || 0) > 0);
+          const nextB = built[Math.floor(Math.random() * built.length)] || isl.buildings[0], p = PLOT_COORDS[nextB.plotIdx];
           c.targetBuilding = nextB.id; c.tx = p.doorX + (Math.random() * 14 - 7); c.ty = p.doorY + (Math.random() * 14 - 7); c.state = 'walk';
           const bg = document.getElementById(`${c.id}_act`); if (bg) bg.style.opacity = '0';
         }
       } else {
-        const speed = 42 * dt, dx = c.tx - c.x, dy = c.ty - c.y, dist = Math.hypot(dx, dy);
+        const speed = 44 * dt, dx = c.tx - c.x, dy = c.ty - c.y, dist = Math.hypot(dx, dy);
         if (dist < 4) {
           c.state = 'interact'; c.timer = 3 + Math.random() * 3;
           const act = ACTIVITY_MAP[c.targetBuilding] || ACTIVITY_MAP.default;
@@ -517,7 +515,6 @@
   let lastFrame = performance.now();
   (function loop(now) { stepCitizens(Math.min(0.1, (now - lastFrame) / 1000)); lastFrame = now; requestAnimationFrame(loop); })(lastFrame);
 
-  // ==================== RENDER WORLD ====================
   function renderWorld() {
     const svg = document.getElementById('worldSvg'), totalLv = totalCityLevels();
     spawnCitizensForWorld();
@@ -525,7 +522,7 @@
     let defs = `<defs>
       <radialGradient id="winGlow" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#fff6c7"/><stop offset="100%" stop-color="#f2a93b"/></radialGradient>
       <radialGradient id="lampHalo"><stop offset="0%" stop-color="#ffe799" stop-opacity="0.95"/><stop offset="50%" stop-color="#ffb84d" stop-opacity="0.4"/><stop offset="100%" stop-color="#ffb84d" stop-opacity="0"/></radialGradient>
-      <radialGradient id="treeGrad" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#83cf4f"/><stop offset="55%" stop-color="#4e9438"/><stop offset="100%" stop-color="#2c5e28"/></radialGradient>
+      <radialGradient id="treeGrad" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#86d652"/><stop offset="55%" stop-color="#4e9438"/><stop offset="100%" stop-color="#285923"/></radialGradient>
       <pattern id="stoneAve" width="32" height="32" patternUnits="userSpaceOnUse">
         <rect width="32" height="32" fill="#c79e72"/>
         <rect x="1" y="1" width="14" height="14" rx="1.5" fill="#d4ac7f" stroke="#a67e55" stroke-width="1"/>
@@ -533,11 +530,11 @@
         <rect x="1" y="17" width="19" height="14" rx="1.5" fill="#d0a77a" stroke="#a67e55" stroke-width="1"/>
         <rect x="22" y="17" width="9" height="14" rx="1.5" fill="#c2976b" stroke="#a67e55" stroke-width="1"/>
       </pattern>
-      <filter id="bShadow" x="-15%" y="-15%" width="140%" height="140%"><feDropShadow dx="5" dy="8" stdDeviation="4" flood-color="#1a2914" flood-opacity="0.38"/></filter>
+      <filter id="bShadow" x="-15%" y="-15%" width="140%" height="140%"><feDropShadow dx="5" dy="8" stdDeviation="4" flood-color="#1a2914" flood-opacity="0.4"/></filter>
     </defs>`;
 
     let bgLayer = `
-      <g class="night-stars" fill="#fff8d6"><circle cx="140" cy="110" r="2.5"/><circle cx="660" cy="95" r="2"/><circle cx="1180" cy="120" r="2.5"/><circle cx="1740" cy="180" r="3"/><circle cx="240" cy="940" r="2.5"/></g>
+      <g class="night-stars" fill="#fff8d6"><circle cx="140" cy="110" r="2.5"/><circle cx="660" cy="95" r="2"/><circle cx="1180" cy="120" r="2.5"/><circle cx="1740" cy="180" r="3"/></g>
       <g stroke="#8ed9ed" stroke-width="4" stroke-dasharray="14 14" opacity="0.4" fill="none">
         <path d="M580,390 Q700,320 820,350"/><path d="M1180,350 Q1280,380 1380,440"/><path d="M880,680 Q760,760 680,820"/><path d="M1060,920 Q1100,920 1140,940"/>
       </g>
@@ -550,7 +547,7 @@
       const unlocked = isIslandUnlocked(idx), isActive = isl.id === activeIslandId && !worldMapMode;
       const lvlSum = islandLevelsCount(isl), prevSum = idx > 0 ? islandLevelsCount(CFG.islands[idx - 1]) : 18;
       const justUnlocked = unlocked && !city.unlockedSeen.includes(isl.id);
-      if (justUnlocked) { city.unlockedSeen.push(isl.id); saveCityState(); sfxUnlock(); setTimeout(() => toast(`انقشعت السحب — فُتحت جزيرة «${isl.name}»`), 350); }
+      if (justUnlocked) { city.unlockedSeen.push(isl.id); saveCityState(); sfxUnlock(); setTimeout(() => toast(`فُتحت جزيرة «${isl.name}»`), 350); }
 
       const ox = isl.mapPos.x - 160, oy = isl.mapPos.y - 140;
       let inner = '';
@@ -562,7 +559,7 @@
           const p = PLOT_COORDS[bi], lv = city.buildings[b.id] || 0, artId = `art_${b.id}`;
           if (lv > 0) lazyTasks.push({ id: b.id, lv, artId });
           plotsHtml += `<g class="plot-hit" transform="translate(${p.x}, ${p.y})" data-action="plot" data-island="${isl.id}" data-building="${b.id}">
-            <rect x="6" y="18" width="168" height="148" rx="12" fill="#dfb67e" opacity="${lv > 0 ? 0.92 : 0.35}" stroke="#8c673f" stroke-width="2"/>
+            <rect x="6" y="18" width="168" height="148" rx="12" fill="#dfb67e" opacity="${lv > 0 ? 0.94 : 0.32}" stroke="#8c673f" stroke-width="2"/>
             <g id="${artId}" class="${lastBuiltId === b.id ? 'pop-build' : ''}" filter="url(#bShadow)">${buildingSvgArt(b, lv)}</g>
             <g transform="translate(90, 174)">
               <rect x="-58" y="-12" width="116" height="23" rx="11" fill="rgba(15,23,36,0.92)" stroke="${lv > 0 ? '#f59e0b' : 'rgba(148,163,184,0.28)'}" stroke-width="1.3"/>
@@ -571,30 +568,30 @@
           </g>`;
         });
 
-        // Multi-tree + decoration spots around the island
         const decSpots = [
-          { x: 292, y: 80 }, { x: 388, y: 80 }, { x: 292, y: 210 }, { x: 388, y: 210 },
-          { x: 292, y: 295 }, { x: 388, y: 295 }, { x: 292, y: 400 }, { x: 388, y: 400 },
-          { x: 292, y: 500 }, { x: 388, y: 500 }, { x: 292, y: 590 }, { x: 388, y: 590 }
+          { x: 290, y: 80 }, { x: 390, y: 80 }, { x: 290, y: 210 }, { x: 390, y: 210 },
+          { x: 290, y: 295 }, { x: 390, y: 295 }, { x: 290, y: 400 }, { x: 390, y: 400 },
+          { x: 290, y: 500 }, { x: 390, y: 500 }, { x: 290, y: 590 }, { x: 390, y: 590 }
         ];
         let decsHtml = decs.slice(0, decSpots.length).map((dId, di) => renderDecSvg(dId, decSpots[di].x, decSpots[di].y)).join('');
 
-        let seasonHtml = '';
-        if (city.season === 'ramadan') {
-          seasonHtml = `<g><path d="M296,120 Q340,148 384,120" fill="none" stroke="#fbbf24" stroke-width="2.5"/><circle cx="340" cy="144" r="8" fill="#fbbf24" stroke="#78350f" stroke-width="2"/></g>`;
-        } else if (city.season === 'exams') {
-          seasonHtml = `<g transform="translate(340, 224)"><polygon points="-24,14 0,-18 24,14" fill="#ea580c" stroke="#2c190a" stroke-width="2"/><text x="0" y="29" font-size="10.5" font-weight="800" fill="#fff6df" text-anchor="middle">خيمة المذاكرة</text></g>`;
-        }
+        let seasonHtml = city.season === 'ramadan'
+          ? `<g><path d="M296,120 Q340,148 384,120" fill="none" stroke="#fbbf24" stroke-width="2.5"/><circle cx="340" cy="144" r="8" fill="#fbbf24" stroke="#78350f" stroke-width="2"/></g>`
+          : (city.season === 'exams' ? `<g transform="translate(340, 224)"><polygon points="-24,14 0,-18 24,14" fill="#ea580c" stroke="#2c190a" stroke-width="2"/><text x="0" y="29" font-size="10.5" font-weight="800" fill="#fff6df" text-anchor="middle">خيمة المذاكرة</text></g>` : '');
 
         let carsHtml = hasCars ? `<g class="car-down"><rect x="47" y="-20" width="16" height="28" rx="5" fill="#e64545" stroke="#231616" stroke-width="1.8"/></g><g class="car-up"><rect x="617" y="-20" width="16" height="28" rx="5" fill="#3b9ae1" stroke="#16222c" stroke-width="1.8"/></g>` : '';
 
+        // Detailed Chibi Citizens
         let citizensHtml = citizens.filter(c => c.islandId === isl.id).map(c => `
           <g id="${c.id}" class="citizen-hit" transform="translate(${c.x}, ${c.y})" data-action="citizen" data-cid="${c.id}">
-            <ellipse cx="0" cy="8" rx="7" ry="4" fill="#1a2614" opacity="0.35"/>
-            <rect x="-5.5" y="-4" width="11" height="11" rx="4" fill="${c.color}" stroke="#1c1917" stroke-width="1.6"/>
-            <circle cx="0" cy="-9" r="5.5" fill="#f6c89f" stroke="#1c1917" stroke-width="1.6"/>
-            ${c.isDoctor ? `<rect x="-2" y="-1" width="4" height="4" fill="#f43f5e" rx="1"/>` : ''}
-            <g id="${c.id}_act" style="opacity:0;transition:opacity .25s;" transform="translate(0, -24)">
+            <ellipse cx="0" cy="9" rx="7.5" ry="4" fill="#172612" opacity="0.38"/>
+            <g class="cit-body">
+              <rect x="-6" y="-4" width="12" height="12" rx="4" fill="${c.color}" stroke="#1c1917" stroke-width="1.6"/>
+              <circle cx="0" cy="-10" r="6" fill="#fde2c4" stroke="#1c1917" stroke-width="1.6"/>
+              <path d="M-6,-11 C-6,-17 6,-17 6,-11 Z" fill="${c.hair}"/>
+              ${c.isDoctor ? `<rect x="-2" y="-1" width="4" height="4" fill="#f43f5e" rx="1"/>` : `<rect x="4.5" y="-2" width="3.5" height="7" rx="1.5" fill="#92400e"/>`}
+            </g>
+            <g id="${c.id}_act" style="opacity:0;transition:opacity .25s;" transform="translate(0, -26)">
               <rect x="-22" y="-10" width="44" height="17" rx="8" fill="rgba(15,23,36,0.92)" stroke="#14b8a6" stroke-width="1.2"/>
               <text id="${c.id}_txt" x="0" y="2" text-anchor="middle" fill="#f8fafc" font-size="9.5" font-weight="800"></text>
             </g>
@@ -602,20 +599,22 @@
 
         inner = `
           <rect x="26" y="26" width="628" height="608" rx="54" fill="${isl.biome.grass2}"/>
+          <ellipse cx="200" cy="180" rx="110" ry="70" fill="${isl.biome.grass1}" opacity="0.36"/>
+          <ellipse cx="490" cy="490" rx="120" ry="75" fill="${isl.biome.grass1}" opacity="0.32"/>
           <rect x="42" y="26" width="44" height="608" fill="#333740" stroke="#1f232b" stroke-width="2.5"/>
           <rect x="594" y="26" width="44" height="608" fill="#333740" stroke="#1f232b" stroke-width="2.5"/>
           <rect x="26" y="242" width="628" height="32" fill="#333740" stroke="#1f232b" stroke-width="2.5"/>
           <rect x="26" y="428" width="628" height="32" fill="#333740" stroke="#1f232b" stroke-width="2.5"/>
+          <g fill="#f1f5f9" opacity="0.88"><rect x="48" y="232" width="32" height="6" rx="1"/><rect x="48" y="278" width="32" height="6" rx="1"/><rect x="600" y="232" width="32" height="6" rx="1"/><rect x="600" y="278" width="32" height="6" rx="1"/></g>
           <g stroke="#e2e8f0" stroke-width="2" stroke-dasharray="10 10" opacity="0.6"><line x1="64" y1="36" x2="64" y2="624"/><line x1="616" y1="36" x2="616" y2="624"/></g>
           <rect x="308" y="26" width="64" height="608" fill="url(#stoneAve)" stroke="#6e5134" stroke-width="2.5"/>
+          <rect x="304" y="26" width="5" height="608" fill="#e5c798"/><rect x="371" y="26" width="5" height="608" fill="#e5c798"/>
           <line x1="340" y1="40" x2="340" y2="620" stroke="#fff4dc" stroke-width="2" stroke-dasharray="14 14" opacity="0.72"/>
-          <g fill="url(#treeGrad)" stroke="#1e3b1c" stroke-width="2.5"><circle cx="116" cy="52" r="22"/><circle cx="564" cy="52" r="24"/></g>
+          ${richTreeSvg(116, 52, 22)}${richTreeSvg(564, 52, 24)}${richTreeSvg(116, 610, 20)}${richTreeSvg(564, 610, 20)}
           <g><circle class="lamp-glow" cx="300" cy="176" r="36" fill="url(#lampHalo)"/><circle class="lamp-glow" cx="380" cy="176" r="36" fill="url(#lampHalo)"/><circle class="lamp-glow" cx="300" cy="364" r="36" fill="url(#lampHalo)"/><circle class="lamp-glow" cx="380" cy="364" r="36" fill="url(#lampHalo)"/></g>
           ${carsHtml}${plotsHtml}${decsHtml}${seasonHtml}${citizensHtml}
           <rect class="night-tint" x="26" y="26" width="628" height="608" rx="54" fill="#0b182e"/>`;
-      } else {
-        inner = `<rect x="26" y="26" width="628" height="608" rx="54" fill="#324a59" opacity="0.9"/>`;
-      }
+      } else { inner = `<rect x="26" y="26" width="628" height="608" rx="54" fill="#324a59" opacity="0.9"/>`; }
 
       const cloudCover = !unlocked ? `
         <g class="plot-hit" data-action="locked" data-island="${isl.id}">
@@ -646,13 +645,10 @@
     lazyTasks.forEach(t => { const el = document.getElementById(t.artId); if (el) tryLazyPng(t.id, t.lv, el, 8, 12, 164, 156); });
   }
 
-  // ==================== DOCK, SHEETS & INTERACTIONS ====================
   function renderDock() {
     document.getElementById('islandDock').innerHTML = CFG.islands.map((isl, idx) => {
       const unlocked = isIslandUnlocked(idx), act = !worldMapMode && activeIslandId === isl.id;
-      return `<button class="isl-tab ${act ? 'active' : ''} ${unlocked ? '' : 'locked'}" data-isl="${isl.id}">
-        ${unlocked ? SVG_IC.island : SVG_IC.lock}<span>${isl.name}</span><span style="opacity:.7;font-size:11px;">${islandLevelsCount(isl)}/18</span>
-      </button>`;
+      return `<button class="isl-tab ${act ? 'active' : ''} ${unlocked ? '' : 'locked'}" data-isl="${isl.id}">${unlocked ? SVG_IC.island : SVG_IC.lock}<span>${isl.name}</span><span style="opacity:.7;font-size:11px;">${islandLevelsCount(isl)}/18</span></button>`;
     }).join('');
   }
 
@@ -665,6 +661,19 @@
 
   function openSheet(html) { const s = document.getElementById('sheet'); s.innerHTML = html; s.classList.add('open'); }
   window.closeSheet = () => document.getElementById('sheet').classList.remove('open');
+
+  // Study Motivation Pulse Drawer (Read-Only from today's real study data!)
+  document.getElementById('btnStudyPulse').onclick = () => {
+    sfxTap();
+    const hrs = (todayStudyMins / 60).toFixed(1);
+    openSheet(`<div class="sheet-head"><h3 class="sheet-title">نبض المذاكرة اليوم في مدينتك</h3><span class="badge">${hrs} ساعة تركيز</span></div>
+      <p class="sheet-desc">كل مهمة تنجزها في «نبض يومك» تمنحك <strong>+20 نقطة</strong> (و<strong>+40 نقطة</strong> في المجموعات مع شريك) لتبني بها مدينتك الطبية.</p>
+      <div class="card-grid">
+        <div class="mini-card ${todayTasksDone >= 1 ? 'owned' : ''}"><h4>مهام اليوم المكتملة</h4><p>${todayTasksDone} مهمة — ${todayTasksDone >= 1 ? 'سكان الحرم فخورون بك' : 'أنجز أول مهمة لتكسب +20 نقطة'}</p></div>
+        <div class="mini-card ${todayStudyMins >= 45 ? 'owned' : ''}"><h4>جلسة تركيز 45د</h4><p>${todayStudyMins} دقيقة اليوم — ${todayStudyMins >= 45 ? 'مكافأة +10% حيوية للمدينة نشطة' : 'أكمل 45 دقيقة لرفع حيوية المدينة'}</p></div>
+      </div>
+      <div class="sheet-actions"><a class="btn-main" style="text-align:center;text-decoration:none;" href="./index.html">العودة للمذاكرة وكسب النقاط</a><button class="btn-sec" onclick="closeSheet()">إغلاق</button></div>`);
+  };
 
   function openLockedSheet(idx) {
     const isl = CFG.islands[idx], prev = CFG.islands[idx - 1], have = islandLevelsCount(prev), rem = Math.max(0, CFG.unlockRequirement - have);
@@ -696,20 +705,11 @@
     sfxBuild(); await saveCityState(); updateHud(); renderDock(); renderWorld(); openBuildingSheet(islId, bId);
     toast(curLv === 0 ? 'تم البناء بنجاح' : `تمت الترقية للمستوى ${curLv + 1}`);
   };
-
   window.__goIsland = (id) => { closeSheet(); worldMapMode = false; activeIslandId = id; updateHud(); renderDock(); focusIsland(id, 1.05); };
 
   document.getElementById('btnNextUpgrade').onclick = () => {
     sfxTap(); const bal = getBalance(); let best = null, cheapest = null;
-    CFG.islands.forEach((isl, idx) => {
-      if (!isIslandUnlocked(idx)) return;
-      isl.buildings.forEach(b => {
-        const lv = city.buildings[b.id] || 0; if (lv >= 3) return;
-        const c = getBuildingCost(isl, lv + 1);
-        if (!cheapest || c < cheapest.cost) cheapest = { islId: isl.id, bId: b.id, cost: c, name: b.name };
-        if (c <= bal && (!best || c < best.cost)) best = { islId: isl.id, bId: b.id, cost: c, name: b.name };
-      });
-    });
+    CFG.islands.forEach((isl, idx) => { if (!isIslandUnlocked(idx)) return; isl.buildings.forEach(b => { const lv = city.buildings[b.id] || 0; if (lv >= 3) return; const c = getBuildingCost(isl, lv + 1); if (!cheapest || c < cheapest.cost) cheapest = { islId: isl.id, bId: b.id, cost: c, name: b.name }; if (c <= bal && (!best || c < best.cost)) best = { islId: isl.id, bId: b.id, cost: c, name: b.name }; }); });
     if (best) { window.__goIsland(best.islId); openBuildingSheet(best.islId, best.bId); }
     else if (cheapest) toast(`أقرب ترقية «${cheapest.name}» تحتاج ${(cheapest.cost - bal).toLocaleString('ar-EG')} نقطة إضافية`);
     else toast('طوّرت كل مباني المدينة الطبية لأقصى مستوى');
@@ -718,14 +718,13 @@
   function openExtrasSheet() {
     sfxTap(); const bal = getBalance(), curDecs = city.decorations[activeIslandId] || [];
     const decCards = CFG.decorations.map(d => {
-      const count = curDecs.filter(x => x === d.id).length;
-      const maxed = d.repeatable ? count >= (d.maxPerIsland || 6) : count >= 1;
+      const count = curDecs.filter(x => x === d.id).length, maxed = d.repeatable ? count >= (d.maxPerIsland || 6) : count >= 1;
       const label = maxed ? (d.repeatable ? `الحد الأقصى (${count})` : 'مضافة بالجزيرة') : (d.repeatable && count > 0 ? `زراعة أخرى (${d.cost} نقطة) • لديك ${count}` : `شراء (${d.cost} نقطة)`);
       return `<div class="mini-card ${count > 0 ? 'owned' : ''}"><h4>${SVG_IC[d.icon] || ''}${d.name}</h4><p>${d.desc}</p><button ${maxed || bal < d.cost ? 'disabled' : ''} onclick="window.__buyDec('${d.id}')">${label}</button></div>`;
     }).join('');
     const msCards = CFG.milestones.map(m => `<div class="mini-card ${totalEarned >= m.requiredTotal ? 'owned' : ''}"><h4>${SVG_IC[m.icon] || ''}${m.name}</h4><p>${m.desc}</p><button disabled>${totalEarned >= m.requiredTotal ? 'مفتوح' : `${totalEarned}/${m.requiredTotal}`}</button></div>`).join('');
     const sBtns = CFG.seasons.map(s => `<button class="isl-tab ${city.season === s.id ? 'active' : ''}" onclick="window.__setSeason('${s.id}')">${SVG_IC[s.icon] || ''}${s.name}</button>`).join('');
-    openSheet(`<div class="sheet-head"><h3 class="sheet-title">الزينات والمواسم والمعالم</h3><button class="btn-sec" style="padding:5px 10px;" onclick="closeSheet()">إغلاق</button></div>
+    openSheet(`<div class="sheet-head"><h3 class="sheet-title">الأشجار والزينات والمواسم</h3><button class="btn-sec" style="padding:5px 10px;" onclick="closeSheet()">إغلاق</button></div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">${sBtns}</div>
       <div class="card-grid">${decCards}</div>
       <p class="sheet-desc" style="margin:6px 0;font-weight:700;color:#fde68a;">المعالم النادرة (تفتح بإجمالي النقاط):</p>
@@ -741,22 +740,13 @@
     sfxBuild(); await saveCityState(); updateHud(); renderWorld(); openExtrasSheet();
     toast(`تمت إضافة «${d.name}» للجزيرة`);
   };
-
   window.__setSeason = async (sId) => { city.season = sId; sfxTap(); await saveCityState(); renderWorld(); openExtrasSheet(); };
 
   // Pan & Pinch-Zoom
   const vp = document.getElementById('viewport'), world = document.getElementById('world');
   let scale = 1, tx = 0, ty = 0; const MIN_S = 0.24, MAX_S = 2.1;
-  function applyTransform() {
-    world.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`;
-    const isNowWorld = scale < 0.56;
-    if (isNowWorld !== worldMapMode) { worldMapMode = isNowWorld; document.getElementById('btnWorldMap').classList.toggle('active', worldMapMode); renderDock(); }
-  }
-  function focusIsland(islId, targetScale = 1.0) {
-    const isl = CFG.islands.find(x => x.id === islId) || CFG.islands[0];
-    scale = Math.max(0.62, Math.min(MAX_S, Math.min(innerWidth / 560, innerHeight / 580, targetScale)));
-    tx = innerWidth / 2 - (isl.mapPos.x + 85) * scale; ty = innerHeight / 2 - (isl.mapPos.y + 95) * scale; applyTransform();
-  }
+  function applyTransform() { world.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`; const w = scale < 0.56; if (w !== worldMapMode) { worldMapMode = w; document.getElementById('btnWorldMap').classList.toggle('active', w); renderDock(); } }
+  function focusIsland(islId, targetScale = 1.0) { const isl = CFG.islands.find(x => x.id === islId) || CFG.islands[0]; scale = Math.max(0.62, Math.min(MAX_S, Math.min(innerWidth / 560, innerHeight / 580, targetScale))); tx = innerWidth / 2 - (isl.mapPos.x + 85) * scale; ty = innerHeight / 2 - (isl.mapPos.y + 95) * scale; applyTransform(); }
   function showWorldMap() { scale = Math.max(MIN_S, Math.min(innerWidth / 1960, innerHeight / 1320) * 0.94); tx = (innerWidth - 1960 * scale) / 2; ty = (innerHeight - 1320 * scale) / 2; worldMapMode = true; applyTransform(); }
   function zoomAt(f, cx, cy) { const next = Math.min(MAX_S, Math.max(MIN_S, scale * f)), r = next / scale; tx = cx - (cx - tx) * r; ty = cy - (cy - ty) * r; scale = next; applyTransform(); }
 
@@ -764,11 +754,7 @@
   document.getElementById('worldSvg').addEventListener('click', (e) => {
     if (movedDist > 8) return;
     const hit = e.target.closest('[data-action]'); if (!hit) return;
-    if (hit.dataset.action === 'citizen') {
-      const c = citizens.find(x => x.id === hit.dataset.cid);
-      if (c) { sfxChat(); const pack = ACTIVITY_MAP[c.targetBuilding] || ACTIVITY_MAP.default; toast(`${c.isDoctor ? 'دكتور' : 'طالب'}: «${pack.lines[Math.floor(Math.random() * pack.lines.length)]}»`); }
-      return;
-    }
+    if (hit.dataset.action === 'citizen') { const c = citizens.find(x => x.id === hit.dataset.cid); if (c) { sfxChat(); const pack = ACTIVITY_MAP[c.targetBuilding] || ACTIVITY_MAP.default; toast(`${c.isDoctor ? 'دكتور' : 'طالب'}: «${pack.lines[Math.floor(Math.random() * pack.lines.length)]}»`); } return; }
     sfxTap(); const islId = hit.dataset.island;
     if (hit.dataset.action === 'plot') { activeIslandId = islId; openBuildingSheet(islId, hit.dataset.building); }
     else if (hit.dataset.action === 'locked') openLockedSheet(CFG.islands.findIndex(x => x.id === islId));
