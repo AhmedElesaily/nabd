@@ -10,9 +10,8 @@
 <meta name="theme-color" content="#090e17" />
 <style>
   :root {
-    /* Refined Medical Obsidian + Teal + Soft Gold Palette */
     --bg: #090e17; --bg2: #0f1724; --card: #141e2e; --card2: #1b283c;
-    --border: rgba(148, 163, 184, 0.14); --border-strong: rgba(148, 163, 184, 0.24);
+    --border: rgba(148, 163, 184, 0.14); --border-strong: rgba(148, 163, 184, 0.25);
     --text: #f8fafc; --muted: #94a3b8;
     --accent: #14b8a6; --accent-soft: rgba(20, 184, 166, 0.14);
     --gold: #f59e0b; --gold-soft: rgba(245, 158, 11, 0.14);
@@ -30,8 +29,7 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
     margin: 0; padding: 0; min-height: 100%; background: var(--bg); color: var(--text);
-    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-    line-height: 1.5;
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; line-height: 1.5;
   }
   a { color: inherit; text-decoration: none; }
   button, input, select, textarea { font-family: inherit; }
@@ -39,19 +37,14 @@
   .ic.sm { width: 14px; height: 14px; }
   .ic.lg { width: 20px; height: 20px; }
 
-  /* Layout */
   .app { display: flex; min-height: 100vh; }
   .sidebar {
     width: 244px; flex: 0 0 244px; background: var(--bg2); border-left: 1px solid var(--border);
     padding: 18px 14px; display: flex; flex-direction: column; gap: 6px; position: sticky; top: 0; height: 100vh;
   }
   .brand { display: flex; align-items: center; gap: 11px; padding: 4px 8px 16px; border-bottom: 1px solid var(--border); margin-bottom: 8px; }
-  .brand-logo {
-    width: 38px; height: 38px; border-radius: 12px;
-    background: linear-gradient(135deg, #14b8a6, #0f766e);
-    display: grid; place-items: center; color: #fff; box-shadow: 0 6px 16px rgba(20,184,166,0.28);
-  }
-  .brand h1 { margin: 0; font-size: 16.5px; font-weight: 800; letter-spacing: -0.2px; }
+  .brand-logo { width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, #14b8a6, #0f766e); display: grid; place-items: center; color: #fff; }
+  .brand h1 { margin: 0; font-size: 16.5px; font-weight: 800; }
   .brand small { display: block; color: var(--muted); font-size: 11px; }
 
   .nav-btn {
@@ -71,16 +64,15 @@
   .top-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .pill {
     background: var(--card2); border: 1px solid var(--border); border-radius: 999px;
-    padding: 5px 11px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 11px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;
   }
   .pill.gold { background: var(--gold-soft); border-color: rgba(245,158,11,0.32); color: var(--gold); }
   .pill.ok { color: var(--ok); }
+  .av-mini { width: 22px; height: 22px; border-radius: 50%; overflow: hidden; display: inline-flex; }
   .content { max-width: 980px; width: 100%; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
 
   .tab { display: none; flex-direction: column; gap: 14px; }
   .tab.active { display: flex; }
-
-  /* Cards & Controls */
   .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 15px; box-shadow: var(--shadow); }
   .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
   .card-title { margin: 0; font-size: 15px; font-weight: 800; display: inline-flex; align-items: center; gap: 8px; }
@@ -105,7 +97,7 @@
 
   .inp, select.inp, textarea.inp {
     width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border-strong);
-    border-radius: 10px; padding: 8px 10px; font-size: 13px; outline: none; transition: border-color .15s;
+    border-radius: 10px; padding: 8px 10px; font-size: 13px; outline: none;
   }
   .inp:focus { border-color: var(--accent); }
   .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
@@ -115,49 +107,70 @@
     display: flex; align-items: center; gap: 9px; padding: 10px 11px; border-radius: 12px;
     background: var(--card2); border: 1px solid var(--border); margin-bottom: 8px; flex-wrap: wrap;
   }
-  .task-item.done .task-text { text-decoration: line-through; opacity: .52; }
+  .task-item.done .task-text { text-decoration: line-through; opacity: .55; }
   .task-check { width: 19px; height: 19px; accent-color: var(--accent); cursor: pointer; }
   .task-text { flex: 1; min-width: 140px; font-size: 13.5px; font-weight: 700; }
   .task-meta { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 8px; margin-top: 2px; }
+  .done-tag { font-size: 11px; font-weight: 800; color: var(--ok); background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.28); padding: 3px 9px; border-radius: 999px; }
 
-  /* 14-Row Hour Log */
+  /* Hour Log */
   .hour-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
   .hour-table th, .hour-table td { border-bottom: 1px solid var(--border); padding: 6px 4px; text-align: right; }
   .hour-table th { color: var(--muted); font-weight: 700; font-size: 11.5px; }
   .slot-time { white-space: nowrap; font-weight: 700; color: var(--accent); font-size: 11.5px; font-variant-numeric: tabular-nums; }
 
-  /* Pro Floating & Fullscreen Pomodoro Studio */
+  /* Minimalist World-Class Pomodoro Studio (Tide / Pomofocus Style) */
   .pomo-float {
-    position: fixed; bottom: 78px; left: 16px; z-index: 70; width: 340px; max-width: calc(100vw - 32px);
-    background: var(--bg2); border: 1px solid rgba(20,184,166,0.45); border-radius: 20px; padding: 16px;
-    box-shadow: 0 22px 54px rgba(0,0,0,0.55); display: none; flex-direction: column; gap: 12px;
+    position: fixed; bottom: 78px; left: 16px; z-index: 70; width: 312px; max-width: calc(100vw - 32px);
+    background: var(--bg2); border: 1px solid rgba(20,184,166,0.4); border-radius: 22px; padding: 15px;
+    box-shadow: 0 22px 54px rgba(0,0,0,0.52); display: none; flex-direction: column; gap: 10px;
+    transition: background .5s ease;
   }
   .pomo-float.open { display: flex; }
   .pomo-float.min { width: auto; padding: 8px 14px; }
   .pomo-float.min .pomo-body { display: none; }
   .pomo-float.fs {
     inset: 0; left: 0; bottom: 0; width: 100vw; height: 100vh; max-width: none; border-radius: 0; border: none;
-    justify-content: center; align-items: center; padding: 24px;
-    background: radial-gradient(circle at 50% 35%, rgba(20,184,166,0.16) 0%, #070c14 65%);
+    justify-content: center; align-items: center; padding: 24px; color: #f8fafc;
   }
-  .pomo-float.fs.break-mode {
-    background: radial-gradient(circle at 50% 35%, rgba(245,158,11,0.16) 0%, #0c0a07 65%);
-  }
-  .pomo-float.fs .pomo-shell { width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 16px; }
-  .pomo-ring-wrap { position: relative; width: 186px; height: 186px; margin: 4px auto; display: grid; place-items: center; }
-  .pomo-float.fs .pomo-ring-wrap { width: 250px; height: 250px; }
+  .pomo-float.fs[data-scene="night"] { background: radial-gradient(circle at 50% 30%, #132a3e 0%, #070d16 70%); }
+  .pomo-float.fs[data-scene="forest"] { background: radial-gradient(circle at 50% 30%, #13342c 0%, #061210 70%); }
+  .pomo-float.fs[data-scene="library"] { background: radial-gradient(circle at 50% 30%, #342619 0%, #110c08 70%); }
+  .pomo-float.fs[data-scene="dawn"] { background: radial-gradient(circle at 50% 30%, #2a2444 0%, #0c0b17 70%); }
+
+  .pomo-shell { width: 100%; display: flex; flex-direction: column; gap: 10px; }
+  .pomo-float.fs .pomo-shell { max-width: 460px; gap: 16px; }
+  .pomo-ring-wrap { position: relative; width: 168px; height: 168px; margin: 2px auto; display: grid; place-items: center; }
+  .pomo-float.fs .pomo-ring-wrap { width: 268px; height: 268px; }
   .pomo-ring { position: absolute; inset: 0; transform: rotate(-90deg); }
-  .pomo-time { font-size: 38px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 1.5px; color: var(--text); }
-  .pomo-float.fs .pomo-time { font-size: 54px; }
-  .pomo-sub { font-size: 11.5px; color: var(--muted); text-align: center; margin-top: 2px; }
+  .pomo-time { font-size: 36px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 1px; }
+  .pomo-float.fs .pomo-time { font-size: 60px; font-weight: 300; letter-spacing: 2px; }
+  .pomo-sub { font-size: 11.5px; color: var(--muted); text-align: center; }
+  .pomo-dots { display: flex; gap: 6px; justify-content: center; margin-top: 6px; }
+  .pomo-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(148,163,184,0.28); }
+  .pomo-dot.filled { background: var(--accent); }
   .pomo-fs-only { display: none; }
-  .pomo-float.fs .pomo-fs-only { display: flex; flex-direction: column; gap: 8px; }
-  .preset-bar { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
-  .preset-chip {
-    border: 1px solid var(--border-strong); background: var(--card2); color: var(--muted);
+  .pomo-float.fs .pomo-fs-only { display: flex; flex-direction: column; gap: 10px; }
+  .chip {
+    border: 1px solid var(--border-strong); background: rgba(255,255,255,0.04); color: var(--muted);
     padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; cursor: pointer;
   }
-  .preset-chip.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .chip.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+  @keyframes breathe { 0%,100% { transform: scale(0.92); opacity: .65; } 50% { transform: scale(1.12); opacity: 1; } }
+  .breath-pill {
+    display: none; align-items: center; justify-content: center; padding: 8px 16px; border-radius: 999px;
+    background: rgba(245,158,11,0.16); border: 1px solid rgba(245,158,11,0.38); color: #fde68a;
+    font-size: 13px; font-weight: 700; animation: breathe 8s ease-in-out infinite;
+  }
+  .breath-pill.on { display: inline-flex; }
+
+  /* Avatars Grid */
+  .av-btn {
+    border: 2px solid var(--border); background: var(--card2); border-radius: 14px; padding: 8px 10px;
+    cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--muted); font-size: 11px; font-weight: 700;
+  }
+  .av-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 
   /* Group & Chat */
   .member-card { background: var(--card2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
@@ -165,32 +178,16 @@
   .chat-msg { font-size: 12.5px; padding: 6px 10px; border-radius: 10px; background: var(--card2); }
   .chat-msg.sys { background: transparent; color: var(--muted); font-size: 11.5px; text-align: center; }
 
-  /* Auth Modal */
-  .modal-bg {
-    position: fixed; inset: 0; z-index: 85; background: rgba(4, 9, 18, 0.78); backdrop-filter: blur(8px);
-    display: none; align-items: center; justify-content: center; padding: 14px;
-  }
+  .modal-bg { position: fixed; inset: 0; z-index: 85; background: rgba(4,9,18,0.78); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 14px; }
   .modal-bg.open { display: flex; }
   .modal { width: 100%; max-width: 400px; background: var(--bg2); border: 1px solid var(--border-strong); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 11px; }
 
-  /* Mobile Bottom Nav */
-  .bottom-nav {
-    display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
-    background: var(--bg2); border-top: 1px solid var(--border); padding: 6px 4px;
-    justify-content: space-around; align-items: center;
-  }
-  .bnav-btn {
-    border: none; background: transparent; color: var(--muted); font-size: 11px; font-weight: 700;
-    display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; padding: 4px 6px;
-  }
+  .bottom-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 40; background: var(--bg2); border-top: 1px solid var(--border); padding: 6px 4px; justify-content: space-around; align-items: center; }
+  .bnav-btn { border: none; background: transparent; color: var(--muted); font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; padding: 4px 6px; }
   .bnav-btn.active { color: var(--accent); }
   .bnav-btn.city { color: var(--gold); }
 
-  .toast {
-    position: fixed; top: 14px; left: 50%; transform: translateX(-50%) translateY(-20px); z-index: 99;
-    background: var(--bg2); border: 1px solid var(--accent); color: var(--text);
-    padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: .25s;
-  }
+  .toast { position: fixed; top: 14px; left: 50%; transform: translateX(-50%) translateY(-20px); z-index: 99; background: var(--bg2); border: 1px solid var(--accent); color: var(--text); padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: .25s; }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
   @media (max-width: 820px) {
@@ -206,35 +203,31 @@
 <div class="toast" id="toast"></div>
 
 <div class="app">
-  <!-- Desktop Sidebar -->
   <aside class="sidebar">
     <div class="brand">
-      <div class="brand-logo">
-        <svg class="ic lg" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-      </div>
+      <div class="brand-logo"><svg class="ic lg" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
       <div><h1>نبض يومك</h1><small>متتبع الوقت والتركيز</small></div>
     </div>
     <button class="nav-btn active" data-tab="today"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>اليوم</button>
     <button class="nav-btn" data-tab="stats"><svg class="ic" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>الإحصائيات والتقارير</button>
     <button class="nav-btn" data-tab="groups"><svg class="ic" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>المجموعات</button>
     <button class="nav-btn" data-tab="account"><svg class="ic" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>الحساب</button>
-    <a class="nav-btn city-link" href="./medical-city.html"><svg class="ic" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 12v.01M9 15v.01"/></svg>المدينة الطبية</a>
+    <a class="nav-btn city-link" href="./medical-city.html"><svg class="ic" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg>المدينة الطبية</a>
     <div style="margin-top:auto;display:flex;flex-direction:column;gap:8px;">
-      <button class="btn" id="btnThemeSide"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>تبديل المظهر</button>
-      <button class="btn" id="btnOpenAuthSide"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>تسجيل الدخول</button>
+      <button class="btn" id="btnThemeSide"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>تبديل المظهر</button>
+      <button class="btn" id="btnOpenAuthSide"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>الحساب والدخول</button>
     </div>
   </aside>
 
-  <!-- Main Workspace -->
   <main class="main">
     <header class="topbar">
       <div class="top-meta">
-        <span class="pill" id="userBadge">وضع التجربة</span>
+        <span class="pill"><span class="av-mini" id="topAvatar"></span><span id="userBadge">وضع التجربة</span></span>
         <span class="pill ok" id="saveStatus">تم الحفظ</span>
         <span class="pill"><svg class="ic sm" style="color:var(--gold)" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span id="streakBadge">0 يوم</span></span>
       </div>
       <div class="top-meta">
-        <a class="pill gold" href="./medical-city.html" title="افتح المدينة الطبية">
+        <a class="pill gold" href="./medical-city.html" title="الرصيد المتاح للإنفاق في المدينة الطبية">
           <svg class="ic sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h6"/></svg>
           <span id="coinsTop">0</span> • م<span id="lvlTop">1</span>
         </a>
@@ -248,36 +241,35 @@
         <div class="card">
           <div class="row" style="justify-content:space-between;">
             <div class="row">
-              <button class="btn sm" id="btnPrevDay" title="اليوم السابق"><svg class="ic sm" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+              <button class="btn sm" id="btnPrevDay"><svg class="ic sm" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
               <input type="date" class="inp" id="datePicker" style="width:auto;" />
-              <button class="btn sm" id="btnNextDay" title="اليوم التالي"><svg class="ic sm" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+              <button class="btn sm" id="btnNextDay"><svg class="ic sm" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
               <button class="btn sm primary" id="btnGoToday">اليوم</button>
             </div>
             <div class="row">
-              <button class="btn sm" id="btnCarryOver"><svg class="ic sm" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>ترحيل مهام أمس</button>
+              <button class="btn sm" id="btnCarryOver">ترحيل مهام أمس</button>
               <button class="btn sm gold" id="btnQuickPomo"><svg class="ic sm" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg>بومودورو</button>
             </div>
           </div>
         </div>
 
         <div class="grid-4">
-          <div class="kpi"><div class="muted">ساعات التركيز اليوم</div><div class="kpi-val" id="kpiHours">0.0 س</div></div>
+          <div class="kpi"><div class="muted">ساعات التركيز الفعلية</div><div class="kpi-val" id="kpiHours">0.0 س</div></div>
           <div class="kpi"><div class="muted">إنجاز المهام</div><div class="kpi-val" id="kpiTasks">0 / 0</div></div>
           <div class="kpi"><div class="muted">الحد الأدنى</div><div class="kpi-val" id="kpiMin">غير مكتمل</div></div>
-          <div class="kpi"><div class="muted">النقاط المكتسبة</div><div class="kpi-val" id="kpiCoins">0</div></div>
+          <div class="kpi"><div class="muted">رصيد النقاط المتاح</div><div class="kpi-val" id="kpiCoins">0</div></div>
         </div>
 
-        <!-- Personal Tasks -->
         <div class="card">
           <div class="card-head">
             <h2 class="card-title"><svg class="ic" style="color:var(--accent)" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>مهامي الشخصية لليوم (+20 نقطة)</h2>
-            <span class="muted">معزولة لحسابك فقط</span>
+            <span class="muted">خاصة بحسابك فقط</span>
           </div>
           <div class="row" style="margin-bottom:10px;">
             <input class="inp" id="newTaskTitle" placeholder="أضف مهمة شخصية لليوم..." style="flex:2;min-width:160px;" />
-            <input class="inp" id="newTaskStart" type="time" style="width:112px;" title="وقت البداية" />
-            <input class="inp" id="newTaskDur" type="number" min="5" max="360" value="45" style="width:80px;" title="المدة بالدقائق" />
-            <button class="btn primary" id="btnAddTask"><svg class="ic sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>إضافة</button>
+            <input class="inp" id="newTaskStart" type="time" style="width:112px;" />
+            <input class="inp" id="newTaskDur" type="number" min="5" max="360" value="45" style="width:80px;" />
+            <button class="btn primary" id="btnAddTask">إضافة</button>
           </div>
           <div id="tasksList"></div>
           <div class="row" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">
@@ -286,49 +278,43 @@
           </div>
         </div>
 
-        <!-- 14-Row Hour Log -->
         <div class="card">
           <div class="card-head">
             <h2 class="card-title"><svg class="ic" style="color:var(--accent)" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>سجل الساعات (نبض اليوم)</h2>
-            <span class="muted">حفظ تلقائي لحظي</span>
+            <span class="muted">يُسجل فيه وقت البومودورو تلقائياً ولا يتأثر بحذف المهام</span>
           </div>
           <div style="overflow-x:auto;">
             <table class="hour-table">
-              <thead>
-                <tr><th>الفترة</th><th>عملت إيه فعلاً؟</th><th>التصنيف</th><th>تركيز (د)</th></tr>
-              </thead>
+              <thead><tr><th>الفترة</th><th>عملت إيه فعلاً؟</th><th>التصنيف</th><th>تركيز (د)</th></tr></thead>
               <tbody id="hourLogBody"></tbody>
             </table>
           </div>
         </div>
 
-        <!-- End of Day Reflection -->
         <div class="card">
-          <div class="card-head"><h2 class="card-title"><svg class="ic" style="color:var(--gold)" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>وقفة آخر اليوم</h2></div>
+          <div class="card-head"><h2 class="card-title">وقفة آخر اليوم</h2></div>
           <div class="grid-2">
-            <div><label class="muted">أفضل إنجاز اليوم</label><textarea class="inp" id="refBest" rows="2" placeholder="أكثر شيء فخور بإنجازه اليوم..."></textarea></div>
-            <div><label class="muted">أكبر سبب تشتت</label><textarea class="inp" id="refCause" rows="2" placeholder="ما الذي استهلك وقتك؟"></textarea></div>
+            <div><label class="muted">أفضل إنجاز اليوم</label><textarea class="inp" id="refBest" rows="2"></textarea></div>
+            <div><label class="muted">أكبر سبب تشتت</label><textarea class="inp" id="refCause" rows="2"></textarea></div>
           </div>
-          <div style="margin-top:8px;"><label class="muted">تعديل واحد للغد</label><input class="inp" id="refFix" placeholder="خطوة عملية صغيرة لتحسين الغد..." /></div>
+          <div style="margin-top:8px;"><label class="muted">تعديل واحد للغد</label><input class="inp" id="refFix" /></div>
         </div>
       </section>
 
-      <!-- ==================== TAB 2: STATS & REPORTS ==================== -->
+      <!-- ==================== TAB 2: STATS ==================== -->
       <section class="tab" id="tab-stats">
         <div class="grid-4">
-          <div class="kpi"><div class="muted">إجمالي الساعات (7 أيام)</div><div class="kpi-val" id="stWeekHrs">0 س</div></div>
+          <div class="kpi"><div class="muted">ساعات التركيز (7 أيام)</div><div class="kpi-val" id="stWeekHrs">0.0 س</div></div>
           <div class="kpi"><div class="muted">ذروة التركيز</div><div class="kpi-val" id="stPeak">—</div></div>
-          <div class="kpi"><div class="muted">أيام مسجلة</div><div class="kpi-val" id="stDays">0</div></div>
-          <div class="kpi"><div class="muted">إجمالي النقاط المكتسبة</div><div class="kpi-val" id="stEarned">0</div></div>
+          <div class="kpi"><div class="muted">جلسات بومودورو مكتملة</div><div class="kpi-val" id="stSessions">0</div></div>
+          <div class="kpi"><div class="muted">إجمالي المكتسب / المتاح</div><div class="kpi-val" id="stEarned">0</div></div>
         </div>
-
         <div class="grid-2">
-          <div class="card"><div class="card-head"><h3 class="card-title">ساعات التركيز (آخر 7 أيام)</h3></div><canvas id="barChart" height="190" style="width:100%;"></canvas></div>
+          <div class="card"><div class="card-head"><h3 class="card-title">ساعات التركيز الفعلية (آخر 7 أيام)</h3></div><canvas id="barChart" height="190" style="width:100%;"></canvas></div>
           <div class="card"><div class="card-head"><h3 class="card-title">توزيع التصنيفات</h3></div><canvas id="donutChart" height="190" style="width:100%;"></canvas></div>
         </div>
-
         <div class="card">
-          <div class="card-head"><h3 class="card-title"><svg class="ic" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg>تنزيل تقرير شامل (سجل الساعات + وقفة اليوم)</h3></div>
+          <div class="card-head"><h3 class="card-title">تنزيل تقرير شامل</h3></div>
           <div class="row" style="margin-bottom:10px;">
             <button class="btn sm primary" data-rep="day">تقرير اليوم</button>
             <button class="btn sm" data-rep="week">تقرير أسبوع</button>
@@ -341,7 +327,6 @@
             <button class="btn gold" id="btnCustomReport">تنزيل التقرير المخصص</button>
           </div>
         </div>
-
         <div class="card">
           <div class="card-head"><h3 class="card-title">نسخة احتياطية (JSON)</h3></div>
           <div class="row">
@@ -354,14 +339,13 @@
       <!-- ==================== TAB 3: GROUPS ==================== -->
       <section class="tab" id="tab-groups">
         <div class="card" id="groupGate">
-          <div class="card-head"><h2 class="card-title"><svg class="ic" style="color:var(--accent)" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>مجموعات المذاكرة الحية (+40 نقطة عند وجود شريك)</h2></div>
+          <div class="card-head"><h2 class="card-title">مجموعات المذاكرة الحية (+40 نقطة مع شريك)</h2></div>
           <div class="grid-2">
-            <div class="row"><input class="inp" id="newGroupName" placeholder="اسم المجموعة الجديدة..." style="flex:1;" /><button class="btn primary" id="btnCreateGroup">إنشاء مجموعة</button></div>
-            <div class="row"><input class="inp" id="joinGroupCode" placeholder="كود المجموعة (مثل NBD-1234)" style="flex:1;" /><button class="btn gold" id="btnJoinGroup">انضمام</button></div>
+            <div class="row"><input class="inp" id="newGroupName" placeholder="اسم المجموعة الجديدة..." style="flex:1;" /><button class="btn primary" id="btnCreateGroup">إنشاء</button></div>
+            <div class="row"><input class="inp" id="joinGroupCode" placeholder="كود المجموعة (NBD-XXXX)" style="flex:1;" /><button class="btn gold" id="btnJoinGroup">انضمام</button></div>
           </div>
           <div id="myGroupsList" style="margin-top:10px;"></div>
         </div>
-
         <div id="activeGroupBox" style="display:none;flex-direction:column;gap:12px;">
           <div class="card">
             <div class="card-head">
@@ -381,22 +365,16 @@
               <button class="btn primary" id="btnAddGrpGoal">إضافة هدفي</button>
             </div>
           </div>
-
           <div id="grpMembersArea"></div>
-
           <div class="card">
             <div class="card-head"><h3 class="card-title">محادثة المجموعة</h3></div>
             <div class="chat-box" id="grpChatBox"></div>
             <div class="row" style="margin-top:8px;">
-              <input class="inp" id="grpChatInput" placeholder="اكتب رسالة لتشجيع الفريق..." style="flex:1;" />
+              <input class="inp" id="grpChatInput" placeholder="اكتب رسالة..." style="flex:1;" />
               <button class="btn primary" id="btnSendChat">إرسال</button>
             </div>
           </div>
-
-          <div class="card">
-            <div class="card-head"><h3 class="card-title">سجل الجلسات المحفوظة</h3></div>
-            <div id="grpHistoryBox" class="muted">لا توجد جلسات محفوظة بعد.</div>
-          </div>
+          <div class="card"><div class="card-head"><h3 class="card-title">سجل الجلسات المحفوظة</h3></div><div id="grpHistoryBox" class="muted">لا توجد جلسات محفوظة بعد.</div></div>
         </div>
       </section>
 
@@ -405,14 +383,14 @@
         <div class="card">
           <div class="card-head"><h2 class="card-title">الملف الشخصي وإعدادات الحساب</h2></div>
           <div class="grid-2">
-            <div><label class="muted">الاسم الظاهر</label><input class="inp" id="accName" placeholder="اسمك..." /></div>
+            <div><label class="muted">الاسم الظاهر</label><input class="inp" id="accName" /></div>
             <div><label class="muted">هدف ساعات المذاكرة اليومي</label><input class="inp" id="accGoal" type="number" min="1" max="16" value="6" /></div>
           </div>
-          <div style="margin-top:12px;">
-            <label class="muted">اختر شخصيتك:</label>
-            <div class="row" id="avatarPicker" style="margin-top:6px;"></div>
+          <div style="margin-top:14px;">
+            <label class="muted">اختر شخصيتك (Avatar):</label>
+            <div class="row" id="avatarPicker" style="margin-top:8px;"></div>
           </div>
-          <div class="row" style="margin-top:14px;">
+          <div class="row" style="margin-top:16px;">
             <button class="btn primary" id="btnSaveProfile">حفظ التعديلات</button>
             <button class="btn" id="btnNotifyPerm">تفعيل الإشعارات</button>
             <button class="btn" id="btnLogout" style="display:none;">تسجيل الخروج</button>
@@ -424,7 +402,6 @@
   </main>
 </div>
 
-<!-- Mobile Bottom Nav -->
 <nav class="bottom-nav">
   <button class="bnav-btn active" data-tab="today"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>اليوم</button>
   <button class="bnav-btn" data-tab="stats"><svg class="ic" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>إحصائيات</button>
@@ -433,86 +410,88 @@
   <button class="bnav-btn" data-tab="account"><svg class="ic" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>حسابي</button>
 </nav>
 
-<!-- Pro Floating & Fullscreen Pomodoro Studio -->
-<div class="pomo-float" id="pomoFloat">
+<!-- Minimalist Studio Pomodoro -->
+<div class="pomo-float" id="pomoFloat" data-scene="night">
   <div class="pomo-shell">
     <div class="row" style="justify-content:space-between;">
-      <strong id="pomoTitle" style="font-size:13.5px;display:inline-flex;align-items:center;gap:6px;">
+      <strong style="font-size:13px;display:inline-flex;align-items:center;gap:6px;">
         <svg class="ic sm" style="color:var(--accent)" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg>
         <span id="pomoTitleText">جلسة تركيز</span>
       </strong>
       <div class="row" style="gap:4px;">
         <button class="btn sm" id="btnPomoMin" title="تصغير"><svg class="ic sm" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
-        <button class="btn sm" id="btnPomoFs" title="وضع ملء الشاشة"><svg class="ic sm" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
+        <button class="btn sm" id="btnPomoFs" title="وضع التركيز الكامل"><svg class="ic sm" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
         <button class="btn sm danger" id="btnPomoClose" title="إغلاق"><svg class="ic sm" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
       </div>
     </div>
 
     <div class="pomo-body">
-      <div class="preset-bar" style="margin-bottom:8px;">
-        <button class="preset-chip" data-preset="25,5">25 / 5</button>
-        <button class="preset-chip active" data-preset="45,10">45 / 10</button>
-        <button class="preset-chip" data-preset="60,15">60 / 15</button>
-        <button class="preset-chip" id="btnAdd5Min">+5 د</button>
+      <div class="row" style="justify-content:center;gap:5px;margin-bottom:6px;">
+        <button class="chip" data-preset="25,5">25/5</button>
+        <button class="chip active" data-preset="45,10">45/10</button>
+        <button class="chip" data-preset="60,15">60/15</button>
+        <button class="chip" id="btnAutoCycle" title="الانتقال التلقائي للراحة">تلقائي</button>
       </div>
 
       <div class="pomo-ring-wrap">
         <svg class="pomo-ring" viewBox="0 0 200 200">
-          <circle cx="100" cy="100" r="88" stroke="rgba(148,163,184,0.16)" stroke-width="8" fill="none"/>
-          <circle id="pomoArc" cx="100" cy="100" r="88" stroke="var(--accent)" stroke-width="8" stroke-linecap="round" fill="none" stroke-dasharray="553" stroke-dashoffset="0"/>
+          <circle cx="100" cy="100" r="88" stroke="rgba(148,163,184,0.14)" stroke-width="6" fill="none"/>
+          <circle id="pomoArc" cx="100" cy="100" r="88" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" fill="none" stroke-dasharray="553" stroke-dashoffset="0"/>
         </svg>
         <div style="text-align:center;">
           <div class="pomo-time" id="pomoClock">45:00</div>
-          <div class="pomo-sub" id="pomoSessionMeta">وضع التركيز • الجلسة 1</div>
+          <div class="pomo-sub" id="pomoSessionMeta">تركيز • الجلسة 1 من 4</div>
+          <div class="pomo-dots" id="pomoDots"></div>
         </div>
       </div>
 
-      <div class="row" style="justify-content:center;margin:10px 0;">
-        <button class="btn sm" id="btnModeFocus">تركيز</button>
-        <button class="btn sm" id="btnModeBreak">راحة</button>
-      </div>
+      <div style="text-align:center;margin:6px 0;"><div class="breath-pill" id="breathPill">شهيق عميق 4 ثوانٍ ← زفير هادئ 4 ثوانٍ</div></div>
 
-      <div class="row" style="justify-content:center;margin-bottom:10px;">
-        <button class="btn primary" id="btnPomoToggle" style="min-width:118px;">ابدأ</button>
-        <button class="btn" id="btnPomoReset">إعادة</button>
-        <button class="btn gold" id="btnPomoDoneTask" style="display:none;">إنهاء المهمة</button>
+      <div class="row" style="justify-content:center;margin:8px 0;">
+        <button class="btn primary" id="btnPomoToggle" style="min-width:116px;">ابدأ</button>
+        <button class="btn sm" id="btnPomoLogNow" title="حفظ الدقائق المنجزة في سجل اليوم">حفظ الوقت</button>
+        <button class="btn sm" id="btnPomoReset">إعادة</button>
+        <button class="btn sm gold" id="btnPomoDoneTask" style="display:none;">إنهاء المهمة</button>
       </div>
 
       <div class="row">
-        <svg class="ic sm" style="color:var(--muted)" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
         <select class="inp" id="noiseSelect" style="flex:1;">
-          <option value="off">بدون صوت خلفية</option>
-          <option value="white">ضوضاء بيضاء</option>
-          <option value="pink">ضوضاء وردية</option>
+          <option value="off">صامت</option>
           <option value="brown">ضوضاء بنية عميقة</option>
           <option value="rain">مطر هادئ</option>
+          <option value="cafe">همس مقهى</option>
+          <option value="library">هدوء مكتبة</option>
           <option value="ocean">أمواج بحر</option>
+          <option value="white">ضوضاء بيضاء</option>
+          <option value="pink">ضوضاء وردية</option>
           <option value="wind">نسيم ورياح</option>
           <option value="fire">مدفأة دافئة</option>
           <option value="night">ليل هادئ</option>
           <option value="train">قطار ليلي</option>
-          <option value="cafe">همس مقهى</option>
           <option value="fan">صوت مروحة</option>
-          <option value="library">هدوء مكتبة</option>
         </select>
-        <input type="range" id="noiseVol" min="0" max="1" step="0.05" value="0.25" style="width:72px;" />
+        <input type="range" id="noiseVol" min="0" max="1" step="0.05" value="0.25" style="width:70px;" />
       </div>
 
-      <!-- Fullscreen Pro Feature: Distraction Scratchpad + Shortcuts -->
-      <div class="pomo-fs-only" style="margin-top:12px;">
-        <label class="muted">مفكرة تفريغ التشتت (اكتب أي فكرة طارئة وارجع لمذاكرتك):</label>
-        <textarea class="inp" id="pomoScratchpad" rows="2" placeholder="مثال: مراجعة ملف المحاضرة بعد الاستراحة..."></textarea>
-        <div class="muted" style="text-align:center;font-size:11px;">اختصارات: Space للتشغيل/الإيقاف • R للإعادة • Esc للخروج</div>
+      <!-- Fullscreen Studio Controls -->
+      <div class="pomo-fs-only" style="margin-top:10px;">
+        <div class="row" style="justify-content:center;">
+          <button class="chip active" data-scene-btn="night">ليل هادئ</button>
+          <button class="chip" data-scene-btn="forest">غابة</button>
+          <button class="chip" data-scene-btn="library">مكتبة</button>
+          <button class="chip" data-scene-btn="dawn">فجر</button>
+          <button class="chip" id="btnToggleScratch">مفكرة تشتت</button>
+        </div>
+        <textarea class="inp" id="pomoScratchpad" rows="2" style="display:none;" placeholder="اكتب أي فكرة طارئة هنا وارجع لتركيزك..."></textarea>
       </div>
     </div>
   </div>
 </div>
 
-<!-- Auth Modal -->
 <div class="modal-bg" id="authModal">
   <div class="modal">
     <h2 style="margin:0;font-size:18px;">حسابك في نبض يومك</h2>
-    <p class="muted" style="margin:0;">كل طالب له صفحة يوم وبيانات خاصة به ومعزولة تماماً.</p>
+    <p class="muted" style="margin:0;">بياناتك ومهامك اليومية معزولة تماماً وخاصة بحسابك.</p>
     <input class="inp" id="authName" placeholder="الاسم (عند إنشاء حساب جديد)" />
     <input class="inp" id="authEmail" type="email" placeholder="البريد الإلكتروني" />
     <input class="inp" id="authPass" type="password" placeholder="كلمة المرور (6 أحرف فأكثر)" />
@@ -529,14 +508,8 @@
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import {
-    getAuth, onAuthStateChanged, signInWithEmailAndPassword,
-    createUserWithEmailAndPassword, sendPasswordResetEmail, signOut, deleteUser
-  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-  import {
-    getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, onSnapshot,
-    arrayUnion, arrayRemove, deleteField, collection, query, where, getDocs
-  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut, deleteUser } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, onSnapshot, arrayUnion, arrayRemove, deleteField, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyDkj7tkQcLTVsT8N9NwVfWqrdfifX9npBA",
@@ -552,7 +525,6 @@
   const auth = getAuth(app);
   const db = getFirestore(app);
 
-  // Per-User Isolated Storage Keys
   const GUEST_KEY = 'nabd_guest_v1';
   const userKey = (uid) => uid ? `nabd_user_${uid}_v1` : GUEST_KEY;
   const pomoKey = (uid) => uid ? `nabd_pomo_${uid}_v1` : 'nabd_pomo_guest_v1';
@@ -560,17 +532,20 @@
 
   const SLOTS = ['6–7 ص','7–8 ص','8–9 ص','9–10 ص','10–11 ص','11–12 ظ','12–1 ظ','1–2 ظ','2–3 ع','3–4 ع','4–5 م','5–7 م','7–10 م','10–2 ص'];
   const CATS = ['مذاكرة','محاضرة','مراجعة','راحة','تشتت','أخرى'];
+
+  // Restored Detailed 6 Character Avatars
   const AVATARS = [
-    { id: 'av_med', label: 'طبيب', svg: `<svg viewBox="0 0 40 40" width="30" height="30"><circle cx="20" cy="20" r="19" fill="#14b8a6"/><circle cx="20" cy="15" r="7" fill="#fde2c4"/><path d="M8,36 C8,26 32,26 32,36" fill="#ffffff"/><rect x="18" y="29" width="4" height="7" fill="#f43f5e"/><rect x="16.5" y="30.5" width="7" height="4" fill="#f43f5e"/></svg>` },
-    { id: 'av_scholar', label: 'باحث', svg: `<svg viewBox="0 0 40 40" width="30" height="30"><circle cx="20" cy="20" r="19" fill="#3b82f6"/><circle cx="20" cy="16" r="7" fill="#fde2c4"/><polygon points="20,4 32,10 20,15 8,10" fill="#1e293b"/><path d="M8,36 C8,26 32,26 32,36" fill="#1e3a8a"/></svg>` },
-    { id: 'av_owl', label: 'بومة', svg: `<svg viewBox="0 0 40 40" width="30" height="30"><circle cx="20" cy="20" r="19" fill="#8b5cf6"/><ellipse cx="20" cy="22" rx="11" ry="12" fill="#c4b5fd"/><circle cx="15" cy="18" r="4" fill="#fff"/><circle cx="25" cy="18" r="4" fill="#fff"/><circle cx="15" cy="18" r="2" fill="#111"/><circle cx="25" cy="18" r="2" fill="#111"/><polygon points="20,20 18,24 22,24" fill="#f59e0b"/></svg>` },
-    { id: 'av_cat', label: 'قط', svg: `<svg viewBox="0 0 40 40" width="30" height="30"><circle cx="20" cy="20" r="19" fill="#f59e0b"/><polygon points="10,16 14,7 19,14" fill="#fef3c7"/><polygon points="30,16 26,7 21,14" fill="#fef3c7"/><circle cx="20" cy="22" r="10" fill="#fef3c7"/><circle cx="16" cy="21" r="1.8" fill="#111"/><circle cx="24" cy="21" r="1.8" fill="#111"/></svg>` },
-    { id: 'av_astro', label: 'رائد', svg: `<svg viewBox="0 0 40 40" width="30" height="30"><circle cx="20" cy="20" r="19" fill="#0f172a"/><circle cx="20" cy="19" r="10" fill="#e2e8f0"/><rect x="13" y="14" width="14" height="8" rx="4" fill="#38bdf8"/></svg>` },
-    { id: 'av_tech', label: 'مبرمج', svg: `<svg viewBox="0 0 40 40" width="30" height="30"><circle cx="20" cy="20" r="19" fill="#10b981"/><circle cx="20" cy="16" r="7" fill="#fde2c4"/><rect x="13" y="13" width="14" height="4" rx="2" fill="#0f172a"/><path d="M8,36 C8,26 32,26 32,36" fill="#065f46"/></svg>` }
+    { id: 'av_med', label: 'الطبيب', svg: `<svg viewBox="0 0 64 64" width="44" height="44"><circle cx="32" cy="32" r="30" fill="#0d9488"/><path d="M12,60 C12,42 52,42 52,60" fill="#f8fafc"/><path d="M26,44 L32,54 L38,44" fill="#14b8a6"/><circle cx="32" cy="25" r="12" fill="#fde2c4"/><path d="M20,23 C20,13 44,13 44,23 C40,18 24,18 20,23 Z" fill="#1e293b"/><circle cx="27.5" cy="25" r="1.7" fill="#0f172a"/><circle cx="36.5" cy="25" r="1.7" fill="#0f172a"/><path d="M28,31 Q32,34 36,31" stroke="#b45309" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M22,45 Q22,55 32,55 Q42,55 42,45" stroke="#334155" stroke-width="2.2" fill="none"/><circle cx="42" cy="49" r="3" fill="#94a3b8"/></svg>` },
+    { id: 'av_scholar', label: 'الباحث', svg: `<svg viewBox="0 0 64 64" width="44" height="44"><circle cx="32" cy="32" r="30" fill="#2563eb"/><path d="M12,60 C12,43 52,43 52,60" fill="#1e3a8a"/><circle cx="32" cy="27" r="12" fill="#fde2c4"/><polygon points="32,7 52,16 32,23 12,16" fill="#0f172a"/><rect x="23" y="18" width="18" height="4" fill="#1e293b"/><line x1="48" y1="17" x2="48" y2="27" stroke="#f59e0b" stroke-width="2.2"/><circle cx="27.5" cy="27" r="1.7" fill="#0f172a"/><circle cx="36.5" cy="27" r="1.7" fill="#0f172a"/><rect x="23" y="24" width="8.5" height="6" rx="2" fill="none" stroke="#1e293b" stroke-width="1.6"/><rect x="32.5" y="24" width="8.5" height="6" rx="2" fill="none" stroke="#1e293b" stroke-width="1.6"/></svg>` },
+    { id: 'av_owl', label: 'البومة', svg: `<svg viewBox="0 0 64 64" width="44" height="44"><circle cx="32" cy="32" r="30" fill="#6d28d9"/><ellipse cx="32" cy="38" rx="18" ry="20" fill="#a78bfa"/><ellipse cx="32" cy="44" rx="11" ry="12" fill="#ede9fe"/><polygon points="16,24 22,12 27,22" fill="#7c3aed"/><polygon points="48,24 42,12 37,22" fill="#7c3aed"/><circle cx="24" cy="29" r="6.5" fill="#fff"/><circle cx="40" cy="29" r="6.5" fill="#fff"/><circle cx="24" cy="29" r="3" fill="#0f172a"/><circle cx="40" cy="29" r="3" fill="#0f172a"/><polygon points="32,31 28,38 36,38" fill="#f59e0b"/></svg>` },
+    { id: 'av_cat', label: 'القط', svg: `<svg viewBox="0 0 64 64" width="44" height="44"><circle cx="32" cy="32" r="30" fill="#d97706"/><polygon points="14,28 19,12 28,22" fill="#fef3c7"/><polygon points="50,28 45,12 36,22" fill="#fef3c7"/><circle cx="32" cy="36" r="17" fill="#fef3c7"/><circle cx="25" cy="34" r="2.4" fill="#1e293b"/><circle cx="39" cy="34" r="2.4" fill="#1e293b"/><polygon points="32,38 29,41 35,41" fill="#fb7185"/><path d="M27,43 Q32,46 37,43" stroke="#92400e" stroke-width="1.8" fill="none"/></svg>` },
+    { id: 'av_astro', label: 'رائد الفضاء', svg: `<svg viewBox="0 0 64 64" width="44" height="44"><circle cx="32" cy="32" r="30" fill="#0f172a"/><circle cx="15" cy="18" r="1.5" fill="#fde68a"/><circle cx="49" cy="16" r="2" fill="#fde68a"/><path d="M14,60 C14,44 50,44 50,60" fill="#e2e8f0"/><circle cx="32" cy="31" r="16" fill="#f8fafc"/><rect x="20" y="23" width="24" height="14" rx="7" fill="#0284c7"/><path d="M24,27 Q28,25 32,27" stroke="#bae6fd" stroke-width="2" fill="none" stroke-linecap="round"/></svg>` },
+    { id: 'av_tech', label: 'التقني', svg: `<svg viewBox="0 0 64 64" width="44" height="44"><circle cx="32" cy="32" r="30" fill="#059669"/><path d="M12,60 C12,43 52,43 52,60" fill="#064e3b"/><circle cx="32" cy="26" r="12" fill="#fde2c4"/><path d="M19,25 C19,14 45,14 45,25" fill="none" stroke="#0f172a" stroke-width="3.5"/><rect x="16" y="23" width="5" height="9" rx="2" fill="#14b8a6"/><rect x="43" y="23" width="5" height="9" rx="2" fill="#14b8a6"/><circle cx="27.5" cy="26" r="1.7" fill="#0f172a"/><circle cx="36.5" cy="26" r="1.7" fill="#0f172a"/><path d="M28,32 Q32,35 36,32" stroke="#92400e" stroke-width="1.8" fill="none"/></svg>` }
   ];
+  const getAvatarSvg = (id, size = 22) => (AVATARS.find(a => a.id === id) || AVATARS[0]).svg.replace(/width="\d+" height="\d+"/, `width="${size}" height="${size}"`);
 
   const todayStr = () => new Date().toISOString().slice(0, 10);
-  const createEmptyDay = () => ({ t: [], taskMeta: {}, min: '', minOk: false, minRewarded: false, best: '', cause: '', fix: '', s: {} });
+  const createEmptyDay = () => ({ t: [], taskMeta: {}, min: '', minOk: false, minRewarded: false, best: '', cause: '', fix: '', s: {}, pomoMins: 0, pomoSessions: 0 });
   const createEmptyState = () => ({
     profile: { name: 'طالب مجتهد', avatar: 'av_med', goalHours: 6, level: 1, coins: 0 },
     city: { coins: 0, totalEarned: 0 }, days: {}, activePomo: null, updatedAt: 0
@@ -590,18 +565,47 @@
   }
 
   let currentUser = null, loadedUid = null, state = createEmptyState(), curDate = todayStr();
-  let saveTimer = null, lastLocalWriteAt = 0, unsubUser = null, unsubGroup = null;
+  let cityPointsSpent = 0; // READ-ONLY mirror of medical_cities/{uid}.pointsSpent so balance matches everywhere!
+  let saveTimer = null, lastLocalWriteAt = 0, unsubUser = null, unsubCitySpend = null, unsubGroup = null;
   let activeGroupCode = null, activeGroupData = null;
 
   const $ = (id) => document.getElementById(id);
   function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2500); }
 
+  function getSpendableCoins() {
+    return Math.max(0, (state.city.totalEarned || 0) - (cityPointsSpent || 0));
+  }
+
   function getDay(d = curDate) {
     if (!state.days[d]) state.days[d] = createEmptyDay();
-    if (!state.days[d].s) state.days[d].s = {};
-    if (!state.days[d].t) state.days[d].t = [];
-    if (!state.days[d].taskMeta) state.days[d].taskMeta = {};
-    return state.days[d];
+    const day = state.days[d];
+    if (!day.s) day.s = {};
+    if (!day.t) day.t = [];
+    if (!day.taskMeta) day.taskMeta = {};
+    return day;
+  }
+
+  // Real focus minutes for a day = max(slot sum, permanent pomoMins) so deleting tasks NEVER reduces focus hours!
+  function getDayFocusMinutes(day) {
+    if (!day) return 0;
+    const slotMins = Object.values(day.s || {}).reduce((a, x) => a + (Number(x.f) || 0), 0);
+    return Math.max(slotMins, Number(day.pomoMins || 0));
+  }
+
+  function logFocusMinutesToToday(mins, title = 'جلسة بومودورو') {
+    if (mins <= 0) return;
+    const day = getDay(todayStr());
+    day.pomoMins = (Number(day.pomoMins) || 0) + mins;
+    day.pomoSessions = (Number(day.pomoSessions) || 0) + 1;
+    // Also record into the current hour slot in the 14-row log
+    const h = new Date().getHours();
+    const slotIdx = Math.min(13, Math.max(0, h - 6));
+    day.s[slotIdx] = day.s[slotIdx] || { a: '', c: 'مذاكرة', f: 0 };
+    day.s[slotIdx].f = (Number(day.s[slotIdx].f) || 0) + mins;
+    if (!day.s[slotIdx].a) day.s[slotIdx].a = title;
+    if (curDate === todayStr()) buildHourLogGrid();
+    updateDerivedKPIs();
+    scheduleSave(true);
   }
 
   function addCoins(delta) {
@@ -630,27 +634,31 @@
     $('saveStatus').textContent = 'جاري الحفظ...';
     saveTimer = setTimeout(flushCloud, 450);
   }
-
   window.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushCloud(); });
   window.addEventListener('pagehide', () => flushCloud());
 
-  // ==================== AUTH & STRICT PER-USER ISOLATION ====================
+  // ==================== AUTH & SYNC (INCLUDING CITY SPENT BALANCE) ====================
+  function readLocalCitySpent() {
+    try { return Number(JSON.parse(localStorage.getItem('nabd_medical_city_v2') || '{}').pointsSpent || 0) || 0; } catch { return 0; }
+  }
+
   onAuthStateChanged(auth, async (user) => {
     clearTimeout(saveTimer);
     if (unsubUser) { unsubUser(); unsubUser = null; }
+    if (unsubCitySpend) { unsubCitySpend(); unsubCitySpend = null; }
     if (unsubGroup) { unsubGroup(); unsubGroup = null; }
     activeGroupCode = null; activeGroupData = null;
     localStorage.removeItem('nabd_firebase_v1');
     localStorage.removeItem('nabd_active_pomo_v1');
 
-    loadedUid = null; currentUser = user; state = createEmptyState(); pomo = defaultPomo(); renderAll();
+    loadedUid = null; currentUser = user; state = createEmptyState(); cityPointsSpent = 0; pomo = defaultPomo(); renderAll();
 
     if (!user) {
-      $('userBadge').textContent = 'وضع التجربة';
       $('btnLogout').style.display = 'none'; $('btnDeleteAcc').style.display = 'none';
       if (localStorage.getItem('nabd_mode') === 'guest') {
         const g = localStorage.getItem(GUEST_KEY);
         if (g) state = mergeDefaults(JSON.parse(g));
+        cityPointsSpent = readLocalCitySpent();
         restorePomoFromStorage(); renderAll();
       } else { $('authModal').classList.add('open'); }
       return;
@@ -662,22 +670,24 @@
     const cached = localStorage.getItem(userKey(user.uid));
     if (cached) { state = mergeDefaults(JSON.parse(cached)); renderAll(); }
 
+    // READ-ONLY listener on medical_cities/{uid} so spendable balance matches everywhere!
+    unsubCitySpend = onSnapshot(doc(db, 'medical_cities', user.uid), (s) => {
+      cityPointsSpent = s.exists() ? (Number(s.data().pointsSpent || 0) || 0) : 0;
+      updateDerivedKPIs();
+      if ($('tab-stats').classList.contains('active')) renderStats();
+    }, () => { cityPointsSpent = readLocalCitySpent(); updateDerivedKPIs(); });
+
     const uRef = doc(db, 'users', user.uid);
     try {
       const snap = await getDoc(uRef);
-      if (snap.exists()) {
-        state = mergeDefaults(snap.data());
-      } else {
+      if (snap.exists()) { state = mergeDefaults(snap.data()); }
+      else {
         const gRaw = localStorage.getItem(GUEST_KEY);
-        if (gRaw && localStorage.getItem('nabd_mode') === 'guest') {
-          state = mergeDefaults(JSON.parse(gRaw));
-          localStorage.removeItem(GUEST_KEY);
-        }
+        if (gRaw && localStorage.getItem('nabd_mode') === 'guest') { state = mergeDefaults(JSON.parse(gRaw)); localStorage.removeItem(GUEST_KEY); }
         if (!state.profile.name || state.profile.name === 'طالب مجتهد') state.profile.name = user.email.split('@')[0];
         await setDoc(uRef, state);
       }
-      loadedUid = user.uid;
-      persistLocal(); restorePomoFromStorage();
+      loadedUid = user.uid; persistLocal(); restorePomoFromStorage();
       if (state.activePomo) syncPomoFromCloud(state.activePomo);
       renderAll(); loadMyGroups();
 
@@ -688,23 +698,23 @@
         if (incoming.activePomo && incoming.activePomo.deviceId !== DEVICE_ID) syncPomoFromCloud(incoming.activePomo);
         renderAll();
       });
-    } catch { loadedUid = user.uid; toast('جاري العمل بالنسخة المحلية'); }
+    } catch { loadedUid = user.uid; }
   });
 
   $('btnLogin').onclick = async () => { try { await signInWithEmailAndPassword(auth, $('authEmail').value.trim(), $('authPass').value); localStorage.removeItem('nabd_mode'); toast('تم تسجيل الدخول'); } catch { toast('تحقق من البريد أو كلمة المرور'); } };
   $('btnSignup').onclick = async () => { try { await createUserWithEmailAndPassword(auth, $('authEmail').value.trim(), $('authPass').value); const nm = $('authName').value.trim(); if (nm) state.profile.name = nm; localStorage.removeItem('nabd_mode'); toast('تم إنشاء حسابك'); } catch { toast('تأكد من البريد وكلمة مرور 6 أحرف فأكثر'); } };
   $('btnResetPass').onclick = async () => { const em = $('authEmail').value.trim(); if (!em) return toast('اكتب بريدك الإلكتروني أولاً'); try { await sendPasswordResetEmail(auth, em); toast('تم إرسال رابط الاستعادة'); } catch { toast('تعذر إرسال الرابط'); } };
-  $('btnGuestMode').onclick = () => { localStorage.setItem('nabd_mode', 'guest'); $('authModal').classList.remove('open'); const g = localStorage.getItem(GUEST_KEY); state = g ? mergeDefaults(JSON.parse(g)) : createEmptyState(); renderAll(); };
+  $('btnGuestMode').onclick = () => { localStorage.setItem('nabd_mode', 'guest'); $('authModal').classList.remove('open'); const g = localStorage.getItem(GUEST_KEY); state = g ? mergeDefaults(JSON.parse(g)) : createEmptyState(); cityPointsSpent = readLocalCitySpent(); renderAll(); };
   $('btnOpenAuthSide').onclick = () => $('authModal').classList.add('open');
-  $('btnLogout').onclick = async () => { clearTimeout(saveTimer); if (unsubUser) unsubUser(); if (unsubGroup) unsubGroup(); loadedUid = null; state = createEmptyState(); stopPomoLocal(); await signOut(auth); toast('تم تسجيل الخروج'); };
+  $('btnLogout').onclick = async () => { clearTimeout(saveTimer); if (unsubUser) unsubUser(); if (unsubCitySpend) unsubCitySpend(); if (unsubGroup) unsubGroup(); loadedUid = null; state = createEmptyState(); stopPomoLocal(); await signOut(auth); toast('تم تسجيل الخروج'); };
   $('btnDeleteAcc').onclick = async () => { if (!currentUser || !confirm('مسح حسابك وكل بياناتك نهائياً؟')) return; try { const u = currentUser; await deleteDoc(doc(db, 'users', u.uid)); localStorage.removeItem(userKey(u.uid)); localStorage.removeItem(pomoKey(u.uid)); await deleteUser(u); toast('تم مسح الحساب'); } catch { toast('أعد تسجيل الدخول أولاً ثم حاول مجدداً'); } };
 
-  // ==================== TODAY & KPIs ====================
+  // ==================== TODAY & REAL KPIs ====================
   function computeStreak() {
     let s = 0, d = new Date();
     for (let i = 0; i < 365; i++) {
       const day = state.days[d.toISOString().slice(0, 10)];
-      const mins = day ? Object.values(day.s || {}).reduce((a, x) => a + (Number(x.f) || 0), 0) : 0;
+      const mins = getDayFocusMinutes(day);
       const done = day ? (day.t || []).some((_, idx) => day[`d${idx}`]) : false;
       if (mins > 0 || done) s++; else if (i > 0) break;
       d.setDate(d.getDate() - 1);
@@ -714,16 +724,18 @@
 
   function updateDerivedKPIs() {
     const day = getDay();
-    const mins = Object.values(day.s).reduce((a, x) => a + (Number(x.f) || 0), 0);
+    const mins = getDayFocusMinutes(day);
     const totalT = day.t.length, doneT = day.t.filter((_, i) => day[`d${i}`]).length;
+    const spendable = getSpendableCoins();
     $('kpiHours').textContent = (mins / 60).toFixed(1) + ' س';
     $('kpiTasks').textContent = `${doneT} / ${totalT}`;
     $('kpiMin').textContent = day.minOk ? 'مكتمل' : 'غير مكتمل';
-    $('kpiCoins').textContent = state.city.totalEarned || 0;
-    $('coinsTop').textContent = state.city.totalEarned || 0;
+    $('kpiCoins').textContent = spendable.toLocaleString('ar-EG');
+    $('coinsTop').textContent = spendable.toLocaleString('ar-EG');
     $('lvlTop').textContent = state.profile.level || 1;
     $('streakBadge').textContent = `${computeStreak()} يوم`;
     $('userBadge').textContent = currentUser ? state.profile.name : 'وضع التجربة';
+    $('topAvatar').innerHTML = getAvatarSvg(state.profile.avatar, 22);
   }
 
   function renderTasks() {
@@ -736,7 +748,7 @@
         return `<div class="task-item ${done ? 'done' : ''}">
           <input type="checkbox" class="task-check" data-ti="${i}" ${done ? 'checked' : ''} />
           <div class="task-text">${escapeHtml(title)}<div class="task-meta">${m.startTime ? `البداية ${m.startTime}` : ''} ${m.duration ? `• ${m.duration} دقيقة` : ''}</div></div>
-          <button class="btn sm primary" data-pomo-ti="${i}">ابدأ</button>
+          ${done ? `<span class="done-tag">مكتملة</span>` : `<button class="btn sm primary" data-pomo-ti="${i}">ابدأ</button>`}
           <button class="btn sm danger" data-del-ti="${i}">حذف</button>
         </div>`;
       }).join('');
@@ -793,6 +805,7 @@
   $('tasksList').addEventListener('click', (e) => {
     const del = e.target.closest('[data-del-ti]');
     if (del) {
+      // Deleting a task NEVER touches day.s or day.pomoMins! Focus hours remain 100% intact.
       const i = Number(del.dataset.delTi), day = getDay();
       day.t.splice(i, 1);
       const newMeta = {};
@@ -814,10 +827,8 @@
     if (!yDay || !yDay.t) return toast('لا توجد مهام غير مكتملة من أمس');
     const unfinished = yDay.t.filter((_, i) => !yDay[`d${i}`]);
     if (!unfinished.length) return toast('أنجزت كل مهام أمس');
-    const cur = getDay();
-    unfinished.forEach(t => { if (!cur.t.includes(t)) cur.t.push(t); });
-    renderTasks(); updateDerivedKPIs(); scheduleSave(true);
-    toast(`تم ترحيل ${unfinished.length} مهمة من أمس`);
+    const cur = getDay(); unfinished.forEach(t => { if (!cur.t.includes(t)) cur.t.push(t); });
+    renderTasks(); updateDerivedKPIs(); scheduleSave(true); toast(`تم ترحيل ${unfinished.length} مهمة`);
   };
 
   function setDate(ds) {
@@ -830,15 +841,17 @@
   $('btnPrevDay').onclick = () => { const d = new Date(curDate); d.setDate(d.getDate() - 1); setDate(d.toISOString().slice(0, 10)); };
   $('btnNextDay').onclick = () => { const d = new Date(curDate); d.setDate(d.getDate() + 1); setDate(d.toISOString().slice(0, 10)); };
 
-  // ==================== STATS & REPORTS ====================
+  // ==================== REAL STATS & REPORTS ====================
   function renderStats() {
-    $('stDays').textContent = Object.keys(state.days).length;
-    $('stEarned').textContent = state.city.totalEarned || 0;
+    const totalSessions = Object.values(state.days).reduce((a, d) => a + (Number(d.pomoSessions) || 0), 0);
+    $('stSessions').textContent = totalSessions;
+    $('stEarned').textContent = `${state.city.totalEarned || 0} / ${getSpendableCoins()}`;
     const last7 = [], slotTotals = new Array(SLOTS.length).fill(0), catTotals = {};
     for (let i = 6; i >= 0; i--) {
       const d = new Date(); d.setDate(d.getDate() - i);
-      const ds = d.toISOString().slice(0, 10), day = state.days[ds]; let mins = 0;
-      if (day && day.s) Object.entries(day.s).forEach(([si, r]) => { const f = Number(r.f) || 0; mins += f; if (slotTotals[si] !== undefined) slotTotals[si] += f; if (f > 0) catTotals[r.c || 'أخرى'] = (catTotals[r.c || 'أخرى'] || 0) + f; });
+      const ds = d.toISOString().slice(0, 10), day = state.days[ds];
+      const mins = getDayFocusMinutes(day);
+      if (day && day.s) Object.entries(day.s).forEach(([si, r]) => { const f = Number(r.f) || 0; if (slotTotals[si] !== undefined) slotTotals[si] += f; if (f > 0) catTotals[r.c || 'أخرى'] = (catTotals[r.c || 'أخرى'] || 0) + f; });
       last7.push({ label: ds.slice(5), hrs: +(mins / 60).toFixed(1) });
     }
     $('stWeekHrs').textContent = last7.reduce((a, b) => a + b.hrs, 0).toFixed(1) + ' س';
@@ -877,12 +890,11 @@
     const dates = Object.keys(state.days).filter(d => d >= fromStr && d <= toStr).sort();
     let totalMins = 0;
     const rows = dates.map(d => {
-      const day = state.days[d], mins = Object.values(day.s || {}).reduce((a, x) => a + (Number(x.f) || 0), 0);
-      totalMins += mins;
+      const day = state.days[d], mins = getDayFocusMinutes(day); totalMins += mins;
       const slotsHtml = Object.entries(day.s || {}).filter(([, r]) => r.a || r.f).map(([i, r]) => `<li><strong>${SLOTS[i]}:</strong> ${escapeHtml(r.a || '—')} (${r.c || ''}, ${r.f || 0}د)</li>`).join('');
       return `<div style="border:1px solid #cbd5e1;border-radius:10px;padding:12px;margin-bottom:12px;"><h3>${d} — ${(mins / 60).toFixed(1)} ساعة تركيز</h3><ul>${slotsHtml || '<li>لا يوجد سجل ساعات</li>'}</ul><p><strong>أفضل إنجاز:</strong> ${escapeHtml(day.best || '—')} | <strong>سبب التشتت:</strong> ${escapeHtml(day.cause || '—')} | <strong>تحسين الغد:</strong> ${escapeHtml(day.fix || '—')}</p></div>`;
     }).join('');
-    const html = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>${title}</title><style>body{font-family:system-ui,Tahoma;max-width:800px;margin:24px auto;padding:0 16px;color:#0f172a;}h1{color:#0d9488;}</style></head><body><h1>تقرير نبض يومك — ${title}</h1><p>الاسم: ${escapeHtml(state.profile.name)} | الفترة: ${fromStr} إلى ${toStr} | إجمالي التركيز: ${(totalMins / 60).toFixed(1)} ساعة</p>${rows || '<p>لا توجد بيانات مسجلة في هذه الفترة.</p>'}<script>window.print();<\/script></body></html>`;
+    const html = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>${title}</title><style>body{font-family:system-ui,Tahoma;max-width:800px;margin:24px auto;padding:0 16px;color:#0f172a;}h1{color:#0d9488;}</style></head><body><h1>تقرير نبض يومك — ${title}</h1><p>الاسم: ${escapeHtml(state.profile.name)} | الفترة: ${fromStr} إلى ${toStr} | إجمالي التركيز: ${(totalMins / 60).toFixed(1)} ساعة</p>${rows || '<p>لا توجد بيانات مسجلة.</p>'}<script>window.print();<\/script></body></html>`;
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' })); a.download = `nabd-report-${fromStr}-to-${toStr}.html`; a.click();
   }
   document.querySelectorAll('[data-rep]').forEach(b => b.onclick = () => { const end = todayStr(), start = new Date(), k = b.dataset.rep; if (k === 'week') start.setDate(start.getDate() - 6); if (k === 'month') start.setDate(start.getDate() - 29); if (k === 'year') start.setDate(start.getDate() - 364); exportReport(start.toISOString().slice(0, 10), end, b.textContent); });
@@ -949,11 +961,15 @@
       const goalsHtml = (m.goals || []).map(gl => `
         <div class="task-item ${gl.done ? 'done' : ''}" style="margin:6px 0;">
           <span class="task-text">${escapeHtml(gl.title)} <span class="task-meta">${gl.startTime || ''} ${gl.duration ? `• ${gl.duration}د` : ''}</span></span>
-          ${isMe && !gl.done ? `<button class="btn sm primary" data-grp-pomo="${gl.id}">البدء في التنفيذ</button><button class="btn sm gold" data-grp-done="${gl.id}">تم الإنهاء</button>` : ''}
+          ${gl.done ? `<span class="done-tag">مكتمل</span>` : (isMe ? `<button class="btn sm primary" data-grp-pomo="${gl.id}">البدء</button><button class="btn sm gold" data-grp-done="${gl.id}">تم الإنهاء</button>` : '')}
         </div>`).join('');
       return `<div class="member-card">
         <div class="row" style="justify-content:space-between;">
-          <strong>${escapeHtml(m.name)} ${mUid === g.ownerId ? '(المدير)' : ''} <span class="pill gold" style="padding:2px 8px;">م${m.level || 1} • ${m.coins || 0} نقطة</span></strong>
+          <div class="row">
+            <span class="av-mini" style="width:28px;height:28px;">${getAvatarSvg(m.avatar, 28)}</span>
+            <strong>${escapeHtml(m.name)} ${mUid === g.ownerId ? '(المدير)' : ''}</strong>
+            <span class="pill gold" style="padding:2px 8px;">م${m.level || 1} • ${m.coins || 0} نقطة</span>
+          </div>
           <div class="row">
             ${m.focusStatus === 'focus' ? `<span class="pill ok">في وضع التركيز</span>` : ''}
             ${!isMe ? `<button class="btn sm" data-cheer="${escapeHtml(m.name)}">تشجيع</button>` : ''}
@@ -968,90 +984,45 @@
     $('grpHistoryBox').innerHTML = (g.sessionHistory || []).length ? g.sessionHistory.slice(-5).reverse().map(h => `<div>• ${escapeHtml(h.title)} — ${h.durationMin} دقيقة (${new Date(h.endedAt).toLocaleDateString('ar-EG')})</div>`).join('') : 'لا توجد جلسات محفوظة بعد.';
   }
 
-  $('btnAddGrpGoal').onclick = async () => {
-    if (!activeGroupCode || !currentUser) return;
-    const title = $('grpGoalTitle').value.trim(); if (!title) return;
-    const my = activeGroupData.members?.[currentUser.uid] || { goals: [] };
-    await updateDoc(doc(db, 'groups', activeGroupCode), { [`members.${currentUser.uid}.goals`]: [...(my.goals || []), { id: 'g_' + Date.now(), title, startTime: $('grpGoalStart').value, duration: Number($('grpGoalDur').value) || 45, done: false, rewarded: false }] });
-    $('grpGoalTitle').value = '';
-  };
-
+  $('btnAddGrpGoal').onclick = async () => { if (!activeGroupCode || !currentUser) return; const title = $('grpGoalTitle').value.trim(); if (!title) return; const my = activeGroupData.members?.[currentUser.uid] || { goals: [] }; await updateDoc(doc(db, 'groups', activeGroupCode), { [`members.${currentUser.uid}.goals`]: [...(my.goals || []), { id: 'g_' + Date.now(), title, startTime: $('grpGoalStart').value, duration: Number($('grpGoalDur').value) || 45, done: false, rewarded: false }] }); $('grpGoalTitle').value = ''; };
   $('grpMembersArea').addEventListener('click', async (e) => {
-    const ch = e.target.closest('[data-cheer]');
-    if (ch) { await updateDoc(doc(db, 'groups', activeGroupCode), { feed: arrayUnion({ author: 'النظام', text: `أرسل ${state.profile.name} تحية تشجيع إلى ${ch.dataset.cheer}`, at: Date.now(), kind: 'sys' }) }); return; }
-    const pm = e.target.closest('[data-grp-pomo]');
-    if (pm) { const gl = (activeGroupData.members[currentUser.uid]?.goals || []).find(x => x.id === pm.dataset.grpPomo); if (gl) { startPomoFor({ source: 'group', groupId: activeGroupCode, goalId: gl.id, title: gl.title }); await updateDoc(doc(db, 'groups', activeGroupCode), { [`members.${currentUser.uid}.focusStatus`]: 'focus' }); } return; }
-    const dn = e.target.closest('[data-grp-done]');
-    if (dn) {
-      const my = activeGroupData.members[currentUser.uid], cnt = (activeGroupData.memberIds || []).length, bonus = cnt >= 2 ? 40 : 20;
-      const nextGoals = (my.goals || []).map(gl => { if (gl.id === dn.dataset.grpDone && !gl.done) { if (!gl.rewarded) { addCoins(bonus); scheduleSave(true); toast(`+${bonus} نقطة`); } return { ...gl, done: true, rewarded: true }; } return gl; });
-      await updateDoc(doc(db, 'groups', activeGroupCode), { [`members.${currentUser.uid}.goals`]: nextGoals, [`members.${currentUser.uid}.focusStatus`]: 'idle', [`members.${currentUser.uid}.coins`]: state.city.totalEarned, [`members.${currentUser.uid}.level`]: state.profile.level });
-    }
+    const ch = e.target.closest('[data-cheer]'); if (ch) { await updateDoc(doc(db, 'groups', activeGroupCode), { feed: arrayUnion({ author: 'النظام', text: `أرسل ${state.profile.name} تحية تشجيع إلى ${ch.dataset.cheer}`, at: Date.now(), kind: 'sys' }) }); return; }
+    const pm = e.target.closest('[data-grp-pomo]'); if (pm) { const gl = (activeGroupData.members[currentUser.uid]?.goals || []).find(x => x.id === pm.dataset.grpPomo); if (gl) { startPomoFor({ source: 'group', groupId: activeGroupCode, goalId: gl.id, title: gl.title }); await updateDoc(doc(db, 'groups', activeGroupCode), { [`members.${currentUser.uid}.focusStatus`]: 'focus' }); } return; }
+    const dn = e.target.closest('[data-grp-done]'); if (dn) { const my = activeGroupData.members[currentUser.uid], cnt = (activeGroupData.memberIds || []).length, bonus = cnt >= 2 ? 40 : 20; const nextGoals = (my.goals || []).map(gl => { if (gl.id === dn.dataset.grpDone && !gl.done) { if (!gl.rewarded) { addCoins(bonus); scheduleSave(true); toast(`+${bonus} نقطة`); } return { ...gl, done: true, rewarded: true }; } return gl; }); await updateDoc(doc(db, 'groups', activeGroupCode), { [`members.${currentUser.uid}.goals`]: nextGoals, [`members.${currentUser.uid}.focusStatus`]: 'idle', [`members.${currentUser.uid}.coins`]: state.city.totalEarned, [`members.${currentUser.uid}.level`]: state.profile.level }); }
   });
-
   $('btnSendChat').onclick = async () => { const txt = $('grpChatInput').value.trim(); if (!txt || !activeGroupCode) return; $('grpChatInput').value = ''; await updateDoc(doc(db, 'groups', activeGroupCode), { feed: arrayUnion({ uid: currentUser.uid, author: state.profile.name, text: txt, at: Date.now(), kind: 'chat' }) }); };
   $('btnStartGrpSession').onclick = async () => updateDoc(doc(db, 'groups', activeGroupCode), { session: { active: true, title: 'جلسة تركيز', startedAt: Date.now() } });
   $('btnEndGrpSession').onclick = async () => { const dur = Math.max(1, Math.round((Date.now() - (activeGroupData.session?.startedAt || Date.now())) / 60000)); await updateDoc(doc(db, 'groups', activeGroupCode), { session: { active: false, title: 'جلسة تركيز', startedAt: null }, sessionHistory: arrayUnion({ title: 'جلسة تركيز', durationMin: dur, endedAt: Date.now() }) }); toast('تم حفظ الجلسة'); };
   $('btnDeleteGroup').onclick = async () => { if (confirm('إغلاق المجموعة نهائياً؟')) await deleteDoc(doc(db, 'groups', activeGroupCode)); };
-  $('btnLeaveGroup').onclick = async () => {
-    const others = (activeGroupData.memberIds || []).filter(id => id !== currentUser.uid);
-    if (!others.length) { await deleteDoc(doc(db, 'groups', activeGroupCode)); return; }
-    const upd = { memberIds: arrayRemove(currentUser.uid), [`members.${currentUser.uid}`]: deleteField(), feed: arrayUnion({ author: 'النظام', text: `غادر ${state.profile.name} المجموعة`, at: Date.now(), kind: 'sys' }) };
-    if (activeGroupData.ownerId === currentUser.uid) upd.ownerId = others[0];
-    await updateDoc(doc(db, 'groups', activeGroupCode), upd);
-    if (unsubGroup) unsubGroup(); $('activeGroupBox').style.display = 'none'; activeGroupCode = null; loadMyGroups();
-  };
+  $('btnLeaveGroup').onclick = async () => { const others = (activeGroupData.memberIds || []).filter(id => id !== currentUser.uid); if (!others.length) { await deleteDoc(doc(db, 'groups', activeGroupCode)); return; } const upd = { memberIds: arrayRemove(currentUser.uid), [`members.${currentUser.uid}`]: deleteField(), feed: arrayUnion({ author: 'النظام', text: `غادر ${state.profile.name} المجموعة`, at: Date.now(), kind: 'sys' }) }; if (activeGroupData.ownerId === currentUser.uid) upd.ownerId = others[0]; await updateDoc(doc(db, 'groups', activeGroupCode), upd); if (unsubGroup) unsubGroup(); $('activeGroupBox').style.display = 'none'; activeGroupCode = null; loadMyGroups(); };
+  setInterval(() => { if (activeGroupData?.session?.active && activeGroupData.session.startedAt) { const sec = Math.floor((Date.now() - activeGroupData.session.startedAt) / 1000); $('grpTimerBadge').textContent = `مدة الجلسة ${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`; } else { $('grpTimerBadge').textContent = 'الجلسة متوقفة'; } }, 1000);
 
-  setInterval(() => {
-    if (activeGroupData?.session?.active && activeGroupData.session.startedAt) {
-      const sec = Math.floor((Date.now() - activeGroupData.session.startedAt) / 1000);
-      $('grpTimerBadge').textContent = `مدة الجلسة ${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
-    } else { $('grpTimerBadge').textContent = 'الجلسة متوقفة'; }
-  }, 1000);
-
-  // ==================== PRO POMODORO STUDIO + FULLSCREEN ====================
+  // ==================== MINIMALIST PRO POMODORO (AUTO-LOGGING) ====================
   const RING_CIRC = 553;
-  const defaultPomo = () => ({ mode: 'focus', focusMin: 45, breakMin: 10, durationSec: 2700, running: false, startedAt: null, pausedRemaining: 2700, sessionsDone: 0, title: 'جلسة تركيز', source: 'quick', taskIdx: null, open: false });
+  const defaultPomo = () => ({ mode: 'focus', focusMin: 45, breakMin: 10, durationSec: 2700, running: false, startedAt: null, pausedRemaining: 2700, cycleCount: 0, autoCycle: true, title: 'جلسة تركيز', source: 'quick', taskIdx: null, open: false });
   let pomo = defaultPomo();
 
   function savePomo(syncCloud = true) {
     localStorage.setItem(pomoKey(currentUser ? currentUser.uid : null), JSON.stringify(pomo));
-    if (syncCloud && currentUser && loadedUid === currentUser.uid) {
-      state.activePomo = pomo.open ? { ...pomo, deviceId: DEVICE_ID, updatedAt: Date.now() } : null;
-      scheduleSave(true);
-    }
+    if (syncCloud && currentUser && loadedUid === currentUser.uid) { state.activePomo = pomo.open ? { ...pomo, deviceId: DEVICE_ID, updatedAt: Date.now() } : null; scheduleSave(true); }
   }
-
-  function restorePomoFromStorage() {
-    try { const raw = JSON.parse(localStorage.getItem(pomoKey(currentUser ? currentUser.uid : null)) || 'null'); if (raw && raw.open) { pomo = { ...defaultPomo(), ...raw }; $('pomoFloat').classList.add('open'); } } catch {}
-    renderPomo();
-  }
-
+  function restorePomoFromStorage() { try { const r = JSON.parse(localStorage.getItem(pomoKey(currentUser ? currentUser.uid : null)) || 'null'); if (r && r.open) { pomo = { ...defaultPomo(), ...r }; $('pomoFloat').classList.add('open'); } } catch {} renderPomo(); }
   function syncPomoFromCloud(cp) { if (!cp) return; pomo = { ...defaultPomo(), ...cp, open: true }; $('pomoFloat').classList.add('open'); renderPomo(); }
-
-  function startPomoFor(meta) {
-    const dur = (pomo.focusMin || 45) * 60;
-    pomo = { ...defaultPomo(), ...meta, focusMin: pomo.focusMin || 45, breakMin: pomo.breakMin || 10, durationSec: dur, pausedRemaining: dur, open: true, running: true, startedAt: Date.now() };
-    $('pomoFloat').classList.add('open');
-    requestWake(); savePomo(true); renderPomo();
-  }
-
+  function startPomoFor(meta) { const d = (pomo.focusMin || 45) * 60; pomo = { ...defaultPomo(), ...meta, focusMin: pomo.focusMin || 45, breakMin: pomo.breakMin || 10, autoCycle: pomo.autoCycle, durationSec: d, pausedRemaining: d, open: true, running: true, startedAt: Date.now() }; $('pomoFloat').classList.add('open'); requestWake(); savePomo(true); renderPomo(); }
   function stopPomoLocal() { pomo = defaultPomo(); $('pomoFloat').classList.remove('open', 'fs'); stopNoise(); }
-
-  function getPomoRemaining() {
-    if (!pomo.running || !pomo.startedAt) return pomo.pausedRemaining;
-    return Math.max(0, pomo.pausedRemaining - Math.floor((Date.now() - pomo.startedAt) / 1000));
-  }
+  function getPomoRemaining() { return (!pomo.running || !pomo.startedAt) ? pomo.pausedRemaining : Math.max(0, pomo.pausedRemaining - Math.floor((Date.now() - pomo.startedAt) / 1000)); }
 
   function renderPomo() {
     const rem = getPomoRemaining(), total = Math.max(1, pomo.durationSec || 2700);
-    const m = Math.floor(rem / 60), s = rem % 60;
-    $('pomoClock').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    $('pomoClock').textContent = `${String(Math.floor(rem / 60)).padStart(2, '0')}:${String(rem % 60).padStart(2, '0')}`;
     $('pomoTitleText').textContent = pomo.title || 'جلسة تركيز';
-    $('pomoSessionMeta').textContent = `${pomo.mode === 'focus' ? 'وضع التركيز' : 'وقت الراحة'} • الجلسة ${(pomo.sessionsDone || 0) + 1}`;
+    const inCycle = (pomo.cycleCount % 4) + 1;
+    $('pomoSessionMeta').textContent = `${pomo.mode === 'focus' ? 'تركيز' : 'استراحة'} • الجلسة ${inCycle} من 4`;
+    $('pomoDots').innerHTML = [0, 1, 2, 3].map(i => `<span class="pomo-dot ${i < (pomo.cycleCount % 4) ? 'filled' : ''}"></span>`).join('');
     $('btnPomoToggle').textContent = pomo.running ? 'إيقاف مؤقت' : 'ابدأ';
+    $('btnAutoCycle').classList.toggle('active', !!pomo.autoCycle);
+    $('breathPill').classList.toggle('on', pomo.mode === 'break' && $('pomoFloat').classList.contains('fs'));
     $('btnPomoDoneTask').style.display = (pomo.source === 'today' && pomo.taskIdx !== null) ? '' : 'none';
-    $('pomoFloat').classList.toggle('break-mode', pomo.mode === 'break');
     const arc = $('pomoArc');
     arc.style.stroke = pomo.mode === 'focus' ? 'var(--accent)' : 'var(--gold)';
     arc.style.strokeDashoffset = (RING_CIRC * (1 - rem / total)).toFixed(1);
@@ -1061,78 +1032,77 @@
     if (!pomo.running) return;
     const rem = getPomoRemaining(); renderPomo();
     if (rem <= 0) {
-      pomo.running = false; pomo.pausedRemaining = 0;
-      if (pomo.mode === 'focus') pomo.sessionsDone = (pomo.sessionsDone || 0) + 1;
-      savePomo(true); playChime();
-      toast(pomo.mode === 'focus' ? 'اكتملت جلسة التركيز — خذ استراحة قصيرة' : 'انتهت الاستراحة — جاهز لجلسة جديدة');
-      if (Notification.permission === 'granted') new Notification('نبض يومك', { body: 'انتهى مؤقت البومودورو' });
+      playChime();
+      if (pomo.mode === 'focus') {
+        const loggedMin = Math.round((pomo.durationSec || 2700) / 60);
+        logFocusMinutesToToday(loggedMin, pomo.title);
+        pomo.cycleCount = (pomo.cycleCount || 0) + 1;
+        const isLongBreak = pomo.cycleCount % 4 === 0;
+        const nextBreak = isLongBreak ? 20 : (pomo.breakMin || 10);
+        toast(`اكتملت ${loggedMin} دقيقة تركيز وسُجّلت في يومك — وقت الراحة (${nextBreak}د)`);
+        if (pomo.autoCycle) { pomo.mode = 'break'; pomo.durationSec = nextBreak * 60; pomo.pausedRemaining = nextBreak * 60; pomo.startedAt = Date.now(); pomo.running = true; }
+        else { pomo.running = false; pomo.pausedRemaining = 0; }
+      } else {
+        toast('انتهت الاستراحة — جاهز لجلسة جديدة');
+        const nextFocus = (pomo.focusMin || 45) * 60;
+        pomo.mode = 'focus'; pomo.durationSec = nextFocus; pomo.pausedRemaining = nextFocus;
+        pomo.running = !!pomo.autoCycle; pomo.startedAt = pomo.autoCycle ? Date.now() : null;
+      }
+      savePomo(true); renderPomo();
     }
   }, 500);
 
   async function requestWake() { try { if ('wakeLock' in navigator) await navigator.wakeLock.request('screen'); } catch {} }
   $('btnQuickPomo').onclick = () => startPomoFor({ source: 'quick', taskIdx: null, title: 'جلسة تركيز' });
-  $('btnPomoToggle').onclick = () => {
-    if (pomo.running) { pomo.pausedRemaining = getPomoRemaining(); pomo.running = false; pomo.startedAt = null; }
-    else { pomo.running = true; pomo.startedAt = Date.now(); requestWake(); }
-    savePomo(true); renderPomo();
-  };
+  $('btnPomoToggle').onclick = () => { if (pomo.running) { pomo.pausedRemaining = getPomoRemaining(); pomo.running = false; pomo.startedAt = null; } else { pomo.running = true; pomo.startedAt = Date.now(); requestWake(); } savePomo(true); renderPomo(); };
   $('btnPomoReset').onclick = () => { const d = (pomo.mode === 'focus' ? pomo.focusMin : pomo.breakMin) * 60; pomo.running = false; pomo.startedAt = null; pomo.durationSec = d; pomo.pausedRemaining = d; savePomo(true); renderPomo(); };
-  $('btnModeFocus').onclick = () => { const d = (pomo.focusMin || 45) * 60; pomo.mode = 'focus'; pomo.durationSec = d; pomo.pausedRemaining = d; pomo.running = false; savePomo(true); renderPomo(); };
-  $('btnModeBreak').onclick = () => { const d = (pomo.breakMin || 10) * 60; pomo.mode = 'break'; pomo.durationSec = d; pomo.pausedRemaining = d; pomo.running = false; savePomo(true); renderPomo(); };
+  $('btnAutoCycle').onclick = () => { pomo.autoCycle = !pomo.autoCycle; savePomo(false); renderPomo(); };
+
+  $('btnPomoLogNow').onclick = () => {
+    if (pomo.mode !== 'focus') return toast('هذا الزر لحفظ دقائق التركيز فقط');
+    const elapsedMin = Math.floor(((pomo.durationSec || 2700) - getPomoRemaining()) / 60);
+    if (elapsedMin < 1) return toast('أكمل دقيقة واحدة على الأقل للحفظ');
+    logFocusMinutesToToday(elapsedMin, pomo.title);
+    pomo.durationSec = getPomoRemaining(); pomo.pausedRemaining = getPomoRemaining();
+    if (pomo.running) pomo.startedAt = Date.now();
+    savePomo(true); renderPomo();
+    toast(`تم حفظ ${elapsedMin} دقيقة في ساعات تركيز اليوم`);
+  };
 
   document.querySelectorAll('[data-preset]').forEach(btn => btn.onclick = () => {
     const [f, b] = btn.dataset.preset.split(',').map(Number);
-    document.querySelectorAll('[data-preset]').forEach(x => x.classList.remove('active'));
-    btn.classList.add('active');
-    pomo.focusMin = f; pomo.breakMin = b;
-    const d = (pomo.mode === 'focus' ? f : b) * 60;
-    pomo.durationSec = d; pomo.pausedRemaining = d; pomo.running = false; pomo.startedAt = null;
-    savePomo(true); renderPomo();
+    document.querySelectorAll('[data-preset]').forEach(x => x.classList.remove('active')); btn.classList.add('active');
+    pomo.focusMin = f; pomo.breakMin = b; const d = (pomo.mode === 'focus' ? f : b) * 60;
+    pomo.durationSec = d; pomo.pausedRemaining = d; pomo.running = false; pomo.startedAt = null; savePomo(true); renderPomo();
   });
 
-  $('btnAdd5Min').onclick = () => {
-    const rem = getPomoRemaining() + 300;
-    pomo.durationSec = Math.max(pomo.durationSec, rem);
-    pomo.pausedRemaining = rem;
-    if (pomo.running) pomo.startedAt = Date.now();
-    savePomo(true); renderPomo(); toast('+5 دقائق إضافية');
-  };
+  document.querySelectorAll('[data-scene-btn]').forEach(btn => btn.onclick = () => {
+    document.querySelectorAll('[data-scene-btn]').forEach(x => x.classList.remove('active')); btn.classList.add('active');
+    $('pomoFloat').dataset.scene = btn.dataset.sceneBtn;
+  });
+  $('btnToggleScratch').onclick = () => { const el = $('pomoScratchpad'); el.style.display = el.style.display === 'none' ? 'block' : 'none'; };
 
   $('btnPomoDoneTask').onclick = () => {
     if (pomo.source === 'today' && pomo.taskIdx !== null) {
-      const day = getDay(pomo.dateStr || curDate), i = pomo.taskIdx;
-      day[`d${i}`] = true;
+      const day = getDay(pomo.dateStr || curDate), i = pomo.taskIdx; day[`d${i}`] = true;
       if (!day[`r${i}`]) { day[`r${i}`] = true; addCoins(20); toast('+20 نقطة لإنجاز المهمة'); }
       renderTasks(); updateDerivedKPIs(); scheduleSave(true);
     }
   };
-
   $('btnPomoMin').onclick = () => $('pomoFloat').classList.toggle('min');
   $('btnPomoFs').onclick = () => {
-    const fs = $('pomoFloat').classList.toggle('fs');
+    const fs = $('pomoFloat').classList.toggle('fs'); renderPomo();
     if (fs && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
     else if (!fs && document.fullscreenElement) document.exitFullscreen().catch(() => {});
   };
-  $('btnPomoClose').onclick = () => {
-    pomo.open = false; pomo.running = false; $('pomoFloat').classList.remove('open', 'fs');
-    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-    stopNoise(); savePomo(true);
-  };
+  $('btnPomoClose').onclick = () => { pomo.open = false; pomo.running = false; $('pomoFloat').classList.remove('open', 'fs'); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); stopNoise(); savePomo(true); };
 
-  document.addEventListener('keydown', (e) => {
-    if (!$('pomoFloat').classList.contains('fs') || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
-    if (e.code === 'Space') { e.preventDefault(); $('btnPomoToggle').click(); }
-    if (e.key.toLowerCase() === 'r') $('btnPomoReset').click();
-    if (e.key === 'Escape') { $('pomoFloat').classList.remove('fs'); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
-  });
-
-  // 12 Synthesized Ambient Sounds
+  // Ambient Sounds
   let nCtx = null, nSrc = null, nGain = null;
   function stopNoise() { if (nGain && nCtx) { try { nGain.gain.exponentialRampToValueAtTime(0.0001, nCtx.currentTime + 0.4); } catch {} setTimeout(() => { try { nSrc?.stop(); } catch {} nSrc = null; }, 450); } }
   function startNoise(type) {
     stopNoise(); if (type === 'off') return;
-    nCtx = nCtx || new (window.AudioContext || window.webkitAudioContext)();
-    if (nCtx.state === 'suspended') nCtx.resume();
+    nCtx = nCtx || new (window.AudioContext || window.webkitAudioContext)(); if (nCtx.state === 'suspended') nCtx.resume();
     const buf = nCtx.createBuffer(1, nCtx.sampleRate * 2, nCtx.sampleRate), ch = buf.getChannelData(0); let last = 0;
     for (let i = 0; i < ch.length; i++) { const w = Math.random() * 2 - 1; ch[i] = ['brown','ocean','train','fire'].includes(type) ? (last = (last + 0.03 * w) / 1.03) * 3 : w * 0.45; }
     const src = nCtx.createBufferSource(); src.buffer = buf; src.loop = true;
@@ -1140,36 +1110,26 @@
     filt.type = 'lowpass'; filt.frequency.value = freq[type] || 1200;
     const gain = nCtx.createGain(); gain.gain.setValueAtTime(0.001, nCtx.currentTime);
     gain.gain.exponentialRampToValueAtTime(Math.max(0.01, Number($('noiseVol').value) * 0.25), nCtx.currentTime + 1.5);
-    src.connect(filt); filt.connect(gain); gain.connect(nCtx.destination);
-    src.start(); nSrc = src; nGain = gain;
+    src.connect(filt); filt.connect(gain); gain.connect(nCtx.destination); src.start(); nSrc = src; nGain = gain;
   }
   $('noiseSelect').onchange = () => startNoise($('noiseSelect').value);
   $('noiseVol').oninput = () => { if (nGain && nCtx) nGain.gain.setTargetAtTime(Number($('noiseVol').value) * 0.25, nCtx.currentTime, 0.1); };
+  function playChime() { try { const c = new (window.AudioContext || window.webkitAudioContext)(); [523, 659, 784].forEach((f, i) => { const o = c.createOscillator(), g = c.createGain(); o.frequency.value = f; g.gain.value = 0.08; o.connect(g); g.connect(c.destination); o.start(c.currentTime + i * 0.12); o.stop(c.currentTime + i * 0.12 + 0.25); }); } catch {} }
 
-  function playChime() {
-    try { const c = new (window.AudioContext || window.webkitAudioContext)(); [523, 659, 784].forEach((f, i) => { const o = c.createOscillator(), g = c.createGain(); o.frequency.value = f; g.gain.value = 0.08; o.connect(g); g.connect(c.destination); o.start(c.currentTime + i * 0.12); o.stop(c.currentTime + i * 0.12 + 0.25); }); } catch {}
-  }
-
-  // ==================== ACCOUNT, TABS & THEME ====================
+  // Account & Avatars
   function renderAccount() {
     $('accName').value = state.profile.name || ''; $('accGoal').value = state.profile.goalHours || 6;
-    $('avatarPicker').innerHTML = AVATARS.map(a => `<button class="btn sm ${state.profile.avatar === a.id ? 'primary' : ''}" data-av="${a.id}" title="${a.label}">${a.svg}</button>`).join('');
+    $('avatarPicker').innerHTML = AVATARS.map(a => `<button class="av-btn ${state.profile.avatar === a.id ? 'active' : ''}" data-av="${a.id}">${a.svg}<span>${a.label}</span></button>`).join('');
   }
-  $('avatarPicker').addEventListener('click', (e) => { const b = e.target.closest('[data-av]'); if (!b) return; state.profile.avatar = b.dataset.av; renderAccount(); scheduleSave(true); });
+  $('avatarPicker').addEventListener('click', (e) => { const b = e.target.closest('[data-av]'); if (!b) return; state.profile.avatar = b.dataset.av; renderAccount(); updateDerivedKPIs(); scheduleSave(true); });
   $('btnSaveProfile').onclick = () => { state.profile.name = $('accName').value.trim() || 'طالب مجتهد'; state.profile.goalHours = Number($('accGoal').value) || 6; updateDerivedKPIs(); scheduleSave(true); toast('تم حفظ الملف الشخصي'); };
-  $('btnNotifyPerm').onclick = () => Notification.requestPermission().then(p => toast(p === 'granted' ? 'تم تفعيل الإشعارات' : 'لم يتم السماح بالإشعارات'));
+  $('btnNotifyPerm').onclick = () => Notification.requestPermission().then(p => toast(p === 'granted' ? 'تم تفعيل الإشعارات' : 'لم يتم السماح'));
 
-  function switchTab(name) {
-    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.id === `tab-${name}`));
-    document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
-    if (name === 'stats') renderStats(); if (name === 'account') renderAccount(); if (name === 'groups') loadMyGroups();
-  }
+  function switchTab(name) { document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.id === `tab-${name}`)); document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === name)); if (name === 'stats') renderStats(); if (name === 'account') renderAccount(); if (name === 'groups') loadMyGroups(); }
   document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
-
   function toggleTheme() { document.body.classList.toggle('light'); localStorage.setItem('nabd_theme', document.body.classList.contains('light') ? 'light' : 'dark'); }
   if (localStorage.getItem('nabd_theme') === 'light') document.body.classList.add('light');
   $('btnThemeSide').onclick = toggleTheme; $('btnThemeTop').onclick = toggleTheme;
-
   function escapeHtml(s) { return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
   function renderAll() { setDate(curDate); renderAccount(); if ($('tab-stats').classList.contains('active')) renderStats(); }
   $('repFrom').value = todayStr(); $('repTo').value = todayStr(); setDate(curDate);
