@@ -162,8 +162,8 @@
     }
     .input:focus, .select:focus, .textarea:focus { border-color: var(--primary); }
     .textarea { resize: vertical; min-height: 76px; }
-    input[type="date"] { color-scheme: dark; }
-    body.light input[type="date"] { color-scheme: light; }
+    input[type="date"], input[type="time"] { color-scheme: dark; }
+    body.light input[type="date"], body.light input[type="time"] { color-scheme: light; }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 7px;
@@ -175,6 +175,7 @@
     .btn-soft { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
     .btn-soft:hover { border-color: var(--border-strong); }
     .btn-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(239,68,68,0.22); }
+    .btn-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(245,158,11,0.28); }
     .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 9px; }
 
     /* Auth Segmented Tabs & Error */
@@ -185,13 +186,14 @@
     .auth-error.visible { display: block; }
     .field-lbl { display: block; font-size: 12px; font-weight: 600; color: var(--text-soft); margin-bottom: 5px; }
 
-    /* Task Adder & List */
-    .task-add-row { display: grid; grid-template-columns: 1fr 86px 136px auto; gap: 8px; margin-bottom: 12px; }
-    .group-task-add-row { display: grid; grid-template-columns: 1fr 96px auto; gap: 8px; margin-bottom: 14px; }
+    /* Task Adder & List (With Duration + Start Time + Date for Solo) */
+    .task-add-form { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+    .task-add-meta-row { display: grid; grid-template-columns: 92px 1fr 1fr auto; gap: 8px; align-items: center; }
+    .group-task-meta-row { display: grid; grid-template-columns: 96px 1fr auto; gap: 8px; align-items: center; }
     .mins-input-wrap { position: relative; display: flex; align-items: center; }
     .mins-input-wrap input { padding-left: 28px; padding-right: 8px; text-align: center; font-variant-numeric: tabular-nums; }
     .mins-unit { position: absolute; left: 9px; font-size: 11.5px; color: var(--text-muted); pointer-events: none; }
-    .date-input-compact { padding: 9px 8px; font-size: 12px; font-variant-numeric: tabular-nums; }
+    .compact-picker { padding: 9px 8px; font-size: 12px; font-variant-numeric: tabular-nums; }
 
     .upcoming-bar {
       display: none; align-items: center; justify-content: space-between; gap: 8px;
@@ -228,7 +230,7 @@
     .task-body { flex: 1; min-width: 0; }
     .task-text { font-size: 14px; font-weight: 600; word-break: break-word; }
     .task-item.done .task-text { text-decoration: line-through; color: var(--text-soft); }
-    .task-meta-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px; font-size: 11.5px; color: var(--text-soft); }
+    .task-meta-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 4px; font-size: 11.5px; color: var(--text-soft); }
 
     .time-pill {
       display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px;
@@ -261,10 +263,7 @@
     .slot-btn.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
 
     /* Daily Reflection & Minimum Goal */
-    .min-goal-box {
-      display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 12px;
-      background: var(--bg-elev); border: 1px solid var(--border);
-    }
+    .min-goal-box { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 12px; background: var(--bg-elev); border: 1px solid var(--border); }
     .reflect-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 
     /* Stats & Reports Controls */
@@ -298,18 +297,47 @@
     .report-kv { color: var(--text-soft); line-height: 1.5; }
     .report-kv strong { color: var(--text); font-weight: 700; }
 
-    /* Groups & Group Chat */
+    /* Groups, Session Controls, Member Tasks & Live Chat */
     .group-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .code-chip {
       display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
       background: var(--primary-soft); color: var(--primary); font-family: 'Inter', monospace; font-weight: 700; font-size: 13px;
     }
-    .members-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
-    .member-card {
-      background: var(--bg-elev); border: 1px solid var(--border); border-radius: 13px; padding: 11px;
-      display: flex; align-items: center; gap: 10px;
+
+    .session-bar {
+      margin-top: 14px; padding: 13px 15px; border-radius: 13px;
+      background: var(--bg-elev); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
-    .feed-list { display: flex; flex-direction: column; gap: 8px; max-height: 190px; overflow-y: auto; }
+    .session-bar.active { border-color: rgba(20,184,166,0.45); background: linear-gradient(90deg, rgba(20,184,166,0.12), var(--bg-elev)); }
+    .session-status { display: flex; align-items: center; gap: 10px; }
+    .pulse-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--text-muted); flex-shrink: 0; }
+    .pulse-dot.live { background: var(--primary); box-shadow: 0 0 10px rgba(20,184,166,0.85); }
+    .pulse-dot.paused { background: var(--amber); }
+    .session-timer { font-family: 'Inter', monospace; font-size: 18px; font-weight: 800; color: var(--primary); font-variant-numeric: tabular-nums; }
+    .session-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .members-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+    .member-card {
+      background: var(--bg-elev); border: 1px solid var(--border); border-radius: 14px; padding: 13px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .member-card.studying { border-color: rgba(20,184,166,0.42); }
+    .member-top { display: flex; align-items: center; gap: 10px; }
+    .studying-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+      background: var(--primary-soft); border: 1px solid rgba(20,184,166,0.32);
+      color: var(--primary); font-size: 11.5px; font-weight: 700; width: fit-content;
+    }
+    .member-tasks-ro { display: flex; flex-direction: column; gap: 5px; border-top: 1px solid var(--border); padding-top: 8px; }
+    .member-ro-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 12px; padding: 5px 8px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border);
+    }
+    .member-ro-item.done { opacity: 0.72; }
+    .member-ro-item.done .ro-txt { text-decoration: line-through; color: var(--text-soft); }
+
+    .feed-list { display: flex; flex-direction: column; gap: 8px; max-height: 220px; overflow-y: auto; }
     .feed-item { font-size: 12.5px; color: var(--text-soft); padding: 8px 10px; background: var(--bg-elev); border-radius: 10px; border: 1px solid var(--border); display: flex; justify-content: space-between; gap: 8px; }
 
     .chat-box { display: flex; flex-direction: column; gap: 10px; }
@@ -320,10 +348,7 @@
     .chat-msg { display: flex; align-items: flex-end; gap: 8px; max-width: 85%; }
     .chat-msg.me { align-self: flex-start; flex-direction: row; }
     .chat-msg.other { align-self: flex-end; flex-direction: row-reverse; }
-    .chat-bubble {
-      padding: 9px 12px; border-radius: 14px; font-size: 13px; line-height: 1.5; word-break: break-word;
-      background: var(--surface-2); border: 1px solid var(--border);
-    }
+    .chat-bubble { padding: 9px 12px; border-radius: 14px; font-size: 13px; line-height: 1.5; word-break: break-word; background: var(--surface-2); border: 1px solid var(--border); }
     .chat-msg.me .chat-bubble { background: var(--primary-soft); border-color: rgba(20,184,166,0.3); }
     .chat-sender { font-size: 11px; font-weight: 700; color: var(--primary); margin-bottom: 2px; display: flex; justify-content: space-between; gap: 10px; }
     .chat-time { font-size: 10px; color: var(--text-muted); font-weight: 500; }
@@ -565,11 +590,10 @@
       .pomo-overlay.fullscreen .pomo-dock-wrap { padding: 0 14px 18px; }
     }
     @media (max-width: 600px) {
-      .task-add-row { grid-template-columns: 1fr 86px; }
-      .task-add-row .date-input-compact { grid-column: 1 / 2; }
-      .task-add-row .btn-primary { grid-column: 2 / 3; }
-      .group-task-add-row { grid-template-columns: 1fr 88px; }
-      .group-task-add-row .btn-primary { grid-column: 1 / -1; }
+      .task-add-meta-row { grid-template-columns: 88px 1fr; }
+      .task-add-meta-row .btn-primary { grid-column: 1 / -1; }
+      .group-task-meta-row { grid-template-columns: 92px 1fr; }
+      .group-task-meta-row .btn-primary { grid-column: 1 / -1; }
       .date-pill { display: none; }
     }
   </style>
@@ -691,7 +715,7 @@
           </div>
 
           <div class="two-col">
-            <!-- Personal Tasks -->
+            <!-- Personal Tasks (Name + Duration + Start Time + Date) -->
             <div class="card">
               <div class="card-head">
                 <div>
@@ -699,21 +723,24 @@
                     <svg class="svg-ico" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
                     <span>مهامك الشخصية اليوم</span>
                   </div>
-                  <div class="card-sub">تظهر مهام اليوم فقط — ويمكنك جدولة مهام لأيام قادمة باختيار التاريخ</div>
+                  <div class="card-sub">حدد اسم المهمة والمدة ووقت البدء والتاريخ (تظهر كل مهمة في يومها فقط)</div>
                 </div>
               </div>
 
-              <form class="task-add-row" id="soloTaskForm">
+              <form class="task-add-form" id="soloTaskForm">
                 <input class="input" id="soloTaskInput" type="text" placeholder="أضف مهمة جديدة (مثلاً: مذاكرة محاضرة الـ Fibroid)..." required />
-                <div class="mins-input-wrap" title="الوقت المخطط بالدقائق">
-                  <input class="input" id="soloTaskMins" type="number" min="5" max="600" step="5" value="45" placeholder="45" />
-                  <span class="mins-unit">د</span>
+                <div class="task-add-meta-row">
+                  <div class="mins-input-wrap" title="المدة المخططة بالدقائق">
+                    <input class="input" id="soloTaskMins" type="number" min="5" max="600" step="5" value="45" placeholder="45" />
+                    <span class="mins-unit">د</span>
+                  </div>
+                  <input class="input compact-picker" id="soloTaskStartTime" type="time" title="وقت بدء المهمة" />
+                  <input class="input compact-picker" id="soloTaskDate" type="date" title="تاريخ تنفيذ المهمة" />
+                  <button class="btn btn-primary" type="submit">
+                    <svg class="svg-ico sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    <span>إضافة</span>
+                  </button>
                 </div>
-                <input class="input date-input-compact" id="soloTaskDate" type="date" title="تاريخ تنفيذ المهمة" />
-                <button class="btn btn-primary" type="submit">
-                  <svg class="svg-ico sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                  <span>إضافة</span>
-                </button>
               </form>
 
               <div class="upcoming-bar" id="upcomingBar">
@@ -783,7 +810,7 @@
               <button class="period-btn" data-period="year">سنة</button>
             </div>
             <div class="report-actions">
-              <input class="input date-input-compact" id="reportRefDate" type="date" style="width:146px;" title="تاريخ المرجع للتقرير" />
+              <input class="input compact-picker" id="reportRefDate" type="date" style="width:146px;" title="تاريخ المرجع للتقرير" />
               <button class="btn btn-primary" id="exportPdfBtn">
                 <svg class="svg-ico sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 <span>حفظ التقرير PDF</span>
@@ -869,7 +896,7 @@
           </div>
         </section>
 
-        <!-- TAB 3: GROUPS (WITH LIVE GROUP CHAT) -->
+        <!-- TAB 3: GROUPS (SESSION ADMIN + MEMBER TASKS + STUDYING STATUS + LIVE CHAT) -->
         <section class="tab-pane" id="tab-groups">
           <div class="card" id="groupJoinCard">
             <div class="card-head">
@@ -894,38 +921,65 @@
           </div>
 
           <div id="activeGroupArea" style="display:none; flex-direction:column; gap:16px;">
+            <!-- Group Header + Admin Session Controls -->
             <div class="card">
               <div class="group-header">
                 <div>
-                  <div class="card-title" id="activeGroupName">المجموعة</div>
+                  <div class="card-title">
+                    <span id="activeGroupName">المجموعة</span>
+                    <span class="time-pill on-track" id="adminBadge" style="display:none;">مدير المجموعة</span>
+                  </div>
                   <div class="card-sub" id="activeGroupMeta">0 أعضاء</div>
                 </div>
-                <div style="display:flex; align-items:center; gap:8px;">
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                   <button class="code-chip" id="copyGroupCodeBtn" title="نسخ الكود">
                     <span id="activeGroupCode">NBD-0000</span>
                     <svg class="svg-ico sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                   </button>
-                  <button class="btn btn-danger btn-sm" id="leaveGroupBtn">مغادرة</button>
+                  <button class="btn btn-danger btn-sm" id="closeGroupBtn" style="display:none;">إغلاق المجموعة</button>
+                  <button class="btn btn-soft btn-sm" id="leaveGroupBtn">مغادرة</button>
+                </div>
+              </div>
+
+              <!-- Group Study Session Bar -->
+              <div class="session-bar" id="groupSessionBar">
+                <div class="session-status">
+                  <span class="pulse-dot" id="groupSessionDot"></span>
+                  <div>
+                    <div style="font-size:13.5px;font-weight:700;" id="groupSessionStatusTxt">لا توجد جلسة جماعية نشطة حالياً</div>
+                    <div class="card-sub" id="groupSessionSubTxt">يمكن لمدير المجموعة بدء جلسة لتسجيل إنجازات الجميع</div>
+                  </div>
+                </div>
+                <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                  <span class="session-timer" id="groupSessionTimer" style="display:none;">00:00:00</span>
+                  <div class="session-controls" id="adminSessionControls" style="display:none;">
+                    <button class="btn btn-primary btn-sm" id="btnStartGrpSession">بدء جلسة جماعية</button>
+                    <button class="btn btn-amber btn-sm" id="btnPauseGrpSession" style="display:none;">إيقاف مؤقت</button>
+                    <button class="btn btn-danger btn-sm" id="btnEndGrpSession" style="display:none;">إنهاء وحفظ الجلسة</button>
+                  </div>
                 </div>
               </div>
             </div>
 
             <div class="two-col">
-              <!-- My Group Tasks -->
+              <!-- My Group Tasks (Name + Duration + Start Time — Today only) -->
               <div class="card">
                 <div class="card-head">
                   <div>
-                    <div class="card-title">مهامك داخل المجموعة</div>
-                    <div class="card-sub">يمكنك التراجع عن علامة الإنجاز بحرية، والنقاط تُحسب مرة واحدة فقط</div>
+                    <div class="card-title">مهامك اليوم داخل المجموعة</div>
+                    <div class="card-sub">حدد المدة ووقت البدء — يمكنك التراجع عن علامة الإنجاز بدون تكرار النقاط</div>
                   </div>
                 </div>
-                <form class="group-task-add-row" id="groupTaskForm">
-                  <input class="input" id="groupTaskInput" placeholder="أضف مهمة للمجموعة..." required />
-                  <div class="mins-input-wrap" title="الوقت المخطط بالدقائق">
-                    <input class="input" id="groupTaskMins" type="number" min="5" max="600" step="5" value="45" />
-                    <span class="mins-unit">د</span>
+                <form class="task-add-form" id="groupTaskForm">
+                  <input class="input" id="groupTaskInput" placeholder="أضف مهمة لليوم داخل المجموعة..." required />
+                  <div class="group-task-meta-row">
+                    <div class="mins-input-wrap" title="المدة المخططة بالدقائق">
+                      <input class="input" id="groupTaskMins" type="number" min="5" max="600" step="5" value="45" />
+                      <span class="mins-unit">د</span>
+                    </div>
+                    <input class="input compact-picker" id="groupTaskStartTime" type="time" title="وقت بدء المهمة" />
+                    <button class="btn btn-primary" type="submit">إضافة</button>
                   </div>
-                  <button class="btn btn-primary" type="submit">إضافة</button>
                 </form>
                 <div class="task-list" id="groupTaskList"></div>
               </div>
@@ -951,11 +1005,24 @@
               </div>
             </div>
 
-            <!-- Members & Activity Feed -->
+            <!-- All Members & Their Tasks (Read-Only Monitoring + Studying Status) -->
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">الأعضاء ومهامهم اليوم (للمتابعة)</div>
+                  <div class="card-sub">يمكنك متابعة حالة مذاكرة ومهام زملائك لحظياً — التحكم في المهام لصاحبها فقط</div>
+                </div>
+              </div>
+              <div class="members-grid" id="groupMembersGrid"></div>
+            </div>
+
+            <!-- Session History & Activity Feed -->
             <div class="two-col">
               <div class="card">
-                <div class="card-head"><div class="card-title">الأعضاء</div></div>
-                <div class="members-grid" id="groupMembersGrid"></div>
+                <div class="card-head">
+                  <div class="card-title">سجل الجلسات الجماعية المحفوظة</div>
+                </div>
+                <div class="report-list" id="groupSessionHistoryList"></div>
               </div>
               <div class="card">
                 <div class="card-head"><div class="card-title">نشاط المجموعة</div></div>
@@ -968,7 +1035,6 @@
         <!-- TAB 4: ACCOUNT (EMAIL & PASSWORD AUTH) -->
         <section class="tab-pane" id="tab-account">
           <div class="two-col">
-            <!-- Profile & Avatars -->
             <div class="card">
               <div class="card-head">
                 <div class="card-title">
@@ -994,7 +1060,6 @@
               </div>
             </div>
 
-            <!-- Email / Password Auth Card -->
             <div class="card">
               <div class="card-head">
                 <div class="card-title">
@@ -1011,7 +1076,6 @@
 
                 <div class="auth-error" id="authErrorBox"></div>
 
-                <!-- Login Form -->
                 <form id="loginForm" style="display:flex; flex-direction:column; gap:11px;">
                   <div>
                     <label class="field-lbl">البريد الإلكتروني</label>
@@ -1025,7 +1089,6 @@
                   <button type="button" class="btn btn-soft btn-sm" id="resetPassBtn">نسيت كلمة المرور؟</button>
                 </form>
 
-                <!-- Signup Form -->
                 <form id="signupForm" style="display:none; flex-direction:column; gap:11px;">
                   <div>
                     <label class="field-lbl">الاسم الكامل</label>
@@ -1228,7 +1291,9 @@
       signOut,
       onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, onSnapshot, updateDoc, arrayUnion } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+      getFirestore, doc, getDoc, setDoc, onSnapshot, updateDoc, deleteDoc, arrayUnion, arrayRemove
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDkj7tkQcLTVsT8N9NwVfWqrdfifX9npBA",
@@ -1286,6 +1351,7 @@
     let unsubGroup = null;
     let activeGroupCode = null;
     let activeGroupData = null;
+    let groupSessionTicker = null;
     let saveTimer = null;
 
     let reportPeriod = 'week';
@@ -1305,6 +1371,14 @@
     }
     function formatArabicDate(key) {
       return new Intl.DateTimeFormat('ar-EG', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(parseDateKey(key));
+    }
+    function formatTime12h(hhmm) {
+      if (!hhmm || !hhmm.includes(':')) return '';
+      const [hStr, mStr] = hhmm.split(':');
+      const h = Number(hStr);
+      const period = h >= 12 ? 'م' : 'ص';
+      const h12 = h % 12 || 12;
+      return `${h12}:${mStr} ${period}`;
     }
 
     let activeTodayKey = getTodayKey();
@@ -1351,7 +1425,7 @@
       if (!Array.isArray(d.taskMeta)) d.taskMeta = [];
       while (d.taskMeta.length < d.t.length) {
         const idx = d.taskMeta.length;
-        d.taskMeta.push({ plannedMins: 45, actualSecs: 0, actualMins: 0, rewarded: Boolean(d[`r${idx}`]) });
+        d.taskMeta.push({ plannedMins: 45, startTime: '', actualSecs: 0, actualMins: 0, rewarded: Boolean(d[`r${idx}`]) });
       }
       if (!d.s) {
         d.s = {};
@@ -1364,19 +1438,13 @@
     }
 
     /* ==================== 100% REALISTIC FOCUS METRICS ==================== */
-    // Returns exact focus minutes: real Pomodoro minutes + manually checked 14-hour schedule slots (never inflated by Pomodoro)
     function getDayRealFocusBreakdown(d) {
       if (!d) return { pomoMins: 0, manualSlotHrs: 0, totalMins: 0, totalHours: 0 };
       const pomoSecs = typeof d.pomoSecs === 'number' ? d.pomoSecs : Math.round((d.pomoMins || 0) * 60);
       const pomoMins = Math.floor(pomoSecs / 60);
       const manualSlotHrs = Object.values(d.s || {}).filter(x => x && x.f === true).length;
       const totalMins = pomoMins + (manualSlotHrs * 60);
-      return {
-        pomoMins,
-        manualSlotHrs,
-        totalMins,
-        totalHours: totalMins / 60
-      };
+      return { pomoMins, manualSlotHrs, totalMins, totalHours: totalMins / 60 };
     }
 
     function formatDurationFromMins(totalMins) {
@@ -1389,6 +1457,14 @@
 
     function formatMins(secs) {
       return formatDurationFromMins(Math.floor((secs || 0) / 60));
+    }
+
+    function formatHMS(secs) {
+      const s = Math.max(0, Math.floor(secs || 0));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const r = s % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
     }
 
     function getSpendableCoins() {
@@ -1483,7 +1559,7 @@
         if (dKey > todayKey && Array.isArray(dObj?.t) && dObj.t.length) {
           dObj.t.forEach((txt, idx) => {
             const meta = dObj.taskMeta?.[idx] || {};
-            upcoming.push({ dateKey: dKey, index: idx, text: txt, plannedMins: meta.plannedMins || 0 });
+            upcoming.push({ dateKey: dKey, index: idx, text: txt, plannedMins: meta.plannedMins || 0, startTime: meta.startTime || '' });
           });
         }
       });
@@ -1502,7 +1578,7 @@
         <div class="upcoming-item">
           <div>
             <strong>${escapeHtml(u.text)}</strong>
-            <span style="color:var(--text-muted);margin-right:6px;">(${u.dateKey}${u.plannedMins ? ` • ${u.plannedMins} د` : ''})</span>
+            <span style="color:var(--text-muted);margin-right:6px;">(${u.dateKey}${u.startTime ? ` • ${formatTime12h(u.startTime)}` : ''}${u.plannedMins ? ` • ${u.plannedMins} د` : ''})</span>
           </div>
           <button type="button" class="icon-btn" style="width:26px;height:26px;" data-del-future="${u.dateKey}|${u.index}" title="حذف المهمة المجدولة">
             <svg class="svg-ico sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -1534,7 +1610,6 @@
       const dateStr = new Intl.DateTimeFormat('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
       document.getElementById('todayDateText').textContent = dateStr;
 
-      // Exact, grounded real focus metrics (no artificial 1-hour jumps!)
       const fb = getDayRealFocusBreakdown(day);
       const goalHrs = Number(state.profile?.goalHours || 4);
       const goalMins = Math.max(30, goalHrs * 60);
@@ -1554,14 +1629,15 @@
 
       const listEl = document.getElementById('soloTaskList');
       if (!totalTasks) {
-        listEl.innerHTML = `<div style="text-align:center;padding:24px;color:var(--text-muted);font-size:13px;">لا توجد مهام لليوم بعد. أضف أول مهمة وحدد وقتها وتاريخها.</div>`;
+        listEl.innerHTML = `<div style="text-align:center;padding:24px;color:var(--text-muted);font-size:13px;">لا توجد مهام لليوم بعد. أضف أول مهمة وحدد وقت البدء والمدة والتاريخ.</div>`;
       } else {
         listEl.innerHTML = day.t.map((txt, i) => {
           const isDone = Boolean(day[`d${i}`]);
-          const meta = day.taskMeta[i] || { plannedMins: 45, actualSecs: 0, actualMins: 0, rewarded: Boolean(day[`r${i}`]) };
+          const meta = day.taskMeta[i] || { plannedMins: 45, startTime: '', actualSecs: 0, actualMins: 0, rewarded: Boolean(day[`r${i}`]) };
           const isRewarded = Boolean(day[`r${i}`] || meta.rewarded);
           const actualSecs = Number(meta.actualSecs || (meta.actualMins || 0) * 60);
           const plannedMins = Number(meta.plannedMins || 0);
+          const startStr = formatTime12h(meta.startTime);
           const isRunningThis = pomo.activeTask && pomo.activeTask.mode === 'solo' && pomo.activeTask.index === i && pomo.activeTask.dateKey === key;
           const liveSecs = actualSecs + (isRunningThis ? pomo.unsavedTaskSecs : 0);
           const progPct = plannedMins > 0 ? Math.min(100, Math.round((liveSecs / (plannedMins * 60)) * 100)) : 0;
@@ -1575,6 +1651,7 @@
                 <div class="task-body">
                   <div class="task-text">${escapeHtml(txt)}</div>
                   <div class="task-meta-line">
+                    ${startStr ? `<span class="time-pill">البدء: ${startStr}</span>` : ''}
                     <span class="time-pill ${liveSecs > 0 ? 'on-track' : ''}">
                       <svg class="svg-ico sm" style="width:12px;height:12px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                       الفعلي: ${formatMins(liveSecs)}${plannedMins > 0 ? ` / المخطط: ${plannedMins} د` : ''}
@@ -1717,7 +1794,7 @@
           const actualSecs = Number(meta.actualSecs || (meta.actualMins || 0) * 60);
           totalPlannedMins += planned;
           totalActualSecs += actualSecs;
-          tasksRecords.push({ dateKey: k, text: txt, done: isDone, plannedMins: planned, actualSecs });
+          tasksRecords.push({ dateKey: k, text: txt, done: isDone, plannedMins: planned, actualSecs, startTime: meta.startTime || '' });
         });
 
         SLOT_LABELS.forEach((lbl, idx) => {
@@ -1727,9 +1804,7 @@
           if (act || sl.f) {
             loggedSlotCount++;
             if (sl.f) focusedSlotCount++;
-            if (period === 'day') {
-              daySlotsDetail.push({ slot: lbl, activity: act || 'ساعة تركيز', focused: Boolean(sl.f) });
-            }
+            if (period === 'day') daySlotsDetail.push({ slot: lbl, activity: act || 'ساعة تركيز', focused: Boolean(sl.f) });
             const keyAct = act || 'ساعات تركيز غير مسمّاة';
             if (!activityMap[keyAct]) activityMap[keyAct] = { name: keyAct, hours: 0, focused: 0 };
             activityMap[keyAct].hours++;
@@ -1742,10 +1817,7 @@
           if (d.minOk) minGoalDoneDays++;
         }
         if ((d.min || '').trim() || (d.best || '').trim() || (d.cause || '').trim() || (d.fix || '').trim()) {
-          reflections.push({
-            dateKey: k, min: d.min || '', minOk: Boolean(d.minOk),
-            best: d.best || '', cause: d.cause || '', fix: d.fix || ''
-          });
+          reflections.push({ dateKey: k, min: d.min || '', minOk: Boolean(d.minOk), best: d.best || '', cause: d.cause || '', fix: d.fix || '' });
         }
       });
 
@@ -1831,7 +1903,7 @@
             <div class="report-row">
               <div style="min-width:0;">
                 <div style="font-weight:700;${t.done ? 'text-decoration:line-through;color:var(--text-soft);' : ''}">${escapeHtml(t.text)}</div>
-                <div class="card-sub">${t.dateKey} • الفعلي: ${formatMins(t.actualSecs)}${t.plannedMins ? ` / المخطط: ${t.plannedMins} د` : ''}</div>
+                <div class="card-sub">${t.dateKey}${t.startTime ? ` • البدء: ${formatTime12h(t.startTime)}` : ''} • الفعلي: ${formatMins(t.actualSecs)}${t.plannedMins ? ` / المخطط: ${t.plannedMins} د` : ''}</div>
               </div>
               <span class="time-pill ${t.done ? 'on-track' : ''}">${t.done ? 'مكتملة' : 'غير مكتملة'}</span>
             </div>
@@ -1873,11 +1945,12 @@
             <tr>
               <td>${t.dateKey}</td>
               <td>${escapeHtml(t.text)}</td>
+              <td>${t.startTime ? formatTime12h(t.startTime) : '—'}</td>
               <td>${t.plannedMins ? t.plannedMins + ' د' : '—'}</td>
               <td>${formatMins(t.actualSecs)}</td>
               <td>${t.done ? 'مكتملة' : 'غير مكتملة'}</td>
             </tr>`).join('')
-        : `<tr><td colspan="5" style="text-align:center;color:#64748b;">لا توجد مهام في هذه الفترة</td></tr>`;
+        : `<tr><td colspan="6" style="text-align:center;color:#64748b;">لا توجد مهام في هذه الفترة</td></tr>`;
 
       const refHtml = rep.reflections.length
         ? rep.reflections.slice(0, 40).map(r => `
@@ -1936,7 +2009,7 @@
 
         <h2>2. سجل المهام الشخصية (الفعلي مقابل المخطط)</h2>
         <table>
-          <thead><tr><th>التاريخ</th><th>المهمة</th><th>المخطط</th><th>الفعلي</th><th>الحالة</th></tr></thead>
+          <thead><tr><th>التاريخ</th><th>المهمة</th><th>وقت البدء</th><th>المخطط</th><th>الفعلي</th><th>الحالة</th></tr></thead>
           <tbody>${tasksHtml}</tbody>
         </table>
 
@@ -1978,7 +2051,7 @@
       const day = ensureDay(key);
       const nextDone = !Boolean(day[`d${i}`]);
       day[`d${i}`] = nextDone;
-      const meta = day.taskMeta[i] || (day.taskMeta[i] = { plannedMins: 45, actualSecs: 0, actualMins: 0, rewarded: false });
+      const meta = day.taskMeta[i] || (day.taskMeta[i] = { plannedMins: 45, startTime: '', actualSecs: 0, actualMins: 0, rewarded: false });
 
       if (nextDone && pomo.activeTask && pomo.activeTask.mode === 'solo' && pomo.activeTask.index === i) {
         flushUnsavedPomoTime(true);
@@ -2027,6 +2100,7 @@
       e.preventDefault();
       const inp = document.getElementById('soloTaskInput');
       const minsInp = document.getElementById('soloTaskMins');
+      const startInp = document.getElementById('soloTaskStartTime');
       const dateInp = document.getElementById('soloTaskDate');
       const text = inp.value.trim();
       if (!text) return;
@@ -2034,10 +2108,12 @@
       const todayKey = getTodayKey();
       const targetKey = dateInp.value || todayKey;
       const plannedMins = Math.max(0, Math.min(600, Number(minsInp.value) || 0));
+      const startTime = startInp.value || '';
       const day = ensureDay(targetKey);
       day.t.push(text);
-      day.taskMeta.push({ plannedMins, actualSecs: 0, actualMins: 0, rewarded: false });
+      day.taskMeta.push({ plannedMins, startTime, actualSecs: 0, actualMins: 0, rewarded: false });
       inp.value = '';
+      startInp.value = '';
       dateInp.value = todayKey;
 
       renderToday();
@@ -2068,10 +2144,37 @@
       };
     });
 
-    /* ==================== GROUPS SYSTEM & LIVE CHAT ==================== */
+    /* ==================== GROUPS: SESSION ADMIN + OWNERSHIP TRANSFER + STUDYING PRESENCE + READ-ONLY MEMBER TASKS ==================== */
+    async function syncGroupStudyingStatus(isStudying, taskTitle = '') {
+      if (!currentUser || !activeGroupCode || !activeGroupData) return;
+      const uid = currentUser.uid;
+      if (!activeGroupData.members?.[uid]) return;
+      try {
+        await updateDoc(doc(db, 'groups', activeGroupCode), {
+          [`members.${uid}.studying`]: Boolean(isStudying),
+          [`members.${uid}.currentTask`]: isStudying ? String(taskTitle || 'جلسة تركيز') : ''
+        });
+      } catch {}
+    }
+
+    function updateGroupSessionClockUI() {
+      const s = activeGroupData?.session;
+      const timerEl = document.getElementById('groupSessionTimer');
+      if (!s || s.status === 'idle') { timerEl.style.display = 'none'; return; }
+      let secs = Number(s.accumulatedSecs || 0);
+      if (s.status === 'running' && s.resumedAt) {
+        secs += Math.max(0, Math.floor((Date.now() - s.resumedAt) / 1000));
+      }
+      timerEl.style.display = 'inline-block';
+      timerEl.textContent = formatHMS(secs);
+    }
+
     function renderGroupUI() {
       const joinCard = document.getElementById('groupJoinCard');
       const activeArea = document.getElementById('activeGroupArea');
+      clearInterval(groupSessionTicker);
+      groupSessionTicker = null;
+
       if (!activeGroupCode || !activeGroupData) {
         joinCard.style.display = 'block';
         activeArea.style.display = 'none';
@@ -2081,23 +2184,72 @@
       activeArea.style.display = 'flex';
 
       const g = activeGroupData;
+      const uid = currentUser?.uid || 'guest';
+      const isOwner = g.ownerId === uid;
       const memberIds = Array.isArray(g.memberIds) ? g.memberIds : [];
+
       document.getElementById('activeGroupName').textContent = g.name || 'مجموعة مذاكرة';
       document.getElementById('activeGroupCode').textContent = activeGroupCode;
       document.getElementById('activeGroupMeta').textContent = `${memberIds.length} أعضاء • ${memberIds.length >= 2 ? '+40 نقطة للمهمة' : '+20 نقطة (أضف عضواً لتفعيل +40)'}`;
+      document.getElementById('adminBadge').style.display = isOwner ? 'inline-flex' : 'none';
+      document.getElementById('closeGroupBtn').style.display = isOwner ? 'inline-flex' : 'none';
 
-      const uid = currentUser?.uid || 'guest';
+      // Group Session Bar & Admin Controls
+      const sess = g.session || { status: 'idle', accumulatedSecs: 0, resumedAt: null };
+      const sBar = document.getElementById('groupSessionBar');
+      const sDot = document.getElementById('groupSessionDot');
+      const sTxt = document.getElementById('groupSessionStatusTxt');
+      const sSub = document.getElementById('groupSessionSubTxt');
+      const adminCtrls = document.getElementById('adminSessionControls');
+      const btnStart = document.getElementById('btnStartGrpSession');
+      const btnPause = document.getElementById('btnPauseGrpSession');
+      const btnEnd = document.getElementById('btnEndGrpSession');
+
+      adminCtrls.style.display = isOwner ? 'flex' : 'none';
+      sBar.classList.toggle('active', sess.status === 'running' || sess.status === 'paused');
+      sDot.className = 'pulse-dot' + (sess.status === 'running' ? ' live' : (sess.status === 'paused' ? ' paused' : ''));
+
+      if (sess.status === 'running') {
+        sTxt.textContent = 'جلسة مذاكرة جماعية نشطة الآن';
+        sSub.textContent = 'أنجز مهامك لتُسجل تلقائياً في ملخص الجلسة عند إنهائها';
+        btnStart.style.display = 'none';
+        btnPause.style.display = 'inline-flex';
+        btnPause.textContent = 'إيقاف مؤقت';
+        btnEnd.style.display = 'inline-flex';
+        updateGroupSessionClockUI();
+        groupSessionTicker = setInterval(updateGroupSessionClockUI, 1000);
+      } else if (sess.status === 'paused') {
+        sTxt.textContent = 'الجلسة الجماعية متوقفة مؤقتاً';
+        sSub.textContent = 'في انتظار استئناف المدير أو إنهاء وحفظ الجلسة';
+        btnStart.style.display = 'none';
+        btnPause.style.display = 'inline-flex';
+        btnPause.textContent = 'استئناف الجلسة';
+        btnEnd.style.display = 'inline-flex';
+        updateGroupSessionClockUI();
+      } else {
+        sTxt.textContent = 'لا توجد جلسة جماعية نشطة حالياً';
+        sSub.textContent = isOwner ? 'اضغط «بدء جلسة جماعية» لبدء التوقيت وتسجيل إنجازات الفريق' : 'بانتظار مدير المجموعة لبدء الجلسة الجماعية';
+        btnStart.style.display = 'inline-flex';
+        btnPause.style.display = 'none';
+        btnEnd.style.display = 'none';
+        document.getElementById('groupSessionTimer').style.display = 'none';
+      }
+
+      // My Group Tasks (Today's tasks only, editable by me)
+      const todayKey = getTodayKey();
       const myMember = g.members?.[uid] || { tasks: [] };
-      const myTasks = Array.isArray(myMember.tasks) ? myMember.tasks : [];
+      const allMyTasks = Array.isArray(myMember.tasks) ? myMember.tasks : [];
+      const myTasks = allMyTasks.filter(tk => !tk.dateKey || tk.dateKey === todayKey);
 
       const gList = document.getElementById('groupTaskList');
       if (!myTasks.length) {
-        gList.innerHTML = `<div style="text-align:center;padding:20px;color:var(--text-muted);font-size:13px;">أضف أول مهمة لك في المجموعة.</div>`;
+        gList.innerHTML = `<div style="text-align:center;padding:20px;color:var(--text-muted);font-size:13px;">أضف أول مهمة لك اليوم في المجموعة.</div>`;
       } else {
         gList.innerHTML = myTasks.map(tk => {
           const isDone = Boolean(tk.done);
           const isRewarded = Boolean(tk.rewarded);
           const plannedMins = Number(tk.plannedMins || 0);
+          const startStr = formatTime12h(tk.startTime);
           const isRunningThis = pomo.activeTask && pomo.activeTask.mode === 'group' && pomo.activeTask.taskId === tk.id;
           const liveSecs = Number(tk.actualSecs || 0) + (isRunningThis ? pomo.unsavedTaskSecs : 0);
           const progPct = plannedMins > 0 ? Math.min(100, Math.round((liveSecs / (plannedMins * 60)) * 100)) : 0;
@@ -2111,6 +2263,7 @@
                 <div class="task-body">
                   <div class="task-text">${escapeHtml(tk.text)}</div>
                   <div class="task-meta-line">
+                    ${startStr ? `<span class="time-pill">البدء: ${startStr}</span>` : ''}
                     <span class="time-pill ${liveSecs > 0 ? 'on-track' : ''}">
                       <svg class="svg-ico sm" style="width:12px;height:12px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                       الفعلي: ${formatMins(liveSecs)}${plannedMins > 0 ? ` / المخطط: ${plannedMins} د` : ''}
@@ -2141,7 +2294,7 @@
         gList.querySelectorAll('[data-grp-del]').forEach(b => b.onclick = () => deleteGroupTask(b.dataset.grpDel));
       }
 
-      // Render Live Group Chat
+      // Live Group Chat
       const chatBox = document.getElementById('groupChatMessages');
       const msgs = Array.isArray(g.messages) ? g.messages.slice(-80) : [];
       if (!msgs.length) {
@@ -2166,22 +2319,72 @@
         chatBox.scrollTop = chatBox.scrollHeight;
       }
 
-      // Members
+      // All Members + Live Studying Badge + Read-Only Tasks View
       const membersEl = document.getElementById('groupMembersGrid');
-      membersEl.innerHTML = Object.entries(g.members || {}).map(([mUid, m]) => {
+      const activeMemberIds = memberIds.length ? memberIds : Object.keys(g.members || {});
+      membersEl.innerHTML = activeMemberIds.map(mUid => {
+        const m = g.members?.[mUid];
+        if (!m) return '';
         const av = AVATARS[m.avatar] ? AVATARS[m.avatar].svg : AVATARS.av_med.svg;
-        const doneCount = (m.tasks || []).filter(t => t.done).length;
-        const totCount = (m.tasks || []).length;
+        const mTasks = (m.tasks || []).filter(t => !t.dateKey || t.dateKey === todayKey);
+        const doneCount = mTasks.filter(t => t.done).length;
+        const isStudying = Boolean(m.studying);
+        const isAdminUser = g.ownerId === mUid;
+
         return `
-          <div class="member-card">
-            <div class="avatar-circle md">${av}</div>
-            <div>
-              <div style="font-weight:700;font-size:13.5px;">${escapeHtml(m.name || 'عضو')}</div>
-              <div class="card-sub">${doneCount} / ${totCount} مهام مكتملة</div>
+          <div class="member-card ${isStudying ? 'studying' : ''}">
+            <div class="member-top">
+              <div class="avatar-circle md">${av}</div>
+              <div style="min-width:0;flex:1;">
+                <div style="font-weight:700;font-size:13.5px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <span>${escapeHtml(m.name || 'عضو')}</span>
+                  ${isAdminUser ? `<span class="time-pill rewarded">مدير</span>` : ''}
+                </div>
+                <div class="card-sub">${doneCount} / ${mTasks.length} مهام مكتملة اليوم</div>
+              </div>
+            </div>
+            ${isStudying ? `
+              <div class="studying-pill">
+                <span class="pulse-dot live" style="width:7px;height:7px;"></span>
+                <span>في جلسة مذاكرة الآن${m.currentTask ? `: ${escapeHtml(m.currentTask)}` : ''}</span>
+              </div>
+            ` : ''}
+            <div class="member-tasks-ro">
+              ${mTasks.length ? mTasks.map(tk => `
+                <div class="member-ro-item ${tk.done ? 'done' : ''}">
+                  <div style="min-width:0;">
+                    <div class="ro-txt" style="font-weight:600;">${escapeHtml(tk.text)}</div>
+                    <div style="font-size:10.5px;color:var(--text-muted);">
+                      ${tk.startTime ? `البدء: ${formatTime12h(tk.startTime)} • ` : ''}الفعلي: ${formatMins(tk.actualSecs || 0)}${tk.plannedMins ? ` / ${tk.plannedMins} د` : ''}
+                    </div>
+                  </div>
+                  <span class="time-pill ${tk.done ? 'on-track' : ''}">${tk.done ? 'منجزة' : 'جارية'}</span>
+                </div>
+              `).join('') : `<div class="card-sub" style="font-size:11.5px;">لم يضف مهام لليوم بعد.</div>`}
             </div>
           </div>
         `;
       }).join('');
+
+      // Saved Session History
+      const histEl = document.getElementById('groupSessionHistoryList');
+      const hist = Array.isArray(g.sessionHistory) ? [...g.sessionHistory].reverse().slice(0, 15) : [];
+      histEl.innerHTML = hist.length
+        ? hist.map(h => `
+            <div class="report-reflect-card">
+              <div class="report-reflect-head">
+                <span>جلسة ${h.dateKey || ''} (${h.endedTime || ''})</span>
+                <span class="time-pill on-track">المدة: ${formatDurationFromMins(h.durationMins || 0)}</span>
+              </div>
+              ${(h.membersSummary || []).map(ms => `
+                <div class="report-kv">
+                  <strong>${escapeHtml(ms.name)}:</strong> أنجز ${ms.doneCount} من ${ms.totalCount} مهام
+                  ${ms.completedTitles?.length ? `(${ms.completedTitles.map(escapeHtml).join('، ')})` : ''}
+                </div>
+              `).join('')}
+            </div>
+          `).join('')
+        : `<div class="card-sub" style="padding:10px;text-align:center;">لم يتم حفظ جلسات جماعية بعد.</div>`;
 
       // Feed
       const feedEl = document.getElementById('groupFeedList');
@@ -2196,12 +2399,89 @@
       activeGroupCode = code;
       if (!code || !currentUser) { activeGroupData = null; renderGroupUI(); return; }
       unsubGroup = onSnapshot(doc(db, 'groups', code), (snap) => {
-        if (!snap.exists()) { activeGroupData = null; activeGroupCode = null; renderGroupUI(); return; }
+        if (!snap.exists()) {
+          activeGroupData = null;
+          activeGroupCode = null;
+          if (state.activeGroupCode === code) {
+            state.activeGroupCode = null;
+            scheduleCloudSave();
+          }
+          renderGroupUI();
+          return;
+        }
         activeGroupData = snap.data();
         renderGroupUI();
       });
     }
 
+    // Group Admin Session Buttons
+    document.getElementById('btnStartGrpSession').onclick = async () => {
+      if (!currentUser || !activeGroupCode || activeGroupData?.ownerId !== currentUser.uid) return;
+      const nowTime = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+      await updateDoc(doc(db, 'groups', activeGroupCode), {
+        session: { status: 'running', accumulatedSecs: 0, resumedAt: Date.now(), startedAt: Date.now() },
+        feed: arrayUnion({ msg: `${state.profile.name} بدأ جلسة مذاكرة جماعية`, time: nowTime })
+      });
+      showToast('تم بدء الجلسة الجماعية', 'success');
+    };
+
+    document.getElementById('btnPauseGrpSession').onclick = async () => {
+      if (!currentUser || !activeGroupCode || activeGroupData?.ownerId !== currentUser.uid) return;
+      const s = activeGroupData.session || { status: 'idle', accumulatedSecs: 0 };
+      const nowTime = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+      if (s.status === 'running') {
+        const added = s.resumedAt ? Math.max(0, Math.floor((Date.now() - s.resumedAt) / 1000)) : 0;
+        await updateDoc(doc(db, 'groups', activeGroupCode), {
+          session: { ...s, status: 'paused', accumulatedSecs: (s.accumulatedSecs || 0) + added, resumedAt: null },
+          feed: arrayUnion({ msg: `${state.profile.name} أوقف الجلسة مؤقتاً`, time: nowTime })
+        });
+      } else if (s.status === 'paused') {
+        await updateDoc(doc(db, 'groups', activeGroupCode), {
+          session: { ...s, status: 'running', resumedAt: Date.now() },
+          feed: arrayUnion({ msg: `${state.profile.name} استأنف الجلسة الجماعية`, time: nowTime })
+        });
+      }
+    };
+
+    document.getElementById('btnEndGrpSession').onclick = async () => {
+      if (!currentUser || !activeGroupCode || activeGroupData?.ownerId !== currentUser.uid) return;
+      const s = activeGroupData.session || { status: 'idle', accumulatedSecs: 0 };
+      let totalSecs = Number(s.accumulatedSecs || 0);
+      if (s.status === 'running' && s.resumedAt) totalSecs += Math.max(0, Math.floor((Date.now() - s.resumedAt) / 1000));
+      const todayKey = getTodayKey();
+      const nowTime = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+
+      const membersSummary = (activeGroupData.memberIds || []).map(mUid => {
+        const m = activeGroupData.members?.[mUid];
+        if (!m) return null;
+        const mTasks = (m.tasks || []).filter(t => !t.dateKey || t.dateKey === todayKey);
+        const doneArr = mTasks.filter(t => t.done);
+        return {
+          uid: mUid,
+          name: m.name || 'عضو',
+          doneCount: doneArr.length,
+          totalCount: mTasks.length,
+          completedTitles: doneArr.map(t => t.text)
+        };
+      }).filter(Boolean);
+
+      const record = {
+        id: `sess_${Date.now()}`,
+        dateKey: todayKey,
+        endedTime: nowTime,
+        durationMins: Math.max(1, Math.round(totalSecs / 60)),
+        membersSummary
+      };
+
+      await updateDoc(doc(db, 'groups', activeGroupCode), {
+        session: { status: 'idle', accumulatedSecs: 0, resumedAt: null },
+        sessionHistory: arrayUnion(record),
+        feed: arrayUnion({ msg: `${state.profile.name} أنهى الجلسة الجماعية وحفظ سجل الإنجازات (${record.durationMins} د)`, time: nowTime })
+      });
+      showToast('تم إنهاء الجلسة وحفظ إنجازات جميع الأعضاء', 'success');
+    };
+
+    // Create / Join / Leave (with auto-ownership transfer) / Close Group
     document.getElementById('createGroupBtn').onclick = async () => {
       if (!currentUser) return showToast('سجّل الدخول بحسابك أولاً لإنشاء مجموعة', 'warn');
       const name = document.getElementById('newGroupName').value.trim() || 'مجموعة مذاكرة';
@@ -2209,7 +2489,9 @@
       const uid = currentUser.uid;
       await setDoc(doc(db, 'groups', code), {
         name, ownerId: uid, memberIds: [uid],
-        members: { [uid]: { name: state.profile.name, avatar: state.profile.avatar, tasks: [] } },
+        session: { status: 'idle', accumulatedSecs: 0, resumedAt: null },
+        sessionHistory: [],
+        members: { [uid]: { name: state.profile.name, avatar: state.profile.avatar, tasks: [], studying: false, currentTask: '' } },
         messages: [],
         feed: [{ msg: `${state.profile.name} أنشأ المجموعة`, time: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) }],
         createdAt: Date.now()
@@ -2232,13 +2514,75 @@
       const existingTasks = g.members?.[uid]?.tasks || [];
       await updateDoc(ref, {
         memberIds: arrayUnion(uid),
-        [`members.${uid}`]: { name: state.profile.name, avatar: state.profile.avatar, tasks: existingTasks },
+        [`members.${uid}`]: { name: state.profile.name, avatar: state.profile.avatar, tasks: existingTasks, studying: false, currentTask: '' },
         feed: arrayUnion({ msg: `${state.profile.name} انضم للمجموعة`, time: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) })
       });
       state.activeGroupCode = code;
       scheduleCloudSave();
       subscribeToGroup(code);
       showToast('تم الانضمام للمجموعة بنجاح', 'success');
+    };
+
+    document.getElementById('closeGroupBtn').onclick = async () => {
+      if (!currentUser || !activeGroupCode || activeGroupData?.ownerId !== currentUser.uid) return;
+      if (!confirm('هل أنت متأكد من إغلاق وحذف هذه المجموعة نهائياً لجميع الأعضاء؟')) return;
+      const codeToDel = activeGroupCode;
+      if (unsubGroup) { unsubGroup(); unsubGroup = null; }
+      activeGroupCode = null;
+      activeGroupData = null;
+      state.activeGroupCode = null;
+      scheduleCloudSave();
+      renderGroupUI();
+      try {
+        await deleteDoc(doc(db, 'groups', codeToDel));
+        showToast('تم إغلاق المجموعة بنجاح');
+      } catch {
+        showToast('تعذر إغلاق المجموعة', 'warn');
+      }
+    };
+
+    document.getElementById('leaveGroupBtn').onclick = async () => {
+      if (!currentUser || !activeGroupCode || !activeGroupData) return;
+      const uid = currentUser.uid;
+      const code = activeGroupCode;
+      const g = activeGroupData;
+      const remaining = (g.memberIds || []).filter(id => id !== uid);
+      const nowTime = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+
+      if (unsubGroup) { unsubGroup(); unsubGroup = null; }
+      activeGroupCode = null;
+      activeGroupData = null;
+      state.activeGroupCode = null;
+      scheduleCloudSave();
+      renderGroupUI();
+
+      try {
+        if (!remaining.length) {
+          await deleteDoc(doc(db, 'groups', code));
+          showToast('تمت المغادرة وإغلاق المجموعة لعدم وجود أعضاء آخرين');
+        } else {
+          const payload = {
+            memberIds: arrayRemove(uid),
+            [`members.${uid}.studying`]: false,
+            [`members.${uid}.currentTask`]: '',
+            feed: arrayUnion({ msg: `${state.profile.name} غادر المجموعة`, time: nowTime })
+          };
+          // Automatic ownership transfer if admin leaves
+          if (g.ownerId === uid) {
+            const newOwnerId = remaining[0];
+            const newOwnerName = g.members?.[newOwnerId]?.name || 'العضو التالي';
+            payload.ownerId = newOwnerId;
+            payload.feed = arrayUnion(
+              { msg: `${state.profile.name} غادر المجموعة`, time: nowTime },
+              { msg: `انتقلت إدارة المجموعة تلقائياً إلى ${newOwnerName}`, time: nowTime }
+            );
+          }
+          await updateDoc(doc(db, 'groups', code), payload);
+          showToast('تمت مغادرة المجموعة بنجاح');
+        }
+      } catch (err) {
+        console.error(err);
+      }
     };
 
     document.getElementById('groupChatForm').onsubmit = async (e) => {
@@ -2259,18 +2603,9 @@
       };
       try {
         await updateDoc(doc(db, 'groups', activeGroupCode), { messages: arrayUnion(msgObj) });
-      } catch (err) {
+      } catch {
         showToast('تعذر إرسال الرسالة', 'warn');
       }
-    };
-
-    document.getElementById('leaveGroupBtn').onclick = () => {
-      if (unsubGroup) { unsubGroup(); unsubGroup = null; }
-      activeGroupCode = null;
-      activeGroupData = null;
-      state.activeGroupCode = null;
-      scheduleCloudSave();
-      renderGroupUI();
     };
 
     document.getElementById('copyGroupCodeBtn').onclick = () => {
@@ -2284,13 +2619,19 @@
       if (!currentUser || !activeGroupCode || !activeGroupData) return;
       const inp = document.getElementById('groupTaskInput');
       const minsInp = document.getElementById('groupTaskMins');
+      const startInp = document.getElementById('groupTaskStartTime');
       const text = inp.value.trim();
       if (!text) return;
       const plannedMins = Math.max(0, Math.min(600, Number(minsInp.value) || 0));
+      const startTime = startInp.value || '';
       const uid = currentUser.uid;
       const tasks = [...(activeGroupData.members?.[uid]?.tasks || [])];
-      tasks.push({ id: `gt_${Date.now()}`, text, plannedMins, actualSecs: 0, done: false, rewarded: false, createdAt: Date.now() });
+      tasks.push({
+        id: `gt_${Date.now()}`, text, plannedMins, startTime,
+        dateKey: getTodayKey(), actualSecs: 0, done: false, rewarded: false, createdAt: Date.now()
+      });
       inp.value = '';
+      startInp.value = '';
       await updateDoc(doc(db, 'groups', activeGroupCode), { [`members.${uid}.tasks`]: tasks });
     };
 
@@ -2458,7 +2799,6 @@
       pomo.unsavedTaskSecs = 0;
       pomo.unsavedDailySecs = 0;
 
-      // Log exact real Pomodoro seconds (NEVER artificially marking a 1-hour slot as true!)
       if (dailySecs > 0) {
         const day = ensureDay();
         day.pomoSecs = Number(day.pomoSecs || 0) + dailySecs;
@@ -2501,6 +2841,7 @@
       if (pomo.running) return;
       pomo.running = true;
       startAmbientSound();
+      if (pomo.mode === 'work') syncGroupStudyingStatus(true, pomo.activeTask?.title || 'جلسة تركيز');
       pomo.timerId = setInterval(() => {
         if (pomo.remSecs > 0) {
           pomo.remSecs--;
@@ -2523,6 +2864,7 @@
       clearInterval(pomo.timerId);
       pomo.timerId = null;
       stopAmbientSound();
+      syncGroupStudyingStatus(false, '');
       flushUnsavedPomoTime(true);
       updatePomoVisuals();
     }
@@ -2551,6 +2893,7 @@
       if (pomo.mode === 'work') {
         const day = ensureDay();
         day.pomoSessions = (day.pomoSessions || 0) + 1;
+        syncGroupStudyingStatus(false, '');
         flushUnsavedPomoTime(true);
         showToast('أحسنت! انتهت جلسة التركيز وتم حفظ وقتك الفعلي', 'success');
         pomo.mode = 'break';
@@ -2584,6 +2927,7 @@
       pomo.activeTask = { mode: 'solo', index: idx, dateKey: key, title: day.t[idx], plannedMins: meta.plannedMins || 0 };
       openPomoOverlay(false);
       if (!pomo.running) startPomo();
+      else syncGroupStudyingStatus(true, pomo.activeTask.title);
       renderToday();
     }
 
@@ -2596,6 +2940,7 @@
       pomo.activeTask = { mode: 'group', taskId: tk.id, title: tk.text, plannedMins: tk.plannedMins || 0 };
       openPomoOverlay(false);
       if (!pomo.running) startPomo();
+      else syncGroupStudyingStatus(true, pomo.activeTask.title);
       renderGroupUI();
     }
 
@@ -2693,6 +3038,7 @@
     document.getElementById('pomoScratchCloseBtn').onclick = () => scratchDrawer.classList.remove('open');
 
     window.addEventListener('beforeunload', () => {
+      if (pomo.running) syncGroupStudyingStatus(false, '');
       if (pomo.unsavedTaskSecs > 0 || pomo.unsavedDailySecs > 0) flushUnsavedPomoTime(true);
     });
 
@@ -2820,6 +3166,7 @@
     };
 
     document.getElementById('signOutBtn').onclick = async () => {
+      await syncGroupStudyingStatus(false, '');
       await flushUnsavedPomoTime(true);
       await signOut(auth);
       showToast('تم تسجيل الخروج');
