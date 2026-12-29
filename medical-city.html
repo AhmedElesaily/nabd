@@ -1,6 +1,801 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+<head><!DOCTYPE html>
+<html lang="ar" dir="rtl">
 <head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>المدينة الطبية — نبض يومك</title>
+<meta name="theme-color" content="#0f1724" />
+<style>
+  :root {
+    --panel: rgba(15, 23, 36, 0.92);
+    --border: rgba(148, 163, 184, 0.22);
+    --gold: #f59e0b;
+    --teal: #14b8a6;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    background: #1d5770; color: var(--text); user-select: none; touch-action: none;
+  }
+  .ic { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+
+  #viewport {
+    position: fixed; inset: 0; overflow: hidden; cursor: grab;
+    background: radial-gradient(circle at 28% 22%, #3d92b0 0%, #246480 54%, #163f54 100%);
+    transition: background .6s ease;
+  }
+  #viewport:active { cursor: grabbing; }
+  body.night #viewport {
+    background: radial-gradient(circle at 28% 22%, #152e45 0%, #0b1b2d 55%, #060f1c 100%);
+  }
+  #world { position: absolute; top: 0; left: 0; transform-origin: 0 0; will-change: transform; }
+
+  /* Top HUD */
+  .hud-top { position: fixed; top: 10px; left: 10px; right: 10px; z-index: 35; display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
+  .hud-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+  .hud-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .hud-pill, .hud-btn {
+    pointer-events: auto; background: var(--panel); border: 1px solid var(--border);
+    backdrop-filter: blur(12px); border-radius: 12px; color: var(--text);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.3);
+  }
+  .hud-pill { padding: 6px 11px; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; text-decoration: none; }
+  .hud-btn { padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+  .hud-btn.active { background: rgba(245,158,11,0.2); border-color: var(--gold); color: #fde68a; }
+  .hud-btn.cta { background: rgba(20,184,166,0.22); border-color: var(--teal); color: #99f6e4; }
+  .balance-num { color: #fbbf24; font-size: 14px; font-variant-numeric: tabular-nums; }
+
+  .rank-strip {
+    pointer-events: auto; align-self: flex-start; background: rgba(15,23,36,0.85);
+    border: 1px solid var(--border); backdrop-filter: blur(10px); border-radius: 11px;
+    padding: 5px 10px; display: flex; align-items: center; gap: 10px; font-size: 11.5px; font-weight: 700; flex-wrap: wrap;
+  }
+  .prog-track { width: 70px; height: 6px; border-radius: 99px; background: rgba(255,255,255,0.12); overflow: hidden; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, var(--teal), var(--gold)); transition: width .4s ease; }
+
+  .side-tools { position: fixed; left: 10px; top: 108px; z-index: 28; display: flex; flex-direction: column; gap: 6px; }
+  .icon-btn {
+    width: 38px; height: 38px; border-radius: 11px; border: 1px solid var(--border);
+    background: var(--panel); color: var(--text); cursor: pointer; display: grid; place-items: center;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.28);
+  }
+  .icon-btn.active { border-color: var(--gold); color: #fde68a; background: rgba(245,158,11,0.18); }
+
+  .dock { position: fixed; bottom: 10px; left: 10px; right: 10px; z-index: 30; display: flex; justify-content: center; pointer-events: none; }
+  .dock-bar {
+    pointer-events: auto; max-width: 100%; overflow-x: auto; scrollbar-width: none;
+    display: flex; align-items: center; gap: 6px; padding: 6px;
+    background: var(--panel); border: 1px solid var(--border); backdrop-filter: blur(12px); border-radius: 15px;
+  }
+  .dock-bar::-webkit-scrollbar { display: none; }
+  .isl-tab {
+    flex: 0 0 auto; border: 1px solid rgba(148,163,184,0.16); background: rgba(255,255,255,0.04); color: var(--muted);
+    padding: 7px 11px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  }
+  .isl-tab.active { background: rgba(20,184,166,0.2); border-color: var(--teal); color: #f8fafc; }
+  .isl-tab.locked { opacity: 0.65; }
+
+  .toast {
+    position: fixed; top: 96px; left: 50%; transform: translateX(-50%) translateY(-16px); z-index: 60;
+    background: rgba(15,23,36,0.96); border: 1px solid var(--teal); color: var(--text);
+    padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 700;
+    opacity: 0; pointer-events: none; transition: .25s; max-width: 92vw; text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .sheet {
+    position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 50;
+    max-width: 460px; margin: 0 auto; max-height: 78vh; overflow-y: auto;
+    background: var(--panel); border: 1px solid var(--border); backdrop-filter: blur(16px);
+    border-radius: 20px; padding: 16px; box-shadow: 0 18px 46px rgba(0,0,0,0.52);
+    transform: translateY(130%); transition: transform .26s cubic-bezier(.2,.9,.3,1);
+  }
+  .sheet.open { transform: translateY(0); }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  .sheet-title { margin: 0; font-size: 16.5px; font-weight: 800; }
+  .badge { font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: rgba(245,158,11,0.18); color: #fde68a; border: 1px solid rgba(245,158,11,0.35); }
+  .sheet-desc { margin: 0 0 12px; font-size: 13px; color: var(--muted); line-height: 1.55; }
+  .level-track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+  .lvl-box { padding: 8px 6px; border-radius: 10px; text-align: center; font-size: 11px; border: 1px solid rgba(148,163,184,0.14); background: rgba(255,255,255,0.03); color: var(--muted); }
+  .lvl-box.done { border-color: var(--teal); background: rgba(20,184,166,0.18); color: #99f6e4; font-weight: 700; }
+  .lvl-box.next { border-color: var(--gold); background: rgba(245,158,11,0.14); color: #fde68a; font-weight: 700; }
+  .sheet-actions { display: flex; gap: 8px; }
+  .btn-main { flex: 1; border: none; border-radius: 12px; padding: 11px 14px; font-size: 13.5px; font-weight: 800; background: var(--teal); color: #042f2e; cursor: pointer; }
+  .btn-main:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-sec { border: 1px solid var(--border); background: rgba(255,255,255,0.06); color: var(--text); border-radius: 12px; padding: 11px 14px; font-size: 13px; font-weight: 700; cursor: pointer; }
+
+  .card-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+  .mini-card { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .mini-card.owned { border-color: var(--teal); background: rgba(20,184,166,0.12); }
+  .mini-card h4 { margin: 0; font-size: 13px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+  .mini-card p { margin: 0; font-size: 11px; color: var(--muted); line-height: 1.4; }
+  .mini-card button { margin-top: auto; border: none; border-radius: 9px; padding: 6px 8px; background: rgba(245,158,11,0.2); color: #fde68a; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .mini-card button:disabled { opacity: .45; cursor: not-allowed; }
+
+  /* Scene Effects */
+  .island-wrap { filter: drop-shadow(0 26px 32px rgba(6, 24, 38, 0.45)); }
+  .plot-hit, .citizen-hit { cursor: pointer; transition: filter .18s ease; }
+  .plot-hit:hover { filter: brightness(1.07); }
+  .night-tint { opacity: 0; transition: opacity .6s ease; pointer-events: none; }
+  body.night .night-tint { opacity: 0.42; }
+  .lamp-glow { opacity: 0.16; transition: opacity .6s ease; pointer-events: none; }
+  body.night .lamp-glow { opacity: 0.96; }
+  .night-stars { opacity: 0; transition: opacity .7s ease; pointer-events: none; }
+  body.night .night-stars { opacity: 0.85; }
+
+  @keyframes waterPulse { 0%,100% { opacity: .35; } 50% { opacity: .68; } }
+  @keyframes boatBob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-6px) rotate(2deg); } }
+  @keyframes cloudFloatA { 0%,100% { transform: translateX(-28px); } 50% { transform: translateX(28px); } }
+  @keyframes cloudFloatB { 0%,100% { transform: translateX(24px); } 50% { transform: translateX(-24px); } }
+  @keyframes cloudPart { 0% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.45); } }
+  @keyframes popBuild { 0% { transform: scale(0.76) translateY(14px); opacity: .4; } 65% { transform: scale(1.06) translateY(-4px); opacity: 1; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
+  @keyframes carMoveV { 0% { transform: translateY(-10px); } 100% { transform: translateY(620px); } }
+  @keyframes carMoveVUp { 0% { transform: translateY(620px); } 100% { transform: translateY(-10px); } }
+
+  .water-ring { animation: waterPulse 5s ease-in-out infinite; }
+  .boat { animation: boatBob 4.2s ease-in-out infinite; }
+  .cloud-a { animation: cloudFloatA 12s ease-in-out infinite; }
+  .cloud-b { animation: cloudFloatB 15s ease-in-out infinite; }
+  .cloud-parting { animation: cloudPart .9s ease-out forwards; }
+  .pop-build { transform-box: fill-box; transform-origin: bottom center; animation: popBuild .44s cubic-bezier(.2,.9,.3,1.1); }
+  .car-down { animation: carMoveV 13s linear infinite; }
+  .car-up { animation: carMoveVUp 15s linear infinite; }
+  body.no-anim *, body.no-anim *::before, body.no-anim *::after { animation: none !important; transition: none !important; }
+</style>
+</head>
+<body>
+
+<div class="hud-top">
+  <div class="hud-row">
+    <div class="hud-group">
+      <a class="hud-pill" href="./index.html"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>نبض يومك</a>
+      <div class="hud-pill">
+        <svg class="ic" style="color:var(--gold)" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h6"/></svg>
+        <span class="balance-num" id="balanceEl">0</span>
+      </div>
+    </div>
+    <div class="hud-group">
+      <button class="hud-btn cta" id="btnNextUpgrade"><svg class="ic" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>أقرب ترقية</button>
+      <button class="hud-btn" id="btnWorldMap"><svg class="ic" viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>خريطة العالم</button>
+      <button class="hud-btn" id="btnExtras"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>زينة ومواسم</button>
+    </div>
+  </div>
+  <div class="rank-strip">
+    <span id="rankLabel">طالب مستجد</span>
+    <span style="opacity:.35">|</span>
+    <span id="vitalityLabel" style="color:#5eead4;">الحيوية: 60%</span>
+    <span style="opacity:.35">|</span>
+    <span id="nextIslLabel">الجزيرة التالية: 3/15</span>
+    <div class="prog-track"><div class="prog-fill" id="nextIslBar" style="width:20%"></div></div>
+  </div>
+</div>
+
+<div class="side-tools">
+  <button class="icon-btn" id="zoomIn" title="تكبير"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button class="icon-btn" id="zoomOut" title="تصغير"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+  <button class="icon-btn" id="btnDayNight" title="تبديل الليل والنهار"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg></button>
+  <button class="icon-btn" id="btnSound" title="تشغيل/كتم الصوت"><svg class="ic" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+  <button class="icon-btn" id="btnAnim" title="إيقاف/تشغيل الحركات"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg></button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div id="viewport">
+  <div id="world">
+    <svg id="worldSvg" width="1960" height="1320" viewBox="0 0 1960 1320" xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+</div>
+
+<div class="dock"><div class="dock-bar" id="islandDock"></div></div>
+<div class="sheet" id="sheet"></div>
+
+<script src="./city-config.js"></script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDkj7tkQcLTVsT8N9NwVfWqrdfifX9npBA",
+    authDomain: "nabd-92d6e.firebaseapp.com",
+    projectId: "nabd-92d6e",
+    storageBucket: "nabd-92d6e.firebasestorage.app",
+    messagingSenderId: "992746253301",
+    appId: "1:992746253301:web:1b3f037b348c615fa14ebc",
+    measurementId: "G-BNDNQQM370"
+  };
+
+  const CFG = window.MEDICAL_CITY_CONFIG;
+  const LOCAL_CITY_KEY = 'nabd_medical_city_v2';
+  const LOCAL_ANIM_KEY = 'nabd_city_no_anim';
+  const LOCAL_MUTE_KEY = 'nabd_city_mute';
+
+  // Crisp inline SVG icon library (zero emojis)
+  const SVG_IC = {
+    lock: `<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+    island: `<svg class="ic" viewBox="0 0 24 24"><path d="M3 18c3-2 6-2 9 0s6 2 9 0"/><path d="M5 14c2-4 5-6 7-6s5 2 7 6"/></svg>`,
+    tree: `<svg class="ic" style="color:#4ade80" viewBox="0 0 24 24"><path d="M12 22v-7"/><circle cx="12" cy="9" r="6"/></svg>`,
+    flower: `<svg class="ic" style="color:#f472b6" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="6" r="2.5"/><circle cx="18" cy="12" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="6" cy="12" r="2.5"/></svg>`,
+    bench: `<svg class="ic" style="color:#fbbf24" viewBox="0 0 24 24"><path d="M4 12h16M6 12v6M18 12v6M5 8h14"/></svg>`,
+    fountain: `<svg class="ic" style="color:#38bdf8" viewBox="0 0 24 24"><path d="M3 18h18M6 18v-3h12v3M12 15V7M12 7c-2-3-5-2-5 1M12 7c2-3 5-2 5 1"/></svg>`,
+    car: `<svg class="ic" style="color:#fb7185" viewBox="0 0 24 24"><path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>`,
+    book: `<svg class="ic" style="color:#a78bfa" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
+    landmark: `<svg class="ic" style="color:#fbbf24" viewBox="0 0 24 24"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>`,
+    award: `<svg class="ic" style="color:#fbbf24" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>`,
+    star: `<svg class="ic" style="color:#fbbf24" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+    sun: `<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>`,
+    moon: `<svg class="ic" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
+    tent: `<svg class="ic" viewBox="0 0 24 24"><path d="M3 20L12 4l9 16H3z"/><path d="M12 4v16"/></svg>`
+  };
+
+  // Web Audio SFX
+  let audioCtx = null, muted = localStorage.getItem(LOCAL_MUTE_KEY) === '1';
+  function playTone(freqs, dur = 0.14, type = 'sine', vol = 0.08) {
+    if (muted) return;
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      freqs.forEach((f, idx) => {
+        const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+        osc.type = type; osc.frequency.setValueAtTime(f, now + idx * 0.07);
+        g.gain.setValueAtTime(0.001, now + idx * 0.07);
+        g.gain.exponentialRampToValueAtTime(vol, now + idx * 0.07 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.07 + dur);
+        osc.connect(g); g.connect(audioCtx.destination);
+        osc.start(now + idx * 0.07); osc.stop(now + idx * 0.07 + dur + 0.02);
+      });
+    } catch {}
+  }
+  const sfxTap = () => playTone([520], 0.08, 'triangle', 0.05);
+  const sfxBuild = () => playTone([440, 554, 659, 880], 0.18, 'triangle', 0.09);
+  const sfxUnlock = () => playTone([523, 659, 784, 1046], 0.25, 'sine', 0.1);
+  const sfxChat = () => playTone([660, 780], 0.09, 'sine', 0.05);
+
+  function defaultCityState() {
+    const buildings = {};
+    CFG.islands.forEach(isl => isl.buildings.forEach(b => { buildings[b.id] = b.freeLv1 ? 1 : 0; }));
+    return {
+      pointsSpent: 0, buildings,
+      decorations: { island_1: [], island_2: [], island_3: [], island_4: [], island_5: [] },
+      season: 'normal', timeMode: 'auto', unlockedSeen: ['island_1']
+    };
+  }
+
+  let uid = null, totalEarned = 0, city = loadLocalCity(), activeIslandId = 'island_1';
+  let worldMapMode = false, lastBuiltId = null, unsubUser = null, unsubCity = null;
+
+  function loadLocalCity() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(LOCAL_CITY_KEY) || 'null');
+      const base = defaultCityState();
+      if (!raw) return base;
+      return { ...base, ...raw, buildings: { ...base.buildings, ...(raw.buildings || {}) }, decorations: { ...base.decorations, ...(raw.decorations || {}) } };
+    } catch { return defaultCityState(); }
+  }
+
+  function readLocalNabdPoints() {
+    try {
+      const key = uid ? `nabd_user_${uid}_v1` : 'nabd_guest_v1';
+      const d = JSON.parse(localStorage.getItem(key) || '{}');
+      return Number(d?.city?.totalEarned ?? d?.profile?.coins ?? 0) || 0;
+    } catch { return 0; }
+  }
+
+  const getBalance = () => Math.max(0, totalEarned - (city.pointsSpent || 0));
+  const islandLevelsCount = (isl) => isl.buildings.reduce((s, b) => s + (city.buildings[b.id] || 0), 0);
+  const isIslandUnlocked = (idx) => idx === 0 || islandLevelsCount(CFG.islands[idx - 1]) >= CFG.unlockRequirement;
+  const totalCityLevels = () => Object.values(city.buildings).reduce((a, b) => a + (Number(b) || 0), 0);
+  const getBuildingCost = (isl, targetLv) => Math.round((CFG.baseCosts[targetLv] || 200) * isl.multiplier);
+
+  function getCityRank(lv) {
+    if (lv >= 75) return 'عميد المدينة الطبية';
+    if (lv >= 55) return 'استشاري متميز';
+    if (lv >= 38) return 'أخصائي أول';
+    if (lv >= 24) return 'طبيب مقيم';
+    if (lv >= 14) return 'طبيب امتياز';
+    if (lv >= 7)  return 'طالب متفوق';
+    return 'طالب مستجد';
+  }
+
+  function computeVitality() {
+    const decs = city.decorations[activeIslandId] || [];
+    const isl = CFG.islands.find(x => x.id === activeIslandId) || CFG.islands[0];
+    const lv = islandLevelsCount(isl);
+    return Math.min(100, 50 + lv * 2 + decs.length * 4);
+  }
+
+  function toast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2800); }
+
+  let auth = null, db = null;
+  try { const app = initializeApp(firebaseConfig); auth = getAuth(app); db = getFirestore(app); } catch {}
+
+  async function saveCityState() {
+    localStorage.setItem(LOCAL_CITY_KEY, JSON.stringify(city));
+    if (uid && db) {
+      try {
+        await setDoc(doc(db, 'medical_cities', uid), {
+          pointsSpent: city.pointsSpent, buildings: city.buildings, decorations: city.decorations,
+          season: city.season, timeMode: city.timeMode, unlockedSeen: city.unlockedSeen, updatedAt: Date.now()
+        }, { merge: true });
+      } catch { toast('تم الحفظ محلياً — تحقق من قواعد Firestore'); }
+    }
+  }
+
+  if (auth && db) {
+    onAuthStateChanged(auth, (user) => {
+      if (unsubUser) unsubUser(); if (unsubCity) unsubCity();
+      if (!user) { uid = null; totalEarned = readLocalNabdPoints(); updateHud(); renderDock(); renderWorld(); return; }
+      uid = user.uid;
+      // READ-ONLY listener on users/{uid}
+      unsubUser = onSnapshot(doc(db, 'users', uid), (snap) => {
+        const cloudEarned = snap.exists() ? (Number(snap.data()?.city?.totalEarned ?? snap.data()?.profile?.coins ?? 0) || 0) : 0;
+        totalEarned = Math.max(cloudEarned, readLocalNabdPoints());
+        updateHud(); renderDock();
+      }, () => { totalEarned = readLocalNabdPoints(); updateHud(); });
+
+      unsubCity = onSnapshot(doc(db, 'medical_cities', uid), (snap) => {
+        if (snap.exists()) {
+          const d = snap.data(), base = defaultCityState();
+          city = { ...base, ...d, buildings: { ...base.buildings, ...(d.buildings || {}) }, decorations: { ...base.decorations, ...(d.decorations || {}) } };
+          localStorage.setItem(LOCAL_CITY_KEY, JSON.stringify(city));
+        }
+        applyDayNight(); updateHud(); renderDock(); renderWorld();
+      });
+    });
+  } else { totalEarned = readLocalNabdPoints(); }
+
+  function updateHud() {
+    document.getElementById('balanceEl').textContent = getBalance().toLocaleString('ar-EG');
+    const lv = totalCityLevels();
+    document.getElementById('rankLabel').textContent = getCityRank(lv);
+    document.getElementById('vitalityLabel').textContent = `الحيوية: ${computeVitality()}%`;
+
+    const nextLockedIdx = CFG.islands.findIndex((_, i) => !isIslandUnlocked(i));
+    if (nextLockedIdx === -1) {
+      document.getElementById('nextIslLabel').textContent = `كل الجزر مفتوحة (${lv}/90)`;
+      document.getElementById('nextIslBar').style.width = `${Math.min(100, Math.round((lv / 90) * 100))}%`;
+    } else {
+      const prev = CFG.islands[nextLockedIdx - 1], have = islandLevelsCount(prev);
+      document.getElementById('nextIslLabel').textContent = `فتح ${CFG.islands[nextLockedIdx].name}: ${have}/${CFG.unlockRequirement}`;
+      document.getElementById('nextIslBar').style.width = `${Math.min(100, Math.round((have / CFG.unlockRequirement) * 100))}%`;
+    }
+  }
+
+  function applyDayNight() {
+    const h = new Date().getHours();
+    const isNight = city.timeMode === 'night' || (city.timeMode === 'auto' && (h >= 19 || h < 6));
+    document.body.classList.toggle('night', isNight);
+    document.getElementById('btnDayNight').classList.toggle('active', isNight);
+  }
+
+  function applyPrefs() {
+    const off = localStorage.getItem(LOCAL_ANIM_KEY) === '1';
+    document.body.classList.toggle('no-anim', off);
+    document.getElementById('btnAnim').classList.toggle('active', off);
+    document.getElementById('btnSound').classList.toggle('active', !muted);
+  }
+
+  // Lazy-Loaded Nano Banana PNG + Enhanced Top-Down 3/4 SVG
+  const pngCache = new Map();
+  function tryLazyPng(id, lvl, containerEl, x, y, w, h) {
+    const key = `${id}_${lvl}`, url = `./assets/buildings/${key}.png`;
+    if (pngCache.get(key) === false) return;
+    if (pngCache.get(key) === true) { containerEl.innerHTML = `<image href="${url}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMax meet"/>`; return; }
+    const img = new Image();
+    img.onload = () => { pngCache.set(key, true); if (containerEl.isConnected) containerEl.innerHTML = `<image href="${url}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMax meet"/>`; };
+    img.onerror = () => pngCache.set(key, false);
+    img.src = url;
+  }
+
+  function buildingSvgArt(b, lvl) {
+    if (lvl <= 0) {
+      return `
+        <rect x="14" y="28" width="152" height="122" rx="10" fill="#82bd42" stroke="#6d4c2c" stroke-width="3" stroke-dasharray="10 6"/>
+        <g fill="#7a512b" stroke="#2c1d10" stroke-width="2">
+          <rect x="10" y="24" width="9" height="11" rx="2"/><rect x="161" y="24" width="9" height="11" rx="2"/>
+          <rect x="10" y="143" width="9" height="11" rx="2"/><rect x="161" y="143" width="9" height="11" rx="2"/>
+        </g>
+        <g transform="translate(90, 92)">
+          <rect x="-3" y="4" width="6" height="22" fill="#6b4423" stroke="#2a190c" stroke-width="1.5"/>
+          <rect x="-42" y="-20" width="84" height="30" rx="6" fill="#dfb074" stroke="#3c2614" stroke-width="2.2"/>
+          <text x="0" y="0" text-anchor="middle" fill="#2c190a" font-size="11.5" font-weight="800">+ بناء</text>
+        </g>`;
+    }
+    const r = b.roof, w = b.wall, a = b.accent;
+    const hWall = lvl === 1 ? 54 : lvl === 2 ? 78 : 104, topY = lvl === 1 ? 74 : lvl === 2 ? 50 : 24, roofH = lvl === 1 ? 44 : lvl === 2 ? 42 : 38, facadeY = topY + roofH;
+    let roofExtra = '';
+    if (b.icon === 'mosque') {
+      roofExtra = `<circle cx="90" cy="${topY + 20}" r="${lvl === 3 ? 22 : 16}" fill="${r}" stroke="#231c16" stroke-width="2.5"/><circle cx="90" cy="${topY + 15}" r="4" fill="${a}"/>
+        ${lvl >= 2 ? `<rect x="144" y="${topY - 22}" width="12" height="58" rx="3" fill="${w}" stroke="#231c16" stroke-width="2"/><polygon points="142,${topY - 20} 150,${topY - 34} 158,${topY - 20}" fill="${r}" stroke="#231c16" stroke-width="2"/>` : ''}
+        ${lvl === 3 ? `<rect x="24" y="${topY - 22}" width="12" height="58" rx="3" fill="${w}" stroke="#231c16" stroke-width="2"/><polygon points="22,${topY - 20} 30,${topY - 34} 38,${topY - 20}" fill="${r}" stroke="#231c16" stroke-width="2"/>` : ''}`;
+    } else if (b.icon === 'pharmacy') {
+      roofExtra = `<g transform="translate(90, ${topY + 21})"><rect x="-15" y="-15" width="30" height="30" rx="6" fill="#eefaf2" stroke="#1b4d33" stroke-width="2"/><rect x="-4" y="-11" width="8" height="22" rx="1.5" fill="#1eb86b"/><rect x="-11" y="-4" width="22" height="8" rx="1.5" fill="#1eb86b"/></g>`;
+    } else if (b.icon === 'emergency' || b.icon === 'ambulance') {
+      roofExtra = `<rect x="64" y="${topY + 10}" width="52" height="22" rx="5" fill="#fff3f3" stroke="#7a1b1b" stroke-width="2"/><rect x="86" y="${topY + 13}" width="8" height="16" fill="#d92b2b"/><rect x="82" y="${topY + 17}" width="16" height="8" fill="#d92b2b"/>`;
+    } else if (b.icon === 'playground') {
+      return `<rect x="14" y="34" width="152" height="114" rx="10" fill="#46993d" stroke="#23381c" stroke-width="3"/><rect x="26" y="46" width="128" height="90" fill="none" stroke="#eef7e6" stroke-width="2.2"/><line x1="90" y1="46" x2="90" y2="136" stroke="#eef7e6" stroke-width="2"/><circle cx="90" cy="91" r="16" fill="none" stroke="#eef7e6" stroke-width="2"/>${lvl >= 2 ? `<rect x="26" y="24" width="128" height="16" rx="4" fill="#c79e6b" stroke="#2c2016" stroke-width="2"/>` : ''}${lvl === 3 ? `<circle class="lamp-glow" cx="22" cy="36" r="26" fill="url(#lampHalo)"/><circle class="lamp-glow" cx="158" cy="36" r="26" fill="url(#lampHalo)"/>` : ''}`;
+    } else if (b.icon === 'airfield') {
+      return `<rect x="14" y="34" width="152" height="114" rx="12" fill="#4b545e" stroke="#1e2329" stroke-width="3"/><circle cx="90" cy="91" r="38" fill="#3a424a" stroke="#ffd54f" stroke-width="3.5" stroke-dasharray="10 6"/><text x="90" y="103" text-anchor="middle" fill="#ffd54f" font-size="34" font-weight="900">H</text>`;
+    } else if (['observatory','genelab'].includes(b.icon) || (['lecture','library'].includes(b.icon) && lvl === 3)) {
+      roofExtra = `<ellipse cx="90" cy="${topY + 20}" rx="${lvl === 3 ? 34 : 24}" ry="${lvl === 3 ? 20 : 14}" fill="${a}" opacity="0.88" stroke="#231c16" stroke-width="2.5"/>`;
+    }
+    let windows = '';
+    for (let row = 0; row < lvl; row++) {
+      const wy = facadeY + 10 + row * 28;
+      if (wy + 18 > facadeY + hWall - 12) continue;
+      [30, 58, 106, 134].forEach(wx => { windows += `<rect x="${wx}" y="${wy}" width="16" height="18" rx="2" fill="url(#winGlow)" stroke="#30231b" stroke-width="1.8"/>`; });
+    }
+    return `<path d="M22,${topY} L158,${topY} L164,${facadeY} L16,${facadeY} Z" fill="${r}" stroke="#261d17" stroke-width="3"/>
+      <rect x="22" y="${facadeY}" width="136" height="${hWall}" fill="${w}" stroke="#261d17" stroke-width="3"/>
+      <rect x="22" y="${facadeY + hWall - 8}" width="136" height="8" fill="#a89d8c" stroke="#261d17" stroke-width="1.8"/>
+      <rect x="78" y="${facadeY + hWall - 32}" width="24" height="32" rx="2" fill="#87542f" stroke="#261d17" stroke-width="2"/>
+      ${windows}${roofExtra}`;
+  }
+
+  // Render SVG Decoration on the Island (no emojis!)
+  function renderDecSvg(decId, x, y) {
+    if (decId === 'dec_tree') return `<g transform="translate(${x},${y})"><ellipse cx="4" cy="14" rx="18" ry="11" fill="#1e3b14" opacity="0.3"/><circle r="18" fill="url(#treeGrad)" stroke="#1e3b1c" stroke-width="2.2"/><circle cx="-5" cy="-5" r="7" fill="#98dc59" opacity="0.45"/></g>`;
+    if (decId === 'dec_fountain') return `<g transform="translate(${x},${y})"><circle r="17" fill="#cbd5e1" stroke="#334155" stroke-width="2"/><circle r="12" fill="#38bdf8"/><circle r="4" fill="#e0f2fe"/></g>`;
+    if (decId === 'dec_flowers') return `<g transform="translate(${x},${y})"><rect x="-15" y="-10" width="30" height="20" rx="6" fill="#6b4423" stroke="#2c190a" stroke-width="1.8"/><circle cx="-7" cy="-2" r="4" fill="#f472b6"/><circle cx="0" cy="3" r="4" fill="#fbbf24"/><circle cx="7" cy="-2" r="4" fill="#a78bfa"/></g>`;
+    if (decId === 'dec_bench') return `<g transform="translate(${x},${y})"><rect x="-14" y="-5" width="28" height="10" rx="3" fill="#9c6236" stroke="#2c190a" stroke-width="1.8"/><circle cx="14" cy="-8" r="4" fill="#fde68a"/></g>`;
+    if (decId === 'dec_kiosk') return `<g transform="translate(${x},${y})"><rect x="-13" y="-11" width="26" height="22" rx="4" fill="#46748c" stroke="#1e293b" stroke-width="2"/><rect x="-8" y="-4" width="16" height="10" fill="#fef3c7"/></g>`;
+    return '';
+  }
+
+  const PLOT_COORDS = [
+    { x: 102, y: 74, doorX: 294, doorY: 162 }, { x: 400, y: 74, doorX: 386, doorY: 162 },
+    { x: 102, y: 268, doorX: 294, doorY: 356 }, { x: 400, y: 268, doorX: 386, doorY: 356 },
+    { x: 102, y: 454, doorX: 294, doorY: 540 }, { x: 400, y: 454, doorX: 386, doorY: 540 }
+  ];
+
+  // Living AI Citizens with SVG Activity Badges
+  const ACTIVITY_MAP = {
+    dorm: { tag: 'راحة', color: '#f59e0b', lines: ['نمت كويس وجاهز للمذاكرة', 'السكن بقى مريح جداً بعد التطوير'] },
+    cafe: { tag: 'قهوة', color: '#d97706', lines: ['قهوة الكافيه فوقتني للأناتومي', 'أحلى استراحة بين الجلسات'] },
+    lecture_hall: { tag: 'محاضرة', color: '#38bdf8', lines: ['محاضرة اليوم كانت ممتازة', 'لخصت كل نقاط الدكتور'] },
+    library: { tag: 'قراءة', color: '#14b8a6', lines: ['المكتبة هادية جداً للتركيز', 'لقيت المرجع اللي بدور عليه'] },
+    playground: { tag: 'رياضة', color: '#4ade80', lines: ['ماتش سريع يفصلنا من ضغط المذاكرة', 'العقل السليم في الجسم السليم'] },
+    mosque: { tag: 'صلاة', color: '#2dd4bf', lines: ['راحة نفسية وطمأنينة قبل الامتحان', 'اللهم بارك لنا في وقتنا'] },
+    pharmacy: { tag: 'دواء', color: '#22c55e', lines: ['مراجعة جرعات الأدوية في الصيدلية', 'كل العلاجات متوفرة هنا'] },
+    emergency: { tag: 'طوارئ', color: '#f43f5e', lines: ['جاهزين لأي حالة طوارئ', 'استجابة سريعة وتنظيم ممتاز'] },
+    default: { tag: 'نشاط', color: '#94a3b8', lines: ['المدينة الطبية بتكبر كل يوم', 'كمّل مذاكرة عشان نفتح الجزيرة الجاية'] }
+  };
+
+  let citizens = [];
+  function spawnCitizensForWorld() {
+    citizens = [];
+    CFG.islands.forEach((isl, idx) => {
+      if (!isIslandUnlocked(idx)) return;
+      const built = isl.buildings.filter(b => (city.buildings[b.id] || 0) > 0);
+      if (!built.length) return;
+      const count = Math.min(8, Math.max(3, Math.floor(islandLevelsCount(isl) / 2) + 2));
+      const shirts = ['#3b82f6', '#e6553b', '#10b981', '#f59e0b', '#8b5cf6', '#ffffff'];
+      for (let i = 0; i < count; i++) {
+        const target = built[i % built.length], p = PLOT_COORDS[target.plotIdx];
+        citizens.push({
+          id: `cit_${isl.id}_${i}`, islandId: isl.id,
+          x: 320 + Math.random() * 40, y: 95 + Math.random() * 480,
+          tx: p.doorX, ty: p.doorY, state: 'walk', timer: 0,
+          targetBuilding: target.id, color: i % 3 === 0 ? '#ffffff' : shirts[i % shirts.length], isDoctor: i % 3 === 0
+        });
+      }
+    });
+  }
+
+  function stepCitizens(dt) {
+    if (document.body.classList.contains('no-anim')) return;
+    citizens.forEach(c => {
+      if (c.state === 'interact') {
+        c.timer -= dt;
+        if (c.timer <= 0) {
+          const isl = CFG.islands.find(x => x.id === c.islandId);
+          const built = isl.buildings.filter(b => (city.buildings[b.id] || 0) > 0);
+          const nextB = built[Math.floor(Math.random() * built.length)] || isl.buildings[0];
+          const p = PLOT_COORDS[nextB.plotIdx];
+          c.targetBuilding = nextB.id; c.tx = p.doorX + (Math.random() * 14 - 7); c.ty = p.doorY + (Math.random() * 14 - 7); c.state = 'walk';
+          const bg = document.getElementById(`${c.id}_act`); if (bg) bg.style.opacity = '0';
+        }
+      } else {
+        const speed = 42 * dt, dx = c.tx - c.x, dy = c.ty - c.y, dist = Math.hypot(dx, dy);
+        if (dist < 4) {
+          c.state = 'interact'; c.timer = 3 + Math.random() * 3;
+          const act = ACTIVITY_MAP[c.targetBuilding] || ACTIVITY_MAP.default;
+          const bg = document.getElementById(`${c.id}_act`), txt = document.getElementById(`${c.id}_txt`);
+          if (bg && txt) { txt.textContent = act.tag; bg.style.opacity = '1'; }
+        } else { c.x += (dx / dist) * speed; c.y += (dy / dist) * speed; }
+      }
+      const g = document.getElementById(c.id);
+      if (g) g.setAttribute('transform', `translate(${c.x.toFixed(1)}, ${c.y.toFixed(1)})`);
+    });
+  }
+
+  let lastFrame = performance.now();
+  (function loop(now) { stepCitizens(Math.min(0.1, (now - lastFrame) / 1000)); lastFrame = now; requestAnimationFrame(loop); })(lastFrame);
+
+  // ==================== RENDER WORLD ====================
+  function renderWorld() {
+    const svg = document.getElementById('worldSvg'), totalLv = totalCityLevels();
+    spawnCitizensForWorld();
+
+    let defs = `<defs>
+      <radialGradient id="winGlow" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#fff6c7"/><stop offset="100%" stop-color="#f2a93b"/></radialGradient>
+      <radialGradient id="lampHalo"><stop offset="0%" stop-color="#ffe799" stop-opacity="0.95"/><stop offset="50%" stop-color="#ffb84d" stop-opacity="0.4"/><stop offset="100%" stop-color="#ffb84d" stop-opacity="0"/></radialGradient>
+      <radialGradient id="treeGrad" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#83cf4f"/><stop offset="55%" stop-color="#4e9438"/><stop offset="100%" stop-color="#2c5e28"/></radialGradient>
+      <pattern id="stoneAve" width="32" height="32" patternUnits="userSpaceOnUse">
+        <rect width="32" height="32" fill="#c79e72"/>
+        <rect x="1" y="1" width="14" height="14" rx="1.5" fill="#d4ac7f" stroke="#a67e55" stroke-width="1"/>
+        <rect x="17" y="1" width="14" height="14" rx="1.5" fill="#c99f72" stroke="#a67e55" stroke-width="1"/>
+        <rect x="1" y="17" width="19" height="14" rx="1.5" fill="#d0a77a" stroke="#a67e55" stroke-width="1"/>
+        <rect x="22" y="17" width="9" height="14" rx="1.5" fill="#c2976b" stroke="#a67e55" stroke-width="1"/>
+      </pattern>
+      <filter id="bShadow" x="-15%" y="-15%" width="140%" height="140%"><feDropShadow dx="5" dy="8" stdDeviation="4" flood-color="#1a2914" flood-opacity="0.38"/></filter>
+    </defs>`;
+
+    let bgLayer = `
+      <g class="night-stars" fill="#fff8d6"><circle cx="140" cy="110" r="2.5"/><circle cx="660" cy="95" r="2"/><circle cx="1180" cy="120" r="2.5"/><circle cx="1740" cy="180" r="3"/><circle cx="240" cy="940" r="2.5"/></g>
+      <g stroke="#8ed9ed" stroke-width="4" stroke-dasharray="14 14" opacity="0.4" fill="none">
+        <path d="M580,390 Q700,320 820,350"/><path d="M1180,350 Q1280,380 1380,440"/><path d="M880,680 Q760,760 680,820"/><path d="M1060,920 Q1100,920 1140,940"/>
+      </g>
+      <g class="boat" transform="translate(650, 310)"><path d="M-16,0 Q0,12 16,0 Z" fill="#e6cfa8" stroke="#3c2614" stroke-width="2"/><polygon points="0,-22 0,-2 12,-4" fill="#ffffff" stroke="#3c2614" stroke-width="1.5"/></g>`;
+
+    let islandsMarkup = '';
+    const lazyTasks = [];
+
+    CFG.islands.forEach((isl, idx) => {
+      const unlocked = isIslandUnlocked(idx), isActive = isl.id === activeIslandId && !worldMapMode;
+      const lvlSum = islandLevelsCount(isl), prevSum = idx > 0 ? islandLevelsCount(CFG.islands[idx - 1]) : 18;
+      const justUnlocked = unlocked && !city.unlockedSeen.includes(isl.id);
+      if (justUnlocked) { city.unlockedSeen.push(isl.id); saveCityState(); sfxUnlock(); setTimeout(() => toast(`انقشعت السحب — فُتحت جزيرة «${isl.name}»`), 350); }
+
+      const ox = isl.mapPos.x - 160, oy = isl.mapPos.y - 140;
+      let inner = '';
+      if (unlocked) {
+        const decs = city.decorations[isl.id] || [];
+        const hasCars = totalLv >= 4 || decs.includes('dec_car');
+        let plotsHtml = '';
+        isl.buildings.forEach((b, bi) => {
+          const p = PLOT_COORDS[bi], lv = city.buildings[b.id] || 0, artId = `art_${b.id}`;
+          if (lv > 0) lazyTasks.push({ id: b.id, lv, artId });
+          plotsHtml += `<g class="plot-hit" transform="translate(${p.x}, ${p.y})" data-action="plot" data-island="${isl.id}" data-building="${b.id}">
+            <rect x="6" y="18" width="168" height="148" rx="12" fill="#dfb67e" opacity="${lv > 0 ? 0.92 : 0.35}" stroke="#8c673f" stroke-width="2"/>
+            <g id="${artId}" class="${lastBuiltId === b.id ? 'pop-build' : ''}" filter="url(#bShadow)">${buildingSvgArt(b, lv)}</g>
+            <g transform="translate(90, 174)">
+              <rect x="-58" y="-12" width="116" height="23" rx="11" fill="rgba(15,23,36,0.92)" stroke="${lv > 0 ? '#f59e0b' : 'rgba(148,163,184,0.28)'}" stroke-width="1.3"/>
+              <text x="0" y="4" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="800">${b.name}${lv > 0 ? ` • م${lv}` : ''}</text>
+            </g>
+          </g>`;
+        });
+
+        // Multi-tree + decoration spots around the island
+        const decSpots = [
+          { x: 292, y: 80 }, { x: 388, y: 80 }, { x: 292, y: 210 }, { x: 388, y: 210 },
+          { x: 292, y: 295 }, { x: 388, y: 295 }, { x: 292, y: 400 }, { x: 388, y: 400 },
+          { x: 292, y: 500 }, { x: 388, y: 500 }, { x: 292, y: 590 }, { x: 388, y: 590 }
+        ];
+        let decsHtml = decs.slice(0, decSpots.length).map((dId, di) => renderDecSvg(dId, decSpots[di].x, decSpots[di].y)).join('');
+
+        let seasonHtml = '';
+        if (city.season === 'ramadan') {
+          seasonHtml = `<g><path d="M296,120 Q340,148 384,120" fill="none" stroke="#fbbf24" stroke-width="2.5"/><circle cx="340" cy="144" r="8" fill="#fbbf24" stroke="#78350f" stroke-width="2"/></g>`;
+        } else if (city.season === 'exams') {
+          seasonHtml = `<g transform="translate(340, 224)"><polygon points="-24,14 0,-18 24,14" fill="#ea580c" stroke="#2c190a" stroke-width="2"/><text x="0" y="29" font-size="10.5" font-weight="800" fill="#fff6df" text-anchor="middle">خيمة المذاكرة</text></g>`;
+        }
+
+        let carsHtml = hasCars ? `<g class="car-down"><rect x="47" y="-20" width="16" height="28" rx="5" fill="#e64545" stroke="#231616" stroke-width="1.8"/></g><g class="car-up"><rect x="617" y="-20" width="16" height="28" rx="5" fill="#3b9ae1" stroke="#16222c" stroke-width="1.8"/></g>` : '';
+
+        let citizensHtml = citizens.filter(c => c.islandId === isl.id).map(c => `
+          <g id="${c.id}" class="citizen-hit" transform="translate(${c.x}, ${c.y})" data-action="citizen" data-cid="${c.id}">
+            <ellipse cx="0" cy="8" rx="7" ry="4" fill="#1a2614" opacity="0.35"/>
+            <rect x="-5.5" y="-4" width="11" height="11" rx="4" fill="${c.color}" stroke="#1c1917" stroke-width="1.6"/>
+            <circle cx="0" cy="-9" r="5.5" fill="#f6c89f" stroke="#1c1917" stroke-width="1.6"/>
+            ${c.isDoctor ? `<rect x="-2" y="-1" width="4" height="4" fill="#f43f5e" rx="1"/>` : ''}
+            <g id="${c.id}_act" style="opacity:0;transition:opacity .25s;" transform="translate(0, -24)">
+              <rect x="-22" y="-10" width="44" height="17" rx="8" fill="rgba(15,23,36,0.92)" stroke="#14b8a6" stroke-width="1.2"/>
+              <text id="${c.id}_txt" x="0" y="2" text-anchor="middle" fill="#f8fafc" font-size="9.5" font-weight="800"></text>
+            </g>
+          </g>`).join('');
+
+        inner = `
+          <rect x="26" y="26" width="628" height="608" rx="54" fill="${isl.biome.grass2}"/>
+          <rect x="42" y="26" width="44" height="608" fill="#333740" stroke="#1f232b" stroke-width="2.5"/>
+          <rect x="594" y="26" width="44" height="608" fill="#333740" stroke="#1f232b" stroke-width="2.5"/>
+          <rect x="26" y="242" width="628" height="32" fill="#333740" stroke="#1f232b" stroke-width="2.5"/>
+          <rect x="26" y="428" width="628" height="32" fill="#333740" stroke="#1f232b" stroke-width="2.5"/>
+          <g stroke="#e2e8f0" stroke-width="2" stroke-dasharray="10 10" opacity="0.6"><line x1="64" y1="36" x2="64" y2="624"/><line x1="616" y1="36" x2="616" y2="624"/></g>
+          <rect x="308" y="26" width="64" height="608" fill="url(#stoneAve)" stroke="#6e5134" stroke-width="2.5"/>
+          <line x1="340" y1="40" x2="340" y2="620" stroke="#fff4dc" stroke-width="2" stroke-dasharray="14 14" opacity="0.72"/>
+          <g fill="url(#treeGrad)" stroke="#1e3b1c" stroke-width="2.5"><circle cx="116" cy="52" r="22"/><circle cx="564" cy="52" r="24"/></g>
+          <g><circle class="lamp-glow" cx="300" cy="176" r="36" fill="url(#lampHalo)"/><circle class="lamp-glow" cx="380" cy="176" r="36" fill="url(#lampHalo)"/><circle class="lamp-glow" cx="300" cy="364" r="36" fill="url(#lampHalo)"/><circle class="lamp-glow" cx="380" cy="364" r="36" fill="url(#lampHalo)"/></g>
+          ${carsHtml}${plotsHtml}${decsHtml}${seasonHtml}${citizensHtml}
+          <rect class="night-tint" x="26" y="26" width="628" height="608" rx="54" fill="#0b182e"/>`;
+      } else {
+        inner = `<rect x="26" y="26" width="628" height="608" rx="54" fill="#324a59" opacity="0.9"/>`;
+      }
+
+      const cloudCover = !unlocked ? `
+        <g class="plot-hit" data-action="locked" data-island="${isl.id}">
+          <g class="cloud-a" opacity="0.94" fill="#eef6fb"><ellipse cx="220" cy="210" rx="160" ry="90"/><ellipse cx="450" cy="230" rx="170" ry="95"/><ellipse cx="340" cy="340" rx="220" ry="110"/></g>
+          <g class="cloud-b" opacity="0.90" fill="#ffffff"><ellipse cx="250" cy="430" rx="180" ry="92"/><ellipse cx="460" cy="410" rx="160" ry="88"/></g>
+          <g transform="translate(340, 325)">
+            <rect x="-135" y="-54" width="270" height="108" rx="22" fill="rgba(15,23,36,0.94)" stroke="#f59e0b" stroke-width="2.5"/>
+            <text x="0" y="-16" text-anchor="middle" fill="#fde68a" font-size="21" font-weight="900">مغلقة — ${isl.name}</text>
+            <text x="0" y="16" text-anchor="middle" fill="#f8fafc" font-size="15.5" font-weight="700">تقدم الجزيرة السابقة: ${prevSum} / ${CFG.unlockRequirement}</text>
+            <text x="0" y="40" text-anchor="middle" fill="#94a3b8" font-size="13">اضغط لمعرفة طريقة الفتح</text>
+          </g>
+        </g>` : (justUnlocked ? `<g class="cloud-parting" pointer-events="none" fill="#ffffff"><ellipse cx="240" cy="280" rx="180" ry="110"/><ellipse cx="440" cy="340" rx="180" ry="110"/></g>` : '');
+
+      islandsMarkup += `<g class="island-wrap" transform="translate(${ox}, ${oy}) scale(0.72)">
+        <rect class="water-ring" x="0" y="0" width="680" height="660" rx="74" fill="none" stroke="#8fdcf0" stroke-width="5" stroke-dasharray="22 16"/>
+        <rect x="20" y="34" width="640" height="618" rx="60" fill="${isl.biome.cliff}" stroke="#231c16" stroke-width="4"/>
+        <rect x="20" y="20" width="640" height="620" rx="60" fill="${isl.biome.shore}" stroke="#231c16" stroke-width="4"/>
+        ${inner}${cloudCover}
+        <g transform="translate(340, -14)" class="plot-hit" data-action="focus-island" data-island="${isl.id}">
+          <rect x="-126" y="-22" width="252" height="40" rx="20" fill="rgba(15,23,36,0.94)" stroke="${isActive ? '#14b8a6' : 'rgba(148,163,184,0.28)'}" stroke-width="2"/>
+          <text x="0" y="4" text-anchor="middle" fill="#f8fafc" font-size="15.5" font-weight="800">${isl.name} (${lvlSum}/18)</text>
+        </g>
+      </g>`;
+    });
+
+    svg.innerHTML = defs + bgLayer + islandsMarkup;
+    lastBuiltId = null;
+    lazyTasks.forEach(t => { const el = document.getElementById(t.artId); if (el) tryLazyPng(t.id, t.lv, el, 8, 12, 164, 156); });
+  }
+
+  // ==================== DOCK, SHEETS & INTERACTIONS ====================
+  function renderDock() {
+    document.getElementById('islandDock').innerHTML = CFG.islands.map((isl, idx) => {
+      const unlocked = isIslandUnlocked(idx), act = !worldMapMode && activeIslandId === isl.id;
+      return `<button class="isl-tab ${act ? 'active' : ''} ${unlocked ? '' : 'locked'}" data-isl="${isl.id}">
+        ${unlocked ? SVG_IC.island : SVG_IC.lock}<span>${isl.name}</span><span style="opacity:.7;font-size:11px;">${islandLevelsCount(isl)}/18</span>
+      </button>`;
+    }).join('');
+  }
+
+  document.getElementById('islandDock').addEventListener('click', (e) => {
+    const btn = e.target.closest('.isl-tab'); if (!btn) return;
+    sfxTap(); const islId = btn.dataset.isl, idx = CFG.islands.findIndex(x => x.id === islId);
+    if (!isIslandUnlocked(idx)) { openLockedSheet(idx); focusIsland(islId, 0.92); return; }
+    worldMapMode = false; activeIslandId = islId; updateHud(); renderDock(); focusIsland(islId, 1.05);
+  });
+
+  function openSheet(html) { const s = document.getElementById('sheet'); s.innerHTML = html; s.classList.add('open'); }
+  window.closeSheet = () => document.getElementById('sheet').classList.remove('open');
+
+  function openLockedSheet(idx) {
+    const isl = CFG.islands[idx], prev = CFG.islands[idx - 1], have = islandLevelsCount(prev), rem = Math.max(0, CFG.unlockRequirement - have);
+    openSheet(`<div class="sheet-head"><h3 class="sheet-title">جزيرة ${isl.name} (مغلقة)</h3><span class="badge">مضاعف ×${isl.multiplier}</span></div>
+      <p class="sheet-desc">تحتاج إلى <strong>${CFG.unlockRequirement} مستوى</strong> في جزيرة «${prev.name}» لفتحها. تقدمك الحالي: <strong>${have}/${CFG.unlockRequirement}</strong> (يتبقى ${rem}).</p>
+      <div class="sheet-actions"><button class="btn-main" onclick="window.__goIsland('${prev.id}')">الذهاب لجزيرة ${prev.name}</button><button class="btn-sec" onclick="closeSheet()">إغلاق</button></div>`);
+  }
+
+  function openBuildingSheet(islId, bId) {
+    const isl = CFG.islands.find(x => x.id === islId), b = isl.buildings.find(x => x.id === bId);
+    const curLv = city.buildings[b.id] || 0, nextLv = curLv + 1, cost = curLv < 3 ? getBuildingCost(isl, nextLv) : 0, bal = getBalance(), ok = curLv < 3 && bal >= cost;
+    const tracks = b.levels.map((l, i) => `<div class="lvl-box ${i + 1 <= curLv ? 'done' : (i + 1 === nextLv ? 'next' : '')}">م${i + 1}<br>${l.title}</div>`).join('');
+    openSheet(`<div class="sheet-head"><h3 class="sheet-title">${b.name}</h3><span class="badge">${curLv === 0 ? 'أرض فارغة' : `المستوى ${curLv} / 3`}</span></div>
+      <p class="sheet-desc">${curLv === 0 ? b.levels[0].desc : b.levels[curLv - 1].desc}</p>
+      <div class="level-track">${tracks}</div>
+      <div class="sheet-actions">
+        ${curLv < 3 ? `<button class="btn-main" ${ok ? '' : 'disabled'} onclick="window.__upgradeBuilding('${islId}','${bId}')">${curLv === 0 ? 'بناء' : `ترقية لمستوى ${nextLv}`} (${cost} نقطة)</button>` : `<button class="btn-main" disabled>وصل لأقصى مستوى</button>`}
+        <button class="btn-sec" onclick="closeSheet()">إغلاق</button>
+      </div>
+      ${!ok && curLv < 3 ? `<p class="sheet-desc" style="margin:8px 0 0;color:#fca5a5;">ينقصك ${(cost - bal).toLocaleString('ar-EG')} نقطة.</p>` : ''}`);
+  }
+
+  window.__upgradeBuilding = async (islId, bId) => {
+    const isl = CFG.islands.find(x => x.id === islId), curLv = city.buildings[bId] || 0;
+    if (curLv >= 3) return;
+    const cost = getBuildingCost(isl, curLv + 1);
+    if (getBalance() < cost) return toast('رصيدك غير كافٍ');
+    city.pointsSpent = (city.pointsSpent || 0) + cost; city.buildings[bId] = curLv + 1; lastBuiltId = bId;
+    sfxBuild(); await saveCityState(); updateHud(); renderDock(); renderWorld(); openBuildingSheet(islId, bId);
+    toast(curLv === 0 ? 'تم البناء بنجاح' : `تمت الترقية للمستوى ${curLv + 1}`);
+  };
+
+  window.__goIsland = (id) => { closeSheet(); worldMapMode = false; activeIslandId = id; updateHud(); renderDock(); focusIsland(id, 1.05); };
+
+  document.getElementById('btnNextUpgrade').onclick = () => {
+    sfxTap(); const bal = getBalance(); let best = null, cheapest = null;
+    CFG.islands.forEach((isl, idx) => {
+      if (!isIslandUnlocked(idx)) return;
+      isl.buildings.forEach(b => {
+        const lv = city.buildings[b.id] || 0; if (lv >= 3) return;
+        const c = getBuildingCost(isl, lv + 1);
+        if (!cheapest || c < cheapest.cost) cheapest = { islId: isl.id, bId: b.id, cost: c, name: b.name };
+        if (c <= bal && (!best || c < best.cost)) best = { islId: isl.id, bId: b.id, cost: c, name: b.name };
+      });
+    });
+    if (best) { window.__goIsland(best.islId); openBuildingSheet(best.islId, best.bId); }
+    else if (cheapest) toast(`أقرب ترقية «${cheapest.name}» تحتاج ${(cheapest.cost - bal).toLocaleString('ar-EG')} نقطة إضافية`);
+    else toast('طوّرت كل مباني المدينة الطبية لأقصى مستوى');
+  };
+
+  function openExtrasSheet() {
+    sfxTap(); const bal = getBalance(), curDecs = city.decorations[activeIslandId] || [];
+    const decCards = CFG.decorations.map(d => {
+      const count = curDecs.filter(x => x === d.id).length;
+      const maxed = d.repeatable ? count >= (d.maxPerIsland || 6) : count >= 1;
+      const label = maxed ? (d.repeatable ? `الحد الأقصى (${count})` : 'مضافة بالجزيرة') : (d.repeatable && count > 0 ? `زراعة أخرى (${d.cost} نقطة) • لديك ${count}` : `شراء (${d.cost} نقطة)`);
+      return `<div class="mini-card ${count > 0 ? 'owned' : ''}"><h4>${SVG_IC[d.icon] || ''}${d.name}</h4><p>${d.desc}</p><button ${maxed || bal < d.cost ? 'disabled' : ''} onclick="window.__buyDec('${d.id}')">${label}</button></div>`;
+    }).join('');
+    const msCards = CFG.milestones.map(m => `<div class="mini-card ${totalEarned >= m.requiredTotal ? 'owned' : ''}"><h4>${SVG_IC[m.icon] || ''}${m.name}</h4><p>${m.desc}</p><button disabled>${totalEarned >= m.requiredTotal ? 'مفتوح' : `${totalEarned}/${m.requiredTotal}`}</button></div>`).join('');
+    const sBtns = CFG.seasons.map(s => `<button class="isl-tab ${city.season === s.id ? 'active' : ''}" onclick="window.__setSeason('${s.id}')">${SVG_IC[s.icon] || ''}${s.name}</button>`).join('');
+    openSheet(`<div class="sheet-head"><h3 class="sheet-title">الزينات والمواسم والمعالم</h3><button class="btn-sec" style="padding:5px 10px;" onclick="closeSheet()">إغلاق</button></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">${sBtns}</div>
+      <div class="card-grid">${decCards}</div>
+      <p class="sheet-desc" style="margin:6px 0;font-weight:700;color:#fde68a;">المعالم النادرة (تفتح بإجمالي النقاط):</p>
+      <div class="card-grid">${msCards}</div>`);
+  }
+
+  window.__buyDec = async (decId) => {
+    const d = CFG.decorations.find(x => x.id === decId); if (!d || getBalance() < d.cost) return;
+    city.decorations[activeIslandId] = city.decorations[activeIslandId] || [];
+    const count = city.decorations[activeIslandId].filter(x => x === decId).length;
+    if (d.repeatable ? count >= (d.maxPerIsland || 6) : count >= 1) return;
+    city.pointsSpent += d.cost; city.decorations[activeIslandId].push(decId);
+    sfxBuild(); await saveCityState(); updateHud(); renderWorld(); openExtrasSheet();
+    toast(`تمت إضافة «${d.name}» للجزيرة`);
+  };
+
+  window.__setSeason = async (sId) => { city.season = sId; sfxTap(); await saveCityState(); renderWorld(); openExtrasSheet(); };
+
+  // Pan & Pinch-Zoom
+  const vp = document.getElementById('viewport'), world = document.getElementById('world');
+  let scale = 1, tx = 0, ty = 0; const MIN_S = 0.24, MAX_S = 2.1;
+  function applyTransform() {
+    world.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`;
+    const isNowWorld = scale < 0.56;
+    if (isNowWorld !== worldMapMode) { worldMapMode = isNowWorld; document.getElementById('btnWorldMap').classList.toggle('active', worldMapMode); renderDock(); }
+  }
+  function focusIsland(islId, targetScale = 1.0) {
+    const isl = CFG.islands.find(x => x.id === islId) || CFG.islands[0];
+    scale = Math.max(0.62, Math.min(MAX_S, Math.min(innerWidth / 560, innerHeight / 580, targetScale)));
+    tx = innerWidth / 2 - (isl.mapPos.x + 85) * scale; ty = innerHeight / 2 - (isl.mapPos.y + 95) * scale; applyTransform();
+  }
+  function showWorldMap() { scale = Math.max(MIN_S, Math.min(innerWidth / 1960, innerHeight / 1320) * 0.94); tx = (innerWidth - 1960 * scale) / 2; ty = (innerHeight - 1320 * scale) / 2; worldMapMode = true; applyTransform(); }
+  function zoomAt(f, cx, cy) { const next = Math.min(MAX_S, Math.max(MIN_S, scale * f)), r = next / scale; tx = cx - (cx - tx) * r; ty = cy - (cy - ty) * r; scale = next; applyTransform(); }
+
+  let movedDist = 0;
+  document.getElementById('worldSvg').addEventListener('click', (e) => {
+    if (movedDist > 8) return;
+    const hit = e.target.closest('[data-action]'); if (!hit) return;
+    if (hit.dataset.action === 'citizen') {
+      const c = citizens.find(x => x.id === hit.dataset.cid);
+      if (c) { sfxChat(); const pack = ACTIVITY_MAP[c.targetBuilding] || ACTIVITY_MAP.default; toast(`${c.isDoctor ? 'دكتور' : 'طالب'}: «${pack.lines[Math.floor(Math.random() * pack.lines.length)]}»`); }
+      return;
+    }
+    sfxTap(); const islId = hit.dataset.island;
+    if (hit.dataset.action === 'plot') { activeIslandId = islId; openBuildingSheet(islId, hit.dataset.building); }
+    else if (hit.dataset.action === 'locked') openLockedSheet(CFG.islands.findIndex(x => x.id === islId));
+    else if (hit.dataset.action === 'focus-island') { const idx = CFG.islands.findIndex(x => x.id === islId); if (!isIslandUnlocked(idx)) openLockedSheet(idx); else window.__goIsland(islId); }
+  });
+
+  const ptrs = new Map(); let lastPinch = 0, lastX = 0, lastY = 0;
+  vp.addEventListener('pointerdown', (e) => { if (e.target.closest('.sheet') || e.target.closest('.hud-top') || e.target.closest('.dock')) return; ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (ptrs.size === 1) { movedDist = 0; lastX = e.clientX; lastY = e.clientY; } if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; lastPinch = Math.hypot(b.x - a.x, b.y - a.y); } });
+  vp.addEventListener('pointermove', (e) => { if (!ptrs.has(e.pointerId)) return; ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (ptrs.size === 1) { const dx = e.clientX - lastX, dy = e.clientY - lastY; movedDist += Math.hypot(dx, dy); tx += dx; ty += dy; lastX = e.clientX; lastY = e.clientY; applyTransform(); } else if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(b.x - a.x, b.y - a.y); if (lastPinch > 0) zoomAt(d / lastPinch, (a.x + b.x) / 2, (a.y + b.y) / 2); lastPinch = d; } });
+  const endP = (e) => { ptrs.delete(e.pointerId); if (ptrs.size < 2) lastPinch = 0; };
+  vp.addEventListener('pointerup', endP); vp.addEventListener('pointercancel', endP);
+  vp.addEventListener('wheel', (e) => { e.preventDefault(); zoomAt(e.deltaY < 0 ? 1.12 : 0.89, e.clientX, e.clientY); }, { passive: false });
+
+  document.getElementById('zoomIn').onclick = () => zoomAt(1.25, innerWidth / 2, innerHeight / 2);
+  document.getElementById('zoomOut').onclick = () => zoomAt(0.78, innerWidth / 2, innerHeight / 2);
+  document.getElementById('btnWorldMap').onclick = () => { sfxTap(); worldMapMode ? focusIsland(activeIslandId, 1.05) : showWorldMap(); };
+  document.getElementById('btnExtras').onclick = openExtrasSheet;
+  document.getElementById('btnDayNight').onclick = async () => { sfxTap(); city.timeMode = document.body.classList.contains('night') ? 'day' : 'night'; applyDayNight(); await saveCityState(); };
+  document.getElementById('btnSound').onclick = () => { muted = !muted; localStorage.setItem(LOCAL_MUTE_KEY, muted ? '1' : '0'); applyPrefs(); if (!muted) sfxTap(); };
+  document.getElementById('btnAnim').onclick = () => { localStorage.setItem(LOCAL_ANIM_KEY, localStorage.getItem(LOCAL_ANIM_KEY) === '1' ? '0' : '1'); applyPrefs(); };
+
+  applyDayNight(); applyPrefs(); updateHud(); renderDock(); renderWorld(); focusIsland('island_1', 1.05);
+</script>
+</body>
+</html>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>المدينة الطبية — نبض يومك</title>
