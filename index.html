@@ -333,127 +333,6 @@
     .avatar-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
     .avatar-opt {
       padding: 10px; border-radius: 14px; background: var(--bg-elev); border: 2px solid var(--border);
-      display: flex; flex-direction: column; align-items: center; gap: 6px; fer-radius: 10px;
-      background: var(--primary-soft); border: 1px solid rgba(20,184,166,0.24);
-      font-size: 12px; color: var(--text-soft);
-    }
-    .upcoming-bar.visible { display: flex; }
-    .upcoming-list {
-      display: none; flex-direction: column; gap: 6px; margin-bottom: 12px;
-      padding: 10px; border-radius: 11px; background: var(--bg-elev); border: 1px solid var(--border);
-    }
-    .upcoming-list.open { display: flex; }
-    .upcoming-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; padding: 5px 4px; border-bottom: 1px solid var(--border); }
-    .upcoming-item:last-child { border-bottom: none; }
-
-    .task-list { display: flex; flex-direction: column; gap: 9px; }
-    .task-item {
-      background: var(--bg-elev); border: 1px solid var(--border); border-radius: 13px;
-      padding: 12px 13px; display: flex; flex-direction: column; gap: 8px; transition: border-color .16s;
-    }
-    .task-item.active-pomo { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary-soft); }
-    .task-item.done { opacity: 0.82; }
-    .task-row-top { display: flex; align-items: center; gap: 10px; }
-
-    .task-check {
-      width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--border-strong);
-      display: grid; place-items: center; flex-shrink: 0; transition: all .15s; color: transparent;
-    }
-    .task-check:hover { border-color: var(--primary); }
-    .task-check.checked { background: var(--primary); border-color: var(--primary); color: #042f2e; }
-    body.light .task-check.checked { color: #fff; }
-
-    .task-body { flex: 1; min-width: 0; }
-    .task-text { font-size: 14px; font-weight: 600; word-break: break-word; }
-    .task-item.done .task-text { text-decoration: line-through; color: var(--text-soft); }
-    .task-meta-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px; font-size: 11.5px; color: var(--text-soft); }
-
-    .time-pill {
-      display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px;
-      background: var(--surface-2); border: 1px solid var(--border); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums;
-    }
-    .time-pill.on-track { color: var(--primary); border-color: rgba(20,184,166,0.28); background: var(--primary-soft); }
-    .time-pill.rewarded { color: var(--amber); border-color: rgba(245,158,11,0.28); background: var(--amber-soft); }
-
-    .task-progress-bar { height: 4px; width: 100%; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
-    .task-progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), #38bdf8); border-radius: 999px; transition: width .3s ease; }
-
-    .task-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .done-tag {
-      display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px;
-      background: var(--success-soft); color: var(--success); font-size: 11.5px; font-weight: 700;
-    }
-
-    /* 14-Hour Schedule Grid */
-    .slots-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .slot-row {
-      display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px;
-      background: var(--bg-elev); border: 1px solid var(--border);
-    }
-    .slot-lbl { font-size: 11.5px; font-weight: 700; color: var(--text-soft); width: 46px; flex-shrink: 0; font-variant-numeric: tabular-nums; }
-    .slot-inp { flex: 1; min-width: 0; background: transparent; border: none; outline: none; font-size: 12.5px; color: var(--text); }
-    .slot-btn {
-      width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--border);
-      display: grid; place-items: center; color: var(--text-muted); font-size: 11px; flex-shrink: 0;
-    }
-    .slot-btn.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
-
-    /* Daily Reflection & Minimum Goal */
-    .min-goal-box {
-      display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 12px;
-      background: var(--bg-elev); border: 1px solid var(--border);
-    }
-    .reflect-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-
-    /* Stats & Reports Controls */
-    .report-toolbar {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px;
-    }
-    .period-pills { display: inline-flex; align-items: center; gap: 6px; background: var(--bg-elev); padding: 4px; border-radius: 12px; border: 1px solid var(--border); }
-    .period-btn { padding: 7px 14px; border-radius: 9px; font-size: 13px; font-weight: 700; color: var(--text-soft); transition: all .15s; }
-    .period-btn:hover { color: var(--text); }
-    .period-btn.active { background: var(--primary-soft); color: var(--primary); }
-    .report-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-
-    .chart-bars { display: flex; align-items: flex-end; gap: 8px; height: 175px; padding-top: 18px; overflow-x: auto; }
-    .bar-col { flex: 1; min-width: 30px; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
-    .bar-val { font-size: 10.5px; font-weight: 700; color: var(--text-soft); font-variant-numeric: tabular-nums; }
-    .bar-track { width: 100%; max-width: 36px; height: 118px; background: var(--bg-elev); border-radius: 9px; display: flex; align-items: flex-end; overflow: hidden; border: 1px solid var(--border); }
-    .bar-fill { width: 100%; background: linear-gradient(180deg, var(--primary), #0ea5e9); border-radius: 7px 7px 0 0; transition: height .35s ease; }
-    .bar-day { font-size: 10.5px; color: var(--text-muted); font-weight: 600; white-space: nowrap; }
-
-    .report-list { display: flex; flex-direction: column; gap: 8px; max-height: 310px; overflow-y: auto; }
-    .report-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 10px 12px; border-radius: 11px; background: var(--bg-elev); border: 1px solid var(--border); font-size: 13px;
-    }
-    .report-reflect-card {
-      padding: 12px; border-radius: 12px; background: var(--bg-elev); border: 1px solid var(--border);
-      display: flex; flex-direction: column; gap: 6px; font-size: 12.5px;
-    }
-    .report-reflect-head { display: flex; align-items: center; justify-content: space-between; font-weight: 700; color: var(--text); font-size: 13px; }
-    .report-kv { color: var(--text-soft); line-height: 1.5; }
-    .report-kv strong { color: var(--text); font-weight: 700; }
-
-    /* Groups */
-    .group-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .code-chip {
-      display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
-      background: var(--primary-soft); color: var(--primary); font-family: 'Inter', monospace; font-weight: 700; font-size: 13px;
-    }
-    .members-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
-    .member-card {
-      background: var(--bg-elev); border: 1px solid var(--border); border-radius: 13px; padding: 12px;
-      display: flex; align-items: center; gap: 10px;
-    }
-    .feed-list { display: flex; flex-direction: column; gap: 8px; max-height: 240px; overflow-y: auto; }
-    .feed-item { font-size: 12.5px; color: var(--text-soft); padding: 8px 10px; background: var(--bg-elev); border-radius: 10px; border: 1px solid var(--border); display: flex; justify-content: space-between; gap: 8px; }
-
-    /* Avatars Picker */
-    .avatar-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
-    .avatar-opt {
-      padding: 10px; border-radius: 14px; background: var(--bg-elev); border: 2px solid var(--border);
       display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; transition: all .16s;
     }
     .avatar-opt:hover { border-color: var(--border-strong); }
@@ -485,7 +364,6 @@
       transition: all .28s cubic-bezier(.22, 1, .36, 1);
     }
     .pomo-overlay.open { display: flex; }
-
     .pomo-overlay.minimized {
       width: auto; min-width: 240px; max-width: 330px; border-radius: 999px;
       padding: 8px 14px; flex-direction: row; align-items: center; gap: 10px;
@@ -529,14 +407,8 @@
                   linear-gradient(160deg, #110d1f 0%, #1a1630 55%, #0e0c1b 100%);
     }
 
-    .pomo-topbar {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 14px 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-    }
-    .pomo-overlay.fullscreen .pomo-topbar {
-      padding: 20px 32px; border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      background: linear-gradient(180deg, rgba(0,0,0,0.22), transparent);
-    }
+    .pomo-topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+    .pomo-overlay.fullscreen .pomo-topbar { padding: 20px 32px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); background: linear-gradient(180deg, rgba(0,0,0,0.22), transparent); }
     .pomo-task-cluster { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .pomo-live-dot { width: 9px; height: 9px; border-radius: 50%; background: #2dd4bf; flex-shrink: 0; box-shadow: 0 0 10px rgba(45, 212, 191, 0.8); }
     .pomo-live-dot.paused { background: #64748b; box-shadow: none; }
@@ -783,11 +655,11 @@
           <div class="kpi-grid">
             <div class="kpi-card">
               <div class="kpi-top">
-                <span>ساعات التركيز اليوم</span>
+                <span>وقت التركيز الفعلي اليوم</span>
                 <svg class="svg-ico sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
               </div>
-              <div class="kpi-val" id="kpiFocusHours">0.0 س</div>
-              <div class="kpi-hint" id="kpiFocusSessions">0 جلسات برومودورو مسجلة</div>
+              <div class="kpi-val" id="kpiFocusHours">0 د</div>
+              <div class="kpi-hint" id="kpiFocusSessions">0 د برومودورو • 0 س جدول يدوي</div>
             </div>
 
             <div class="kpi-card">
@@ -814,12 +686,12 @@
                 <svg class="svg-ico sm" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
               </div>
               <div class="kpi-val" id="kpiGoalPct">0%</div>
-              <div class="kpi-hint" id="kpiGoalHint">الهدف: 4 ساعات</div>
+              <div class="kpi-hint" id="kpiGoalHint">الهدف اليومي: 4 ساعات</div>
             </div>
           </div>
 
           <div class="two-col">
-            <!-- Personal Tasks (Strictly Today + Schedule for Future Dates) -->
+            <!-- Personal Tasks -->
             <div class="card">
               <div class="card-head">
                 <div>
@@ -886,7 +758,7 @@
             </div>
           </div>
 
-          <!-- 14-Hour Focus Log (Auto-resets every new calendar day) -->
+          <!-- 14-Hour Focus Log -->
           <div class="card">
             <div class="card-head">
               <div>
@@ -894,7 +766,7 @@
                   <svg class="svg-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
                   <span>جدول ساعات اليوم (14 ساعة)</span>
                 </div>
-                <div class="card-sub">يتجدد تلقائياً فارغاً كل يوم جديد، وتُحفظ بيانات الأيام السابقة في الإحصائيات والتقارير</div>
+                <div class="card-sub">سجّل أين يذهب وقتك كل ساعة — يتجدد تلقائياً فارغاً كل يوم جديد وتُحفظ بياناته في التقارير</div>
               </div>
             </div>
             <div class="slots-grid" id="slotsGrid"></div>
@@ -903,7 +775,6 @@
 
         <!-- TAB 2: STATS & REPORTS -->
         <section class="tab-pane" id="tab-stats">
-          <!-- Period Toolbar & PDF Export -->
           <div class="report-toolbar">
             <div class="period-pills" id="reportPeriodPills">
               <button class="period-btn" data-period="day">يوم</button>
@@ -922,8 +793,8 @@
 
           <div class="kpi-grid">
             <div class="kpi-card">
-              <div class="kpi-top"><span id="statHoursLabel">إجمالي ساعات التركيز</span></div>
-              <div class="kpi-val" id="statPeriodHours">0.0 س</div>
+              <div class="kpi-top"><span>إجمالي التركيز الفعلي</span></div>
+              <div class="kpi-val" id="statPeriodHours">0 د</div>
               <div class="kpi-hint" id="statPeriodSessions">0 جلسات برومودورو</div>
             </div>
             <div class="kpi-card">
@@ -943,7 +814,6 @@
             </div>
           </div>
 
-          <!-- Chart -->
           <div class="card">
             <div class="card-head">
               <div>
@@ -951,13 +821,12 @@
                   <svg class="svg-ico" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
                   <span id="reportChartTitle">ساعات التركيز خلال الأسبوع</span>
                 </div>
-                <div class="card-sub" id="reportRangeSubtitle">بيانات حقيقية محفوظة بشكل مستقل عن قائمة المهام</div>
+                <div class="card-sub" id="reportRangeSubtitle">بيانات دقيقة محفوظة بشكل مستقل عن قائمة المهام</div>
               </div>
             </div>
             <div class="chart-bars" id="reportChart"></div>
           </div>
 
-          <!-- Detailed Breakdowns: 14-Hour Schedule + Personal Tasks -->
           <div class="two-col">
             <div class="card">
               <div class="card-head">
@@ -986,7 +855,6 @@
             </div>
           </div>
 
-          <!-- Minimum Goal & Daily Reflections Log -->
           <div class="card">
             <div class="card-head">
               <div>
@@ -1001,7 +869,7 @@
           </div>
         </section>
 
-        <!-- TAB 3: GROUPS -->
+        <!-- TAB 3: GROUPS (WITH LIVE GROUP CHAT) -->
         <section class="tab-pane" id="tab-groups">
           <div class="card" id="groupJoinCard">
             <div class="card-head">
@@ -1010,7 +878,7 @@
                   <svg class="svg-ico" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                   <span>مجموعات المذاكرة (+40 نقطة لكل مهمة)</span>
                 </div>
-                <div class="card-sub">أنشئ مجموعة جديدة أو انضم بكود موجود للمذاكرة مع زملائك</div>
+                <div class="card-sub">أنشئ مجموعة جديدة أو انضم بكود موجود للمذاكرة والتواصل مع زملائك</div>
               </div>
             </div>
             <div class="two-col">
@@ -1043,6 +911,7 @@
             </div>
 
             <div class="two-col">
+              <!-- My Group Tasks -->
               <div class="card">
                 <div class="card-head">
                   <div>
@@ -1061,23 +930,45 @@
                 <div class="task-list" id="groupTaskList"></div>
               </div>
 
-              <div style="display:flex; flex-direction:column; gap:16px;">
-                <div class="card">
-                  <div class="card-head"><div class="card-title">الأعضاء</div></div>
-                  <div class="members-grid" id="groupMembersGrid"></div>
+              <!-- Live Group Chat -->
+              <div class="card">
+                <div class="card-head">
+                  <div class="card-title">
+                    <svg class="svg-ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    <span>محادثة المجموعة</span>
+                  </div>
                 </div>
-                <div class="card">
-                  <div class="card-head"><div class="card-title">نشاط المجموعة</div></div>
-                  <div class="feed-list" id="groupFeedList"></div>
+                <div class="chat-box">
+                  <div class="chat-messages" id="groupChatMessages"></div>
+                  <form class="chat-form" id="groupChatForm">
+                    <input class="input" id="groupChatInput" placeholder="اكتب رسالة لزملائك في المجموعة..." autocomplete="off" />
+                    <button class="btn btn-primary" type="submit">
+                      <svg class="svg-ico sm" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                      <span>إرسال</span>
+                    </button>
+                  </form>
                 </div>
+              </div>
+            </div>
+
+            <!-- Members & Activity Feed -->
+            <div class="two-col">
+              <div class="card">
+                <div class="card-head"><div class="card-title">الأعضاء</div></div>
+                <div class="members-grid" id="groupMembersGrid"></div>
+              </div>
+              <div class="card">
+                <div class="card-head"><div class="card-title">نشاط المجموعة</div></div>
+                <div class="feed-list" id="groupFeedList"></div>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- TAB 4: ACCOUNT -->
+        <!-- TAB 4: ACCOUNT (EMAIL & PASSWORD AUTH) -->
         <section class="tab-pane" id="tab-account">
           <div class="two-col">
+            <!-- Profile & Avatars -->
             <div class="card">
               <div class="card-head">
                 <div class="card-title">
@@ -1088,38 +979,80 @@
 
               <div style="display:flex; flex-direction:column; gap:12px;">
                 <div>
-                  <label class="card-sub" style="display:block;margin-bottom:5px;">الاسم</label>
+                  <label class="field-lbl">الاسم</label>
                   <input class="input" id="profileNameInput" placeholder="اسمك" />
                 </div>
                 <div>
-                  <label class="card-sub" style="display:block;margin-bottom:5px;">هدف ساعات التركيز اليومي</label>
-                  <input class="input" id="profileGoalInput" type="number" min="1" max="16" step="0.5" value="4" />
+                  <label class="field-lbl">هدف ساعات التركيز اليومي</label>
+                  <input class="input" id="profileGoalInput" type="number" min="0.5" max="16" step="0.5" value="4" />
                 </div>
                 <div>
-                  <label class="card-sub" style="display:block;margin-bottom:8px;">اختر شخصيتك</label>
+                  <label class="field-lbl">اختر شخصيتك</label>
                   <div class="avatar-grid" id="avatarPicker"></div>
                 </div>
                 <button class="btn btn-primary" id="saveProfileBtn">حفظ التعديلات</button>
               </div>
             </div>
 
+            <!-- Email / Password Auth Card -->
             <div class="card">
               <div class="card-head">
                 <div class="card-title">
                   <svg class="svg-ico" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                  <span>المزامنة السحابية</span>
+                  <span>الحساب والمزامنة السحابية</span>
                 </div>
               </div>
-              <div id="authSignedOutBox" style="display:flex; flex-direction:column; gap:12px;">
-                <p class="card-sub">سجّل دخولك بحساب جوجل لحفظ مهامك وساعات تركيزك ومدينتك الطبية بشكل خاص بك على كل أجهزتك.</p>
-                <button class="btn btn-primary" id="googleSignInBtn">تسجيل الدخول بحساب Google</button>
+
+              <div id="authSignedOutBox">
+                <div class="auth-tabs">
+                  <button type="button" class="auth-tab active" id="authTabLogin">تسجيل الدخول</button>
+                  <button type="button" class="auth-tab" id="authTabSignup">إنشاء حساب جديد</button>
+                </div>
+
+                <div class="auth-error" id="authErrorBox"></div>
+
+                <!-- Login Form -->
+                <form id="loginForm" style="display:flex; flex-direction:column; gap:11px;">
+                  <div>
+                    <label class="field-lbl">البريد الإلكتروني</label>
+                    <input class="input" id="loginEmail" type="email" placeholder="example@email.com" required />
+                  </div>
+                  <div>
+                    <label class="field-lbl">كلمة المرور</label>
+                    <input class="input" id="loginPassword" type="password" placeholder="••••••••" required />
+                  </div>
+                  <button class="btn btn-primary" type="submit" id="loginSubmitBtn">تسجيل الدخول</button>
+                  <button type="button" class="btn btn-soft btn-sm" id="resetPassBtn">نسيت كلمة المرور؟</button>
+                </form>
+
+                <!-- Signup Form -->
+                <form id="signupForm" style="display:none; flex-direction:column; gap:11px;">
+                  <div>
+                    <label class="field-lbl">الاسم الكامل</label>
+                    <input class="input" id="signupName" type="text" placeholder="اسمك الذي سيظهر في المجموعات" required />
+                  </div>
+                  <div>
+                    <label class="field-lbl">البريد الإلكتروني</label>
+                    <input class="input" id="signupEmail" type="email" placeholder="example@email.com" required />
+                  </div>
+                  <div>
+                    <label class="field-lbl">كلمة المرور (6 أحرف على الأقل)</label>
+                    <input class="input" id="signupPassword" type="password" minlength="6" placeholder="••••••••" required />
+                  </div>
+                  <div>
+                    <label class="field-lbl">هدف ساعات المذاكرة اليومي</label>
+                    <input class="input" id="signupGoalHours" type="number" min="0.5" max="16" step="0.5" value="4" required />
+                  </div>
+                  <button class="btn btn-primary" type="submit" id="signupSubmitBtn">إنشاء حساب جديد</button>
+                </form>
               </div>
+
               <div id="authSignedInBox" style="display:none; flex-direction:column; gap:12px;">
                 <div style="display:flex; align-items:center; gap:12px; padding:12px; background:var(--bg-elev); border-radius:12px; border:1px solid var(--border);">
                   <div class="avatar-circle lg" id="accountAvatarPreview"></div>
-                  <div>
-                    <div style="font-weight:800;font-size:15px;" id="accountEmailLabel">—</div>
-                    <div class="card-sub">بياناتك معزولة ومتزامنة تلقائياً</div>
+                  <div style="min-width:0;">
+                    <div style="font-weight:800;font-size:15px;overflow:hidden;text-overflow:ellipsis;" id="accountEmailLabel">—</div>
+                    <div class="card-sub">حسابك نشط وبياناتك معزولة ومتزامنة تلقائياً</div>
                   </div>
                 </div>
                 <button class="btn btn-danger" id="signOutBtn">تسجيل الخروج</button>
@@ -1287,7 +1220,14 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      sendPasswordResetEmail,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc, onSnapshot, updateDoc, arrayUnion } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -1303,7 +1243,6 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
-    const provider = new GoogleAuthProvider();
 
     /* ==================== 6 DETAILED SVG AVATARS ==================== */
     const AVATARS = {
@@ -1340,6 +1279,7 @@
 
     let currentUser = null;
     let loadedUid = null;
+    let pendingSignupProfile = null;
     let cityPointsSpent = 0;
     let unsubUser = null;
     let unsubCity = null;
@@ -1348,7 +1288,7 @@
     let activeGroupData = null;
     let saveTimer = null;
 
-    let reportPeriod = 'week'; // 'day' | 'week' | 'month' | 'year'
+    let reportPeriod = 'week';
     let reportRefDateStr = '';
 
     function toDateKey(dateObj) {
@@ -1375,7 +1315,7 @@
       for (let i = 0; i < 14; i++) s[i] = { a: '', c: false, f: false };
       return {
         t: [], taskMeta: [], min: '', minOk: false, minRewarded: false,
-        best: '', cause: '', fix: '', s, pomoMins: 0, pomoSessions: 0
+        best: '', cause: '', fix: '', s, pomoSecs: 0, pomoMins: 0, pomoSessions: 0
       };
     }
 
@@ -1418,15 +1358,37 @@
         for (let i = 0; i < 14; i++) d.s[i] = { a: '', c: false, f: false };
       }
       if (typeof d.pomoMins !== 'number') d.pomoMins = 0;
+      if (typeof d.pomoSecs !== 'number') d.pomoSecs = Math.round(d.pomoMins * 60);
       if (typeof d.pomoSessions !== 'number') d.pomoSessions = 0;
       return d;
     }
 
-    function getDayFocusHours(d) {
-      if (!d) return 0;
-      const slotFocusHrs = Object.values(d.s || {}).filter(x => x && x.f).length;
-      const pomoHrs = (d.pomoMins || 0) / 60;
-      return Math.max(pomoHrs, slotFocusHrs);
+    /* ==================== 100% REALISTIC FOCUS METRICS ==================== */
+    // Returns exact focus minutes: real Pomodoro minutes + manually checked 14-hour schedule slots (never inflated by Pomodoro)
+    function getDayRealFocusBreakdown(d) {
+      if (!d) return { pomoMins: 0, manualSlotHrs: 0, totalMins: 0, totalHours: 0 };
+      const pomoSecs = typeof d.pomoSecs === 'number' ? d.pomoSecs : Math.round((d.pomoMins || 0) * 60);
+      const pomoMins = Math.floor(pomoSecs / 60);
+      const manualSlotHrs = Object.values(d.s || {}).filter(x => x && x.f === true).length;
+      const totalMins = pomoMins + (manualSlotHrs * 60);
+      return {
+        pomoMins,
+        manualSlotHrs,
+        totalMins,
+        totalHours: totalMins / 60
+      };
+    }
+
+    function formatDurationFromMins(totalMins) {
+      const m = Math.max(0, Math.round(totalMins || 0));
+      if (m < 60) return `${m} د`;
+      const h = Math.floor(m / 60);
+      const rem = m % 60;
+      return rem ? `${h} س ${rem} د` : `${h} س`;
+    }
+
+    function formatMins(secs) {
+      return formatDurationFromMins(Math.floor((secs || 0) / 60));
     }
 
     function getSpendableCoins() {
@@ -1463,14 +1425,6 @@
       el.textContent = msg;
       wrap.appendChild(el);
       setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 220); }, 2800);
-    }
-
-    function formatMins(secs) {
-      const totalMins = Math.floor((secs || 0) / 60);
-      if (totalMins < 60) return `${totalMins} د`;
-      const h = Math.floor(totalMins / 60);
-      const m = totalMins % 60;
-      return m ? `${h} س ${m} د` : `${h} س`;
     }
 
     function escapeHtml(str) {
@@ -1580,14 +1534,16 @@
       const dateStr = new Intl.DateTimeFormat('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
       document.getElementById('todayDateText').textContent = dateStr;
 
-      const totalFocusHrs = getDayFocusHours(day);
+      // Exact, grounded real focus metrics (no artificial 1-hour jumps!)
+      const fb = getDayRealFocusBreakdown(day);
       const goalHrs = Number(state.profile?.goalHours || 4);
-      const pct = Math.min(100, Math.round((totalFocusHrs / Math.max(0.5, goalHrs)) * 100));
+      const goalMins = Math.max(30, goalHrs * 60);
+      const pct = Math.min(100, Math.round((fb.totalMins / goalMins) * 100));
 
-      document.getElementById('kpiFocusHours').textContent = `${totalFocusHrs.toFixed(1)} س`;
-      document.getElementById('kpiFocusSessions').textContent = `${day.pomoSessions || 0} جلسات (${Math.round(day.pomoMins || 0)} دقيقة)`;
+      document.getElementById('kpiFocusHours').textContent = formatDurationFromMins(fb.totalMins);
+      document.getElementById('kpiFocusSessions').textContent = `${fb.pomoMins} د برومودورو (${day.pomoSessions || 0} جلسات) • ${fb.manualSlotHrs} س جدول`;
       document.getElementById('kpiGoalPct').textContent = `${pct}%`;
-      document.getElementById('kpiGoalHint').textContent = `الهدف اليومي: ${goalHrs} ساعات`;
+      document.getElementById('kpiGoalHint').textContent = `الهدف اليومي: ${goalHrs} ساعات (${formatDurationFromMins(fb.totalMins)} منجزة)`;
 
       const totalTasks = day.t.length;
       let doneTasks = 0;
@@ -1663,7 +1619,7 @@
           <div class="slot-row">
             <span class="slot-lbl">${lbl}</span>
             <input class="slot-inp" data-slot-text="${idx}" value="${escapeHtml(slot.a)}" placeholder="نشاط الساعة..." />
-            <button class="slot-btn ${slot.f ? 'active' : ''}" data-slot-focus="${idx}" title="ساعة تركيز">
+            <button class="slot-btn ${slot.f ? 'active' : ''}" data-slot-focus="${idx}" title="احتساب هذه الساعة كساعة تركيز">
               <svg class="svg-ico sm" style="width:13px;height:13px;" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
             </button>
           </div>
@@ -1683,7 +1639,7 @@
       });
     }
 
-    /* ==================== COMPREHENSIVE STATS & REPORTS (DAY / WEEK / MONTH / YEAR + PDF) ==================== */
+    /* ==================== COMPREHENSIVE STATS & REPORTS ==================== */
     function getPeriodDateKeys(period, refKey) {
       const refDate = parseDateKey(refKey || getTodayKey());
       const keys = [];
@@ -1703,24 +1659,23 @@
 
     function buildReportData(period, refKey) {
       const keys = getPeriodDateKeys(period, refKey);
-      let totalHours = 0, totalSessions = 0, totalTasks = 0, doneTasks = 0;
+      let totalMins = 0, totalPomoMins = 0, totalSessions = 0, totalTasks = 0, doneTasks = 0;
       let totalPlannedMins = 0, totalActualSecs = 0;
       let minGoalSetDays = 0, minGoalDoneDays = 0;
       let focusedSlotCount = 0, loggedSlotCount = 0;
 
-      const activityMap = {}; // activity text -> { count, focused }
-      const daySlotsDetail = []; // for single day
+      const activityMap = {};
+      const daySlotsDetail = [];
       const tasksRecords = [];
       const reflections = [];
       const chartBuckets = [];
 
       if (period === 'year') {
-        // Group by 12 months
         const monthMap = {};
         keys.forEach(k => {
           const ym = k.slice(0, 7);
           if (!monthMap[ym]) monthMap[ym] = { ym, hrs: 0 };
-          monthMap[ym].hrs += getDayFocusHours(state.days?.[k]);
+          monthMap[ym].hrs += getDayRealFocusBreakdown(state.days?.[k]).totalHours;
         });
         Object.values(monthMap).forEach(m => {
           const dt = parseDateKey(`${m.ym}-01`);
@@ -1740,17 +1695,18 @@
           const lbl = period === 'week'
             ? new Intl.DateTimeFormat('ar-EG', { weekday: 'short' }).format(dt)
             : `${dt.getDate()}/${dt.getMonth() + 1}`;
-          chartBuckets.push({ lbl, hrs: getDayFocusHours(state.days?.[k]) });
+          chartBuckets.push({ lbl, hrs: getDayRealFocusBreakdown(state.days?.[k]).totalHours });
         });
       }
 
       keys.forEach(k => {
         const d = state.days?.[k];
         if (!d) return;
-        totalHours += getDayFocusHours(d);
+        const fb = getDayRealFocusBreakdown(d);
+        totalMins += fb.totalMins;
+        totalPomoMins += fb.pomoMins;
         totalSessions += Number(d.pomoSessions || 0);
 
-        // Tasks
         const tArr = Array.isArray(d.t) ? d.t : [];
         tArr.forEach((txt, idx) => {
           totalTasks++;
@@ -1764,7 +1720,6 @@
           tasksRecords.push({ dateKey: k, text: txt, done: isDone, plannedMins: planned, actualSecs });
         });
 
-        // 14-Hour Slots
         SLOT_LABELS.forEach((lbl, idx) => {
           const sl = d.s?.[idx];
           if (!sl) return;
@@ -1782,7 +1737,6 @@
           }
         });
 
-        // Min goal & Reflections
         if ((d.min || '').trim() || d.minOk) {
           minGoalSetDays++;
           if (d.minOk) minGoalDoneDays++;
@@ -1797,15 +1751,14 @@
 
       const topActivities = Object.values(activityMap).sort((a, b) => b.hours - a.hours);
 
-      // Streak calculation
       let streak = 0;
       for (let offset = 0; offset >= -365; offset--) {
         const k = getTodayKey(offset);
         const d = state.days?.[k];
         if (!d) break;
-        const hasFocus = (d.pomoMins || 0) > 0 || Object.values(d.s || {}).some(x => x && x.f);
+        const fb = getDayRealFocusBreakdown(d);
         const hasDone = (d.t || []).some((_, idx) => d[`d${idx}`]);
-        if (hasFocus || hasDone) streak++;
+        if (fb.totalMins > 0 || hasDone) streak++;
         else if (offset < 0) break;
       }
 
@@ -1814,14 +1767,10 @@
 
       return {
         period, periodTitle: periodLabels[period], rangeText, keys,
-        totalHours, totalSessions, totalTasks, doneTasks,
-        totalPlannedMins, totalActualSecs,
-        minGoalSetDays, minGoalDoneDays,
-        focusedSlotCount, loggedSlotCount,
-        daySlotsDetail, topActivities,
-        tasksRecords: tasksRecords.reverse(),
-        reflections: reflections.reverse(),
-        chartBuckets, streak
+        totalMins, totalPomoMins, totalHours: totalMins / 60, totalSessions, totalTasks, doneTasks,
+        totalPlannedMins, totalActualSecs, minGoalSetDays, minGoalDoneDays,
+        focusedSlotCount, loggedSlotCount, daySlotsDetail, topActivities,
+        tasksRecords: tasksRecords.reverse(), reflections: reflections.reverse(), chartBuckets, streak
       };
     }
 
@@ -1830,8 +1779,8 @@
       if (refInp && !refInp.value) refInp.value = reportRefDateStr || getTodayKey();
       const rep = buildReportData(reportPeriod, reportRefDateStr || getTodayKey());
 
-      document.getElementById('statPeriodHours').textContent = `${rep.totalHours.toFixed(1)} س`;
-      document.getElementById('statPeriodSessions').textContent = `${rep.totalSessions} جلسة برومودورو • ${rep.focusedSlotCount} ساعة مركزة في الجدول`;
+      document.getElementById('statPeriodHours').textContent = formatDurationFromMins(rep.totalMins);
+      document.getElementById('statPeriodSessions').textContent = `${rep.totalPomoMins} د برومودورو (${rep.totalSessions} جلسات) • ${rep.focusedSlotCount} س جدول`;
       document.getElementById('statPeriodTasks').textContent = `${rep.doneTasks} / ${rep.totalTasks}`;
       document.getElementById('statPeriodActualVsPlanned').textContent = `الفعلي: ${formatMins(rep.totalActualSecs)} / المخطط: ${rep.totalPlannedMins} د`;
 
@@ -1848,13 +1797,12 @@
       const maxH = Math.max(1, ...rep.chartBuckets.map(x => x.hrs));
       document.getElementById('reportChart').innerHTML = rep.chartBuckets.map(x => `
         <div class="bar-col">
-          <div class="bar-val">${rep.period === 'day' ? (x.hrs ? 'تركيز' : '') : x.hrs.toFixed(1)}</div>
+          <div class="bar-val">${rep.period === 'day' ? (x.hrs ? 'تركيز' : '') : (x.hrs > 0 ? x.hrs.toFixed(1) : '0')}</div>
           <div class="bar-track"><div class="bar-fill" style="height:${Math.round((x.hrs / maxH) * 100)}%;"></div></div>
           <div class="bar-day">${x.lbl}</div>
         </div>
       `).join('');
 
-      // 14-Hour Schedule Breakdown
       const slotsList = document.getElementById('reportSlotsList');
       document.getElementById('reportSlotsSub').textContent = `إجمالي الساعات المسجلة: ${rep.loggedSlotCount} ساعة (${rep.focusedSlotCount} منها تركيز)`;
       if (rep.period === 'day') {
@@ -1877,7 +1825,6 @@
           : `<div class="card-sub" style="padding:14px;text-align:center;">لم تُسجل أنشطة في جدول الساعات خلال هذه الفترة.</div>`;
       }
 
-      // Tasks Breakdown
       const tasksList = document.getElementById('reportTasksList');
       tasksList.innerHTML = rep.tasksRecords.length
         ? rep.tasksRecords.slice(0, 40).map(t => `
@@ -1891,7 +1838,6 @@
           `).join('')
         : `<div class="card-sub" style="padding:14px;text-align:center;">لا توجد مهام مسجلة في هذه الفترة.</div>`;
 
-      // Reflections & Minimum Goal Breakdown
       const refList = document.getElementById('reportReflectionsList');
       refList.innerHTML = rep.reflections.length
         ? rep.reflections.slice(0, 30).map(r => `
@@ -1909,7 +1855,6 @@
         : `<div class="card-sub" style="padding:14px;text-align:center;">لا توجد مراجعات يومية مسجلة في هذه الفترة.</div>`;
     }
 
-    // Export Clean Arabic RTL PDF Report via Native Print-to-PDF
     function exportReportToPDF() {
       const rep = buildReportData(reportPeriod, reportRefDateStr || getTodayKey());
       const minPct = rep.minGoalSetDays > 0 ? Math.round((rep.minGoalDoneDays / rep.minGoalSetDays) * 100) : 0;
@@ -1959,14 +1904,14 @@
         .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 22px; }
         .kpi { border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; background: #f8fafc; }
         .kpi-l { font-size: 11.5px; color: #475569; }
-        .kpi-v { font-size: 20px; font-weight: 800; color: #0d9488; margin-top: 4px; }
+        .kpi-v { font-size: 19px; font-weight: 800; color: #0d9488; margin-top: 4px; }
         h2 { font-size: 16px; color: #0f172a; border-right: 4px solid #0d9488; padding-right: 10px; margin: 22px 0 10px; }
         table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 16px; }
         th, td { border: 1px solid #e2e8f0; padding: 7px 10px; text-align: right; }
         th { background: #f1f5f9; font-weight: 700; }
         .ref-box { border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; font-size: 12.5px; page-break-inside: avoid; }
         .ref-date { font-weight: 700; color: #0d9488; margin-bottom: 4px; }
-        @media print { body { padding: 12px; } .no-print { display: none; } }
+        @media print { body { padding: 12px; } }
       </style></head><body>
         <div class="hdr">
           <div>
@@ -1977,10 +1922,10 @@
         </div>
 
         <div class="kpis">
-          <div class="kpi"><div class="kpi-l">ساعات التركيز</div><div class="kpi-v">${rep.totalHours.toFixed(1)} س</div><div class="kpi-l">${rep.totalSessions} جلسة برومودورو</div></div>
+          <div class="kpi"><div class="kpi-l">التركيز الفعلي</div><div class="kpi-v">${formatDurationFromMins(rep.totalMins)}</div><div class="kpi-l">${rep.totalPomoMins} د برومودورو • ${rep.focusedSlotCount} س جدول</div></div>
           <div class="kpi"><div class="kpi-l">المهام المنجزة</div><div class="kpi-v">${rep.doneTasks} / ${rep.totalTasks} (${taskPct}%)</div><div class="kpi-l">الفعلي: ${formatMins(rep.totalActualSecs)}</div></div>
           <div class="kpi"><div class="kpi-l">الحد الأدنى اليومي</div><div class="kpi-v">${minPct}%</div><div class="kpi-l">${rep.minGoalDoneDays} من ${rep.minGoalSetDays} أيام</div></div>
-          <div class="kpi"><div class="kpi-l">ساعات الجدول اليومي</div><div class="kpi-v">${rep.loggedSlotCount} س</div><div class="kpi-l">${rep.focusedSlotCount} س تركيز فعلي</div></div>
+          <div class="kpi"><div class="kpi-l">ساعات الجدول المسجلة</div><div class="kpi-v">${rep.loggedSlotCount} س</div><div class="kpi-l">${rep.focusedSlotCount} س تركيز يدوي</div></div>
         </div>
 
         <h2>1. تحليل جدول الساعات اليومية (أين ذهب وقتك؟)</h2>
@@ -2017,7 +1962,7 @@
     };
     document.getElementById('exportPdfBtn').onclick = exportReportToPDF;
 
-    /* ==================== SOLO TASK ACTIONS (ANTI-EXPLOIT + SCHEDULE BY DATE) ==================== */
+    /* ==================== SOLO TASK ACTIONS ==================== */
     function awardCoins(amount, reason) {
       if (!state.city) state.city = { coins: 0, totalEarned: 0 };
       state.city.totalEarned = Number(state.city.totalEarned || 0) + amount;
@@ -2123,7 +2068,7 @@
       };
     });
 
-    /* ==================== GROUPS SYSTEM ==================== */
+    /* ==================== GROUPS SYSTEM & LIVE CHAT ==================== */
     function renderGroupUI() {
       const joinCard = document.getElementById('groupJoinCard');
       const activeArea = document.getElementById('activeGroupArea');
@@ -2196,6 +2141,32 @@
         gList.querySelectorAll('[data-grp-del]').forEach(b => b.onclick = () => deleteGroupTask(b.dataset.grpDel));
       }
 
+      // Render Live Group Chat
+      const chatBox = document.getElementById('groupChatMessages');
+      const msgs = Array.isArray(g.messages) ? g.messages.slice(-80) : [];
+      if (!msgs.length) {
+        chatBox.innerHTML = `<div style="margin:auto;text-align:center;color:var(--text-muted);font-size:12.5px;">لا توجد رسائل بعد. ابدأ الحديث مع زملائك في المجموعة!</div>`;
+      } else {
+        chatBox.innerHTML = msgs.map(m => {
+          const isMe = m.uid === uid;
+          const av = AVATARS[m.avatar] ? AVATARS[m.avatar].svg : AVATARS.av_med.svg;
+          return `
+            <div class="chat-msg ${isMe ? 'me' : 'other'}">
+              <div class="avatar-circle" style="width:26px;height:26px;">${av}</div>
+              <div class="chat-bubble">
+                <div class="chat-sender">
+                  <span>${escapeHtml(m.name || 'عضو')}</span>
+                  <span class="chat-time">${escapeHtml(m.time || '')}</span>
+                </div>
+                <div>${escapeHtml(m.text)}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }
+
+      // Members
       const membersEl = document.getElementById('groupMembersGrid');
       membersEl.innerHTML = Object.entries(g.members || {}).map(([mUid, m]) => {
         const av = AVATARS[m.avatar] ? AVATARS[m.avatar].svg : AVATARS.av_med.svg;
@@ -2212,6 +2183,7 @@
         `;
       }).join('');
 
+      // Feed
       const feedEl = document.getElementById('groupFeedList');
       const feed = Array.isArray(g.feed) ? [...g.feed].reverse().slice(0, 15) : [];
       feedEl.innerHTML = feed.length
@@ -2231,13 +2203,14 @@
     }
 
     document.getElementById('createGroupBtn').onclick = async () => {
-      if (!currentUser) return showToast('سجّل الدخول أولاً لإنشاء مجموعة', 'warn');
+      if (!currentUser) return showToast('سجّل الدخول بحسابك أولاً لإنشاء مجموعة', 'warn');
       const name = document.getElementById('newGroupName').value.trim() || 'مجموعة مذاكرة';
       const code = `NBD-${Math.floor(1000 + Math.random() * 9000)}`;
       const uid = currentUser.uid;
       await setDoc(doc(db, 'groups', code), {
         name, ownerId: uid, memberIds: [uid],
         members: { [uid]: { name: state.profile.name, avatar: state.profile.avatar, tasks: [] } },
+        messages: [],
         feed: [{ msg: `${state.profile.name} أنشأ المجموعة`, time: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) }],
         createdAt: Date.now()
       });
@@ -2248,7 +2221,7 @@
     };
 
     document.getElementById('joinGroupBtn').onclick = async () => {
-      if (!currentUser) return showToast('سجّل الدخول أولاً للانضمام لمجموعة', 'warn');
+      if (!currentUser) return showToast('سجّل الدخول بحسابك أولاً للانضمام لمجموعة', 'warn');
       const code = document.getElementById('joinGroupCode').value.trim().toUpperCase();
       if (!code) return;
       const ref = doc(db, 'groups', code);
@@ -2266,6 +2239,29 @@
       scheduleCloudSave();
       subscribeToGroup(code);
       showToast('تم الانضمام للمجموعة بنجاح', 'success');
+    };
+
+    document.getElementById('groupChatForm').onsubmit = async (e) => {
+      e.preventDefault();
+      if (!currentUser || !activeGroupCode) return;
+      const inp = document.getElementById('groupChatInput');
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = '';
+      const msgObj = {
+        id: `m_${Date.now()}`,
+        uid: currentUser.uid,
+        name: state.profile?.name || 'عضو',
+        avatar: state.profile?.avatar || 'av_med',
+        text,
+        ts: Date.now(),
+        time: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
+      };
+      try {
+        await updateDoc(doc(db, 'groups', activeGroupCode), { messages: arrayUnion(msgObj) });
+      } catch (err) {
+        showToast('تعذر إرسال الرسالة', 'warn');
+      }
     };
 
     document.getElementById('leaveGroupBtn').onclick = () => {
@@ -2406,8 +2402,8 @@
       } else {
         titleEl.textContent = 'جلسة تركيز حرة';
         scopeEl.textContent = 'تركيز حر';
-        const todayMins = Math.round((ensureDay().pomoMins || 0) + pomo.unsavedDailySecs / 60);
-        timeEl.textContent = `تركيزك اليوم: ${todayMins} د`;
+        const todaySecs = (ensureDay().pomoSecs || 0) + pomo.unsavedDailySecs;
+        timeEl.textContent = `تركيزك اليوم: ${formatMins(todaySecs)}`;
         finishBtn.style.display = 'none';
       }
     }
@@ -2462,14 +2458,15 @@
       pomo.unsavedTaskSecs = 0;
       pomo.unsavedDailySecs = 0;
 
+      // Log exact real Pomodoro seconds (NEVER artificially marking a 1-hour slot as true!)
       if (dailySecs > 0) {
         const day = ensureDay();
-        day.pomoMins = Number(((day.pomoMins || 0) + dailySecs / 60).toFixed(2));
+        day.pomoSecs = Number(day.pomoSecs || 0) + dailySecs;
+        day.pomoMins = Number((day.pomoSecs / 60).toFixed(2));
         const hr = new Date().getHours();
         const slotIdx = hr - 8;
-        if (slotIdx >= 0 && slotIdx < 14 && day.s[slotIdx]) {
-          day.s[slotIdx].f = true;
-          if (!day.s[slotIdx].a && pomo.activeTask?.title) day.s[slotIdx].a = pomo.activeTask.title;
+        if (slotIdx >= 0 && slotIdx < 14 && day.s[slotIdx] && !day.s[slotIdx].a && pomo.activeTask?.title) {
+          day.s[slotIdx].a = pomo.activeTask.title;
         }
       }
 
@@ -2497,7 +2494,7 @@
       renderGroupUI();
       scheduleCloudSave();
       updatePomoHeader();
-      if (!silent) showToast('تم حفظ وقت التركيز الفعلي بنجاح', 'success');
+      if (!silent) showToast('تم حفظ وقت التركيز الفعلي بدقة', 'success');
     }
 
     function startPomo() {
@@ -2726,10 +2723,102 @@
       showToast('تم حفظ بيانات الملف الشخصي', 'success');
     };
 
-    /* ==================== AUTH & STRICT PER-USER ISOLATION ==================== */
-    document.getElementById('googleSignInBtn').onclick = async () => {
-      try { await signInWithPopup(auth, provider); } catch { showToast('تعذر تسجيل الدخول', 'warn'); }
+    /* ==================== EMAIL / PASSWORD AUTHENTICATION ==================== */
+    const authErrBox = document.getElementById('authErrorBox');
+    const loginForm = document.getElementById('loginForm');
+    const signupForm = document.getElementById('signupForm');
+    const authTabLogin = document.getElementById('authTabLogin');
+    const authTabSignup = document.getElementById('authTabSignup');
+
+    function showAuthError(msg) {
+      if (!msg) { authErrBox.classList.remove('visible'); authErrBox.textContent = ''; return; }
+      authErrBox.textContent = msg;
+      authErrBox.classList.add('visible');
+    }
+
+    function mapAuthError(code) {
+      const map = {
+        'auth/invalid-credential': 'البريد الإلكتروني أو كلمة المرور غير صحيحة.',
+        'auth/wrong-password': 'كلمة المرور غير صحيحة.',
+        'auth/user-not-found': 'لا يوجد حساب مسجل بهذا البريد الإلكتروني.',
+        'auth/email-already-in-use': 'هذا البريد الإلكتروني مسجل بالفعل. جرّب تسجيل الدخول.',
+        'auth/weak-password': 'كلمة المرور ضعيفة، يجب أن تكون 6 أحرف على الأقل.',
+        'auth/invalid-email': 'صيغة البريد الإلكتروني غير صحيحة.',
+        'auth/too-many-requests': 'محاولات كثيرة متتالية، حاول مجدداً بعد قليل.'
+      };
+      return map[code] || 'حدث خطأ أثناء المصادقة، تأكد من البيانات وحاول مرة أخرى.';
+    }
+
+    authTabLogin.onclick = () => {
+      showAuthError('');
+      authTabLogin.classList.add('active');
+      authTabSignup.classList.remove('active');
+      loginForm.style.display = 'flex';
+      signupForm.style.display = 'none';
     };
+    authTabSignup.onclick = () => {
+      showAuthError('');
+      authTabSignup.classList.add('active');
+      authTabLogin.classList.remove('active');
+      signupForm.style.display = 'flex';
+      loginForm.style.display = 'none';
+    };
+
+    loginForm.onsubmit = async (e) => {
+      e.preventDefault();
+      showAuthError('');
+      const email = document.getElementById('loginEmail').value.trim();
+      const pass = document.getElementById('loginPassword').value;
+      const btn = document.getElementById('loginSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'جاري الدخول...';
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        showToast('تم تسجيل الدخول بنجاح', 'success');
+      } catch (err) {
+        showAuthError(mapAuthError(err.code));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'تسجيل الدخول';
+      }
+    };
+
+    signupForm.onsubmit = async (e) => {
+      e.preventDefault();
+      showAuthError('');
+      const name = document.getElementById('signupName').value.trim() || 'طالب مجتهد';
+      const email = document.getElementById('signupEmail').value.trim();
+      const pass = document.getElementById('signupPassword').value;
+      const goalHours = Math.max(0.5, Math.min(16, Number(document.getElementById('signupGoalHours').value) || 4));
+      const avatar = state.profile?.avatar || 'av_med';
+      const btn = document.getElementById('signupSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'جاري إنشاء الحساب...';
+      pendingSignupProfile = { name, goalHours, avatar };
+      try {
+        await createUserWithEmailAndPassword(auth, email, pass);
+        showToast('تم إنشاء حسابك بنجاح', 'success');
+      } catch (err) {
+        pendingSignupProfile = null;
+        showAuthError(mapAuthError(err.code));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'إنشاء حساب جديد';
+      }
+    };
+
+    document.getElementById('resetPassBtn').onclick = async () => {
+      const email = document.getElementById('loginEmail').value.trim();
+      if (!email) return showAuthError('اكتب بريدك الإلكتروني أولاً لإرسال رابط إعادة تعيين كلمة المرور.');
+      showAuthError('');
+      try {
+        await sendPasswordResetEmail(auth, email);
+        showToast('تم إرسال رابط استعادة كلمة المرور لبريدك الإلكتروني', 'success');
+      } catch (err) {
+        showAuthError(mapAuthError(err.code));
+      }
+    };
+
     document.getElementById('signOutBtn').onclick = async () => {
       await flushUnsavedPomoTime(true);
       await signOut(auth);
@@ -2752,7 +2841,7 @@
       activeGroupData = null;
 
       if (!user) {
-        document.getElementById('authSignedOutBox').style.display = 'flex';
+        document.getElementById('authSignedOutBox').style.display = 'block';
         document.getElementById('authSignedInBox').style.display = 'none';
         try {
           const raw = localStorage.getItem(GUEST_KEY);
@@ -2767,7 +2856,7 @@
 
       document.getElementById('authSignedOutBox').style.display = 'none';
       document.getElementById('authSignedInBox').style.display = 'flex';
-      document.getElementById('accountEmailLabel').textContent = user.email || user.displayName || 'حسابك';
+      document.getElementById('accountEmailLabel').textContent = user.email || 'حسابك';
 
       try {
         const cached = localStorage.getItem(`nabd_user_${user.uid}_v1`);
@@ -2793,7 +2882,12 @@
             localStorage.removeItem(GUEST_POMO_KEY);
           }
         } catch {}
-        state.profile.name = user.displayName || state.profile.name;
+        if (pendingSignupProfile) {
+          state.profile.name = pendingSignupProfile.name;
+          state.profile.goalHours = pendingSignupProfile.goalHours;
+          state.profile.avatar = pendingSignupProfile.avatar;
+          pendingSignupProfile = null;
+        }
         await setDoc(uRef, state, { merge: true });
       }
 
