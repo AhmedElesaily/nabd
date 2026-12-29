@@ -162,6 +162,8 @@
     }
     .input:focus, .select:focus, .textarea:focus { border-color: var(--primary); }
     .textarea { resize: vertical; min-height: 76px; }
+    input[type="date"] { color-scheme: dark; }
+    body.light input[type="date"] { color-scheme: light; }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 7px;
@@ -176,10 +178,27 @@
     .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 9px; }
 
     /* Task Adder & List */
-    .task-add-row { display: grid; grid-template-columns: 1fr 112px auto; gap: 8px; margin-bottom: 14px; }
+    .task-add-row { display: grid; grid-template-columns: 1fr 86px 136px auto; gap: 8px; margin-bottom: 12px; }
+    .group-task-add-row { display: grid; grid-template-columns: 1fr 96px auto; gap: 8px; margin-bottom: 14px; }
     .mins-input-wrap { position: relative; display: flex; align-items: center; }
-    .mins-input-wrap input { padding-left: 34px; text-align: center; font-variant-numeric: tabular-nums; }
-    .mins-unit { position: absolute; left: 10px; font-size: 11.5px; color: var(--text-muted); pointer-events: none; }
+    .mins-input-wrap input { padding-left: 28px; padding-right: 8px; text-align: center; font-variant-numeric: tabular-nums; }
+    .mins-unit { position: absolute; left: 9px; font-size: 11.5px; color: var(--text-muted); pointer-events: none; }
+    .date-input-compact { padding: 9px 8px; font-size: 12px; font-variant-numeric: tabular-nums; }
+
+    .upcoming-bar {
+      display: none; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 12px; margin-bottom: 12px; border-radius: 10px;
+      background: var(--primary-soft); border: 1px solid rgba(20,184,166,0.24);
+      font-size: 12px; color: var(--text-soft);
+    }
+    .upcoming-bar.visible { display: flex; }
+    .upcoming-list {
+      display: none; flex-direction: column; gap: 6px; margin-bottom: 12px;
+      padding: 10px; border-radius: 11px; background: var(--bg-elev); border: 1px solid var(--border);
+    }
+    .upcoming-list.open { display: flex; }
+    .upcoming-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; padding: 5px 4px; border-bottom: 1px solid var(--border); }
+    .upcoming-item:last-child { border-bottom: none; }
 
     .task-list { display: flex; flex-direction: column; gap: 9px; }
     .task-item {
@@ -240,13 +259,36 @@
     }
     .reflect-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 
-    /* Stats Charts */
-    .chart-bars { display: flex; align-items: flex-end; gap: 10px; height: 170px; padding-top: 18px; }
-    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
-    .bar-val { font-size: 11px; font-weight: 700; color: var(--text-soft); font-variant-numeric: tabular-nums; }
-    .bar-track { width: 100%; max-width: 38px; height: 115px; background: var(--bg-elev); border-radius: 10px; display: flex; align-items: flex-end; overflow: hidden; border: 1px solid var(--border); }
-    .bar-fill { width: 100%; background: linear-gradient(180deg, var(--primary), #0ea5e9); border-radius: 8px 8px 0 0; transition: height .35s ease; }
-    .bar-day { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+    /* Stats & Reports Controls */
+    .report-toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px;
+    }
+    .period-pills { display: inline-flex; align-items: center; gap: 6px; background: var(--bg-elev); padding: 4px; border-radius: 12px; border: 1px solid var(--border); }
+    .period-btn { padding: 7px 14px; border-radius: 9px; font-size: 13px; font-weight: 700; color: var(--text-soft); transition: all .15s; }
+    .period-btn:hover { color: var(--text); }
+    .period-btn.active { background: var(--primary-soft); color: var(--primary); }
+    .report-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .chart-bars { display: flex; align-items: flex-end; gap: 8px; height: 175px; padding-top: 18px; overflow-x: auto; }
+    .bar-col { flex: 1; min-width: 30px; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+    .bar-val { font-size: 10.5px; font-weight: 700; color: var(--text-soft); font-variant-numeric: tabular-nums; }
+    .bar-track { width: 100%; max-width: 36px; height: 118px; background: var(--bg-elev); border-radius: 9px; display: flex; align-items: flex-end; overflow: hidden; border: 1px solid var(--border); }
+    .bar-fill { width: 100%; background: linear-gradient(180deg, var(--primary), #0ea5e9); border-radius: 7px 7px 0 0; transition: height .35s ease; }
+    .bar-day { font-size: 10.5px; color: var(--text-muted); font-weight: 600; white-space: nowrap; }
+
+    .report-list { display: flex; flex-direction: column; gap: 8px; max-height: 310px; overflow-y: auto; }
+    .report-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 11px; background: var(--bg-elev); border: 1px solid var(--border); font-size: 13px;
+    }
+    .report-reflect-card {
+      padding: 12px; border-radius: 12px; background: var(--bg-elev); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 6px; font-size: 12.5px;
+    }
+    .report-reflect-head { display: flex; align-items: center; justify-content: space-between; font-weight: 700; color: var(--text); font-size: 13px; }
+    .report-kv { color: var(--text-soft); line-height: 1.5; }
+    .report-kv strong { color: var(--text); font-weight: 700; }
 
     /* Groups */
     .group-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -298,7 +340,6 @@
     }
     .pomo-overlay.open { display: flex; }
 
-    /* Minimized Pill */
     .pomo-overlay.minimized {
       width: auto; min-width: 240px; max-width: 330px; border-radius: 999px;
       padding: 8px 14px; flex-direction: row; align-items: center; gap: 10px;
@@ -317,11 +358,9 @@
       background: rgba(20, 184, 166, 0.14);
     }
 
-    /* Fullscreen Focus Studio — 3-Zone Spatial Layout */
     .pomo-overlay.fullscreen {
       inset: 0; width: 100vw; max-width: 100vw; height: 100dvh; border-radius: 0; border: none;
-      display: grid; grid-template-rows: auto 1fr auto;
-      padding: 0;
+      display: grid; grid-template-rows: auto 1fr auto; padding: 0;
     }
     .pomo-overlay.fullscreen.scene-night {
       background: radial-gradient(circle at 50% 35%, rgba(20, 184, 166, 0.14), transparent 52%),
@@ -344,7 +383,6 @@
                   linear-gradient(160deg, #110d1f 0%, #1a1630 55%, #0e0c1b 100%);
     }
 
-    /* Zone 1: Top Header */
     .pomo-topbar {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       padding: 14px 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.07);
@@ -354,31 +392,18 @@
       background: linear-gradient(180deg, rgba(0,0,0,0.22), transparent);
     }
     .pomo-task-cluster { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .pomo-live-dot {
-      width: 9px; height: 9px; border-radius: 50%; background: #2dd4bf; flex-shrink: 0;
-      box-shadow: 0 0 10px rgba(45, 212, 191, 0.8);
-    }
+    .pomo-live-dot { width: 9px; height: 9px; border-radius: 50%; background: #2dd4bf; flex-shrink: 0; box-shadow: 0 0 10px rgba(45, 212, 191, 0.8); }
     .pomo-live-dot.paused { background: #64748b; box-shadow: none; }
     .pomo-task-info { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-    .pomo-task-name {
-      font-size: 13.5px; font-weight: 700; color: #f8fafc;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px;
-    }
+    .pomo-task-name { font-size: 13.5px; font-weight: 700; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px; }
     .pomo-overlay.fullscreen .pomo-task-name { font-size: 16px; max-width: 44vw; }
-    .pomo-task-time-sub {
-      font-size: 11.5px; color: #94a3b8; display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums;
-    }
-    .pomo-scope-tag {
-      padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
-      background: rgba(20, 184, 166, 0.16); color: #2dd4bf;
-    }
+    .pomo-task-time-sub { font-size: 11.5px; color: #94a3b8; display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+    .pomo-scope-tag { padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700; background: rgba(20, 184, 166, 0.16); color: #2dd4bf; }
 
     .pomo-top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .pomo-scene-pills { display: none; align-items: center; gap: 5px; background: rgba(255,255,255,0.05); padding: 4px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.08); }
     .pomo-overlay.fullscreen .pomo-scene-pills { display: flex; }
-    .pomo-scene-btn {
-      padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #94a3b8; transition: all .18s;
-    }
+    .pomo-scene-btn { padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #94a3b8; transition: all .18s; }
     .pomo-scene-btn:hover { color: #f1f5f9; }
     .pomo-scene-btn.active { background: rgba(20, 184, 166, 0.22); color: #5eead4; }
 
@@ -390,33 +415,20 @@
     .pomo-ico-btn:hover { background: rgba(255, 255, 255, 0.13); color: #ffffff; }
     .pomo-ico-btn.close:hover { background: rgba(239, 68, 68, 0.22); border-color: rgba(239, 68, 68, 0.4); color: #fca5a5; }
 
-    /* Zone 2: Center Focus Stage */
-    .pomo-studio-body {
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 18px 18px 12px; gap: 16px; position: relative;
-    }
+    .pomo-studio-body { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 18px 18px 12px; gap: 16px; position: relative; }
     .pomo-overlay.fullscreen .pomo-studio-body { gap: 28px; padding: 12px 24px; }
 
     .pomo-ring-box { position: relative; width: 196px; height: 196px; display: grid; place-items: center; }
     .pomo-overlay.fullscreen .pomo-ring-box { width: 292px; height: 292px; }
-
     .pomo-ring-svg { width: 100%; height: 100%; transform: rotate(-90deg); filter: drop-shadow(0 0 18px rgba(20, 184, 166, 0.25)); }
     .pomo-ring-bg { fill: none; stroke: rgba(255, 255, 255, 0.08); stroke-width: 7; }
     .pomo-ring-fg { fill: none; stroke: #14b8a6; stroke-width: 7; stroke-linecap: round; transition: stroke-dashoffset .6s linear, stroke .3s; }
     .pomo-ring-fg.break-mode { stroke: #38bdf8; }
 
-    .pomo-ring-center {
-      position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center;
-    }
-    .pomo-mode-badge {
-      font-size: 11.5px; font-weight: 700; color: #5eead4; letter-spacing: 0.2px;
-      padding: 3px 10px; border-radius: 999px; background: rgba(20, 184, 166, 0.12);
-    }
+    .pomo-ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; }
+    .pomo-mode-badge { font-size: 11.5px; font-weight: 700; color: #5eead4; padding: 3px 10px; border-radius: 999px; background: rgba(20, 184, 166, 0.12); }
     .pomo-mode-badge.break-mode { color: #7dd3fc; background: rgba(56, 189, 248, 0.14); }
-    .pomo-clock {
-      font-size: 42px; font-weight: 700; font-family: 'Inter', sans-serif;
-      font-variant-numeric: tabular-nums; letter-spacing: -1px; color: #ffffff; line-height: 1;
-    }
+    .pomo-clock { font-size: 42px; font-weight: 700; font-family: 'Inter', sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -1px; color: #ffffff; line-height: 1; }
     .pomo-overlay.fullscreen .pomo-clock { font-size: 68px; font-weight: 600; letter-spacing: -2px; }
 
     .pomo-dots { display: flex; align-items: center; gap: 7px; margin-top: 4px; }
@@ -424,40 +436,28 @@
     .pomo-dot.done { background: #14b8a6; width: 18px; }
     .pomo-dot.now { background: #5eead4; box-shadow: 0 0 8px rgba(94, 234, 212, 0.7); }
 
-    .pomo-breath-cue {
-      display: none; font-size: 12.5px; color: #7dd3fc; font-weight: 600;
-      padding: 5px 14px; border-radius: 999px; background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.22);
-    }
+    .pomo-breath-cue { display: none; font-size: 12.5px; color: #7dd3fc; font-weight: 600; padding: 5px 14px; border-radius: 999px; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.22); }
     .pomo-breath-cue.visible { display: inline-flex; align-items: center; gap: 6px; }
 
-    /* Center Action Controls — Refined Glass Buttons */
     .pomo-controls { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
     .pomo-btn-main {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 11px 26px; border-radius: 999px; font-size: 14px; font-weight: 800;
-      background: linear-gradient(135deg, #14b8a6, #0d9488); color: #042f2e;
-      box-shadow: 0 8px 24px rgba(20, 184, 166, 0.34); transition: all .18s;
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 26px; border-radius: 999px; font-size: 14px; font-weight: 800;
+      background: linear-gradient(135deg, #14b8a6, #0d9488); color: #042f2e; box-shadow: 0 8px 24px rgba(20, 184, 166, 0.34); transition: all .18s;
     }
     .pomo-overlay.fullscreen .pomo-btn-main { padding: 13px 34px; font-size: 15px; }
     .pomo-btn-main:hover { transform: translateY(-1px); filter: brightness(1.06); }
 
     .pomo-btn-glass {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
-      background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #e2e8f0; transition: all .16s;
+      display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.12); color: #e2e8f0; transition: all .16s;
     }
     .pomo-btn-glass:hover { background: rgba(255, 255, 255, 0.14); color: #ffffff; border-color: rgba(255,255,255,0.22); }
     .pomo-btn-finish {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700;
-      background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.36);
-      color: #6ee7b7; transition: all .16s;
+      display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.36); color: #6ee7b7; transition: all .16s;
     }
     .pomo-btn-finish:hover { background: rgba(16, 185, 129, 0.26); color: #ffffff; }
 
-    /* Zone 3: Bottom Floating Glass Dock */
     .pomo-dock-wrap { padding: 0 14px 14px; }
     .pomo-overlay.fullscreen .pomo-dock-wrap { padding: 0 28px 26px; display: flex; justify-content: center; }
 
@@ -481,7 +481,6 @@
     .pomo-chip:hover { color: #f8fafc; background: rgba(255,255,255,0.1); }
     .pomo-chip.active { background: rgba(20, 184, 166, 0.2); border-color: rgba(20, 184, 166, 0.45); color: #5eead4; }
 
-    /* Custom Dark Ambient Audio Control — Zero white select, Zero blue slider */
     .pomo-audio-group { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
     .pomo-select-wrap { position: relative; flex: 1; min-width: 135px; }
     .pomo-dark-select {
@@ -503,12 +502,8 @@
       -webkit-appearance: none; appearance: none; width: 14px; height: 14px; border-radius: 50%;
       background: #2dd4bf; border: 2px solid #042f2e; box-shadow: 0 0 8px rgba(45, 212, 191, 0.5); cursor: pointer;
     }
-    .pomo-vol-slider::-moz-range-thumb {
-      width: 14px; height: 14px; border-radius: 50%;
-      background: #2dd4bf; border: 2px solid #042f2e; cursor: pointer;
-    }
+    .pomo-vol-slider::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #2dd4bf; border: 2px solid #042f2e; cursor: pointer; }
 
-    /* Slide-out Distraction Scratchpad Drawer */
     .pomo-scratch-drawer {
       display: none; position: fixed; bottom: 94px; left: 28px; z-index: 70;
       width: 320px; max-width: calc(100vw - 32px);
@@ -528,8 +523,7 @@
     .toast {
       background: var(--surface); border: 1px solid var(--border-strong); color: var(--text);
       padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 700;
-      box-shadow: var(--shadow); display: inline-flex; align-items: center; gap: 8px;
-      animation: toastIn .22s ease;
+      box-shadow: var(--shadow); display: inline-flex; align-items: center; gap: 8px; animation: toastIn .22s ease;
     }
     .toast.success { border-color: rgba(16,185,129,0.45); color: var(--success); }
     .toast.warn { border-color: rgba(245,158,11,0.45); color: var(--amber); }
@@ -552,9 +546,12 @@
       .pomo-overlay.fullscreen .pomo-clock { font-size: 54px; }
       .pomo-overlay.fullscreen .pomo-dock-wrap { padding: 0 14px 18px; }
     }
-    @media (max-width: 480px) {
-      .task-add-row { grid-template-columns: 1fr 92px; }
-      .task-add-row .btn-primary { grid-column: 1 / -1; }
+    @media (max-width: 600px) {
+      .task-add-row { grid-template-columns: 1fr 86px; }
+      .task-add-row .date-input-compact { grid-column: 1 / 2; }
+      .task-add-row .btn-primary { grid-column: 2 / 3; }
+      .group-task-add-row { grid-template-columns: 1fr 88px; }
+      .group-task-add-row .btn-primary { grid-column: 1 / -1; }
       .date-pill { display: none; }
     }
   </style>
@@ -649,7 +646,7 @@
 
             <div class="kpi-card">
               <div class="kpi-top">
-                <span>المهام المنجزة</span>
+                <span>المهام المنجزة اليوم</span>
                 <svg class="svg-ico sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
               </div>
               <div class="kpi-val" id="kpiTasksDone">0 / 0</div>
@@ -676,7 +673,7 @@
           </div>
 
           <div class="two-col">
-            <!-- Personal Tasks -->
+            <!-- Personal Tasks (Strictly Today + Schedule for Future Dates) -->
             <div class="card">
               <div class="card-head">
                 <div>
@@ -684,7 +681,7 @@
                     <svg class="svg-ico" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
                     <span>مهامك الشخصية اليوم</span>
                   </div>
-                  <div class="card-sub">حدد الوقت المخطط لكل مهمة، وسيتتبع البرومودورو وقتك الفعلي بدقة</div>
+                  <div class="card-sub">تظهر مهام اليوم فقط — ويمكنك جدولة مهام لأيام قادمة باختيار التاريخ</div>
                 </div>
               </div>
 
@@ -694,11 +691,18 @@
                   <input class="input" id="soloTaskMins" type="number" min="5" max="600" step="5" value="45" placeholder="45" />
                   <span class="mins-unit">د</span>
                 </div>
+                <input class="input date-input-compact" id="soloTaskDate" type="date" title="تاريخ تنفيذ المهمة" />
                 <button class="btn btn-primary" type="submit">
                   <svg class="svg-ico sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                   <span>إضافة</span>
                 </button>
               </form>
+
+              <div class="upcoming-bar" id="upcomingBar">
+                <span id="upcomingSummaryText">لديك 0 مهام مجدولة لأيام قادمة</span>
+                <button type="button" class="btn btn-soft btn-sm" id="toggleUpcomingBtn">عرض المجدول</button>
+              </div>
+              <div class="upcoming-list" id="upcomingList"></div>
 
               <div class="task-list" id="soloTaskList"></div>
             </div>
@@ -736,7 +740,7 @@
             </div>
           </div>
 
-          <!-- 14-Hour Focus Log -->
+          <!-- 14-Hour Focus Log (Auto-resets every new calendar day) -->
           <div class="card">
             <div class="card-head">
               <div>
@@ -744,49 +748,110 @@
                   <svg class="svg-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
                   <span>جدول ساعات اليوم (14 ساعة)</span>
                 </div>
-                <div class="card-sub">تُسجل جلسات البرومودورو تلقائياً هنا وتظل محفوظة حتى لو حذفت المهمة</div>
+                <div class="card-sub">يتجدد تلقائياً فارغاً كل يوم جديد، وتُحفظ بيانات الأيام السابقة في الإحصائيات والتقارير</div>
               </div>
             </div>
             <div class="slots-grid" id="slotsGrid"></div>
           </div>
         </section>
 
-        <!-- TAB 2: STATS -->
+        <!-- TAB 2: STATS & REPORTS -->
         <section class="tab-pane" id="tab-stats">
-          <div class="kpi-grid">
-            <div class="kpi-card">
-              <div class="kpi-top"><span>إجمالي ساعات آخر 7 أيام</span></div>
-              <div class="kpi-val" id="statWeekHours">0.0 س</div>
-              <div class="kpi-hint">من سجل التركيز الدائم</div>
+          <!-- Period Toolbar & PDF Export -->
+          <div class="report-toolbar">
+            <div class="period-pills" id="reportPeriodPills">
+              <button class="period-btn" data-period="day">يوم</button>
+              <button class="period-btn active" data-period="week">أسبوع</button>
+              <button class="period-btn" data-period="month">شهر</button>
+              <button class="period-btn" data-period="year">سنة</button>
             </div>
-            <div class="kpi-card">
-              <div class="kpi-top"><span>جلسات البرومودورو (7 أيام)</span></div>
-              <div class="kpi-val" id="statWeekSessions">0</div>
-              <div class="kpi-hint">لا تتأثر بحذف المهام</div>
-            </div>
-            <div class="kpi-card">
-              <div class="kpi-top"><span>إجمالي النقاط المكتسبة</span></div>
-              <div class="kpi-val" id="statTotalEarned">0</div>
-              <div class="kpi-hint" id="statSpendableHint">المتاح للإنفاق: 0</div>
-            </div>
-            <div class="kpi-card">
-              <div class="kpi-top"><span>سلسلة الالتزام</span></div>
-              <div class="kpi-val" id="statStreak">0 يوم</div>
-              <div class="kpi-hint">أيام متتالية فيها تركيز أو إنجاز</div>
+            <div class="report-actions">
+              <input class="input date-input-compact" id="reportRefDate" type="date" style="width:146px;" title="تاريخ المرجع للتقرير" />
+              <button class="btn btn-primary" id="exportPdfBtn">
+                <svg class="svg-ico sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>حفظ التقرير PDF</span>
+              </button>
             </div>
           </div>
 
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-top"><span id="statHoursLabel">إجمالي ساعات التركيز</span></div>
+              <div class="kpi-val" id="statPeriodHours">0.0 س</div>
+              <div class="kpi-hint" id="statPeriodSessions">0 جلسات برومودورو</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top"><span>إنجاز المهام الشخصية</span></div>
+              <div class="kpi-val" id="statPeriodTasks">0 / 0</div>
+              <div class="kpi-hint" id="statPeriodActualVsPlanned">الفعلي: 0 د / المخطط: 0 د</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top"><span>الحد الأدنى اليومي</span></div>
+              <div class="kpi-val" id="statMinGoalRate">0%</div>
+              <div class="kpi-hint" id="statMinGoalCount">0 أيام منجزة</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top"><span>النقاط والسلسلة</span></div>
+              <div class="kpi-val" id="statTotalEarned">0</div>
+              <div class="kpi-hint" id="statSpendableHint">المتاح: 0 • السلسلة: 0 يوم</div>
+            </div>
+          </div>
+
+          <!-- Chart -->
           <div class="card">
             <div class="card-head">
               <div>
                 <div class="card-title">
                   <svg class="svg-ico" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-                  <span>ساعات التركيز خلال آخر 7 أيام</span>
+                  <span id="reportChartTitle">ساعات التركيز خلال الأسبوع</span>
                 </div>
-                <div class="card-sub">بيانات حقيقية محفوظة بشكل مستقل عن قائمة المهام</div>
+                <div class="card-sub" id="reportRangeSubtitle">بيانات حقيقية محفوظة بشكل مستقل عن قائمة المهام</div>
               </div>
             </div>
-            <div class="chart-bars" id="weeklyChart"></div>
+            <div class="chart-bars" id="reportChart"></div>
+          </div>
+
+          <!-- Detailed Breakdowns: 14-Hour Schedule + Personal Tasks -->
+          <div class="two-col">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">
+                    <svg class="svg-ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                    <span>تحليل جدول الساعات اليومية (أين ذهب وقتك؟)</span>
+                  </div>
+                  <div class="card-sub" id="reportSlotsSub">توزيع الساعات المسجلة في الفترة المختارة</div>
+                </div>
+              </div>
+              <div class="report-list" id="reportSlotsList"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">
+                    <svg class="svg-ico" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                    <span>سجل المهام الشخصية في الفترة</span>
+                  </div>
+                  <div class="card-sub">مقارنة الوقت الفعلي بالوقت المخطط لكل مهمة</div>
+                </div>
+              </div>
+              <div class="report-list" id="reportTasksList"></div>
+            </div>
+          </div>
+
+          <!-- Minimum Goal & Daily Reflections Log -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">
+                  <svg class="svg-ico" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                  <span>الحد الأدنى ومراجعات اليوم (الإنجازات والمشتتات)</span>
+                </div>
+                <div class="card-sub">تساعدك على اكتشاف أسباب ضياع الوقت وتطوير أدائك</div>
+              </div>
+            </div>
+            <div class="report-list" id="reportReflectionsList"></div>
           </div>
         </section>
 
@@ -832,7 +897,6 @@
             </div>
 
             <div class="two-col">
-              <!-- My Group Tasks -->
               <div class="card">
                 <div class="card-head">
                   <div>
@@ -840,7 +904,7 @@
                     <div class="card-sub">يمكنك التراجع عن علامة الإنجاز بحرية، والنقاط تُحسب مرة واحدة فقط</div>
                   </div>
                 </div>
-                <form class="task-add-row" id="groupTaskForm">
+                <form class="group-task-add-row" id="groupTaskForm">
                   <input class="input" id="groupTaskInput" placeholder="أضف مهمة للمجموعة..." required />
                   <div class="mins-input-wrap" title="الوقت المخطط بالدقائق">
                     <input class="input" id="groupTaskMins" type="number" min="5" max="600" step="5" value="45" />
@@ -851,7 +915,6 @@
                 <div class="task-list" id="groupTaskList"></div>
               </div>
 
-              <!-- Members & Live Feed -->
               <div style="display:flex; flex-direction:column; gap:16px;">
                 <div class="card">
                   <div class="card-head"><div class="card-title">الأعضاء</div></div>
@@ -946,11 +1009,8 @@
     </button>
   </nav>
 
-  <!-- ============================================================
-       POMODORO STUDIO OVERLAY (Floating + Fullscreen Focus Studio)
-       ============================================================ -->
+  <!-- POMODORO STUDIO OVERLAY -->
   <div class="pomo-overlay scene-forest" id="pomoOverlay">
-    <!-- Zone 1: Top Header -->
     <div class="pomo-topbar">
       <div class="pomo-task-cluster">
         <span class="pomo-live-dot paused" id="pomoLiveDot"></span>
@@ -985,7 +1045,6 @@
       </div>
     </div>
 
-    <!-- Zone 2: Center Focus Stage -->
     <div class="pomo-studio-body">
       <div class="pomo-ring-box">
         <svg class="pomo-ring-svg" viewBox="0 0 220 220">
@@ -1029,7 +1088,6 @@
       </div>
     </div>
 
-    <!-- Zone 3: Bottom Floating Glass Dock -->
     <div class="pomo-dock-wrap">
       <div class="pomo-dock">
         <div class="pomo-presets" id="pomoPresets">
@@ -1070,7 +1128,6 @@
       </div>
     </div>
 
-    <!-- Side Distraction Scratchpad Drawer -->
     <div class="pomo-scratch-drawer" id="pomoScratchDrawer">
       <div style="display:flex;align-items:center;justify-content:space-between;">
         <span style="font-size:13px;font-weight:700;color:#e2e8f0;">مفكرة تشتت سريعة</span>
@@ -1145,11 +1202,27 @@
     let activeGroupData = null;
     let saveTimer = null;
 
+    let reportPeriod = 'week'; // 'day' | 'week' | 'month' | 'year'
+    let reportRefDateStr = '';
+
+    function toDateKey(dateObj) {
+      return `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, '0')}-${String(dateObj.getDate()).padStart(2, '0')}`;
+    }
+    function parseDateKey(key) {
+      const [y, m, d] = key.split('-').map(Number);
+      return new Date(y, (m || 1) - 1, d || 1);
+    }
     function getTodayKey(offsetDays = 0) {
       const d = new Date();
       d.setDate(d.getDate() + offsetDays);
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      return toDateKey(d);
     }
+    function formatArabicDate(key) {
+      return new Intl.DateTimeFormat('ar-EG', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(parseDateKey(key));
+    }
+
+    let activeTodayKey = getTodayKey();
+    reportRefDateStr = activeTodayKey;
 
     function createEmptyDay() {
       const s = {};
@@ -1203,6 +1276,13 @@
       return d;
     }
 
+    function getDayFocusHours(d) {
+      if (!d) return 0;
+      const slotFocusHrs = Object.values(d.s || {}).filter(x => x && x.f).length;
+      const pomoHrs = (d.pomoMins || 0) / 60;
+      return Math.max(pomoHrs, slotFocusHrs);
+    }
+
     function getSpendableCoins() {
       const earned = Number(state.city?.totalEarned || 0);
       return Math.max(0, earned - Number(cityPointsSpent || 0));
@@ -1251,7 +1331,25 @@
       return String(str || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
 
-    /* ==================== RENDER FUNCTIONS ==================== */
+    /* ==================== AUTOMATIC MIDNIGHT DAY ROLLOVER ==================== */
+    setInterval(() => {
+      const nowKey = getTodayKey();
+      if (nowKey !== activeTodayKey) {
+        activeTodayKey = nowKey;
+        const dateInp = document.getElementById('soloTaskDate');
+        if (dateInp) dateInp.value = activeTodayKey;
+        if (reportPeriod === 'day') {
+          reportRefDateStr = activeTodayKey;
+          const refInp = document.getElementById('reportRefDate');
+          if (refInp) refInp.value = activeTodayKey;
+        }
+        renderToday();
+        renderStats();
+        showToast('بدأ يوم جديد — تم تجهيز جدول اليوم ومهامه بنجاح');
+      }
+    }, 60000);
+
+    /* ==================== RENDER TODAY & PROFILE ==================== */
     function renderTopAndProfile() {
       const spendable = getSpendableCoins();
       document.getElementById('topCoins').textContent = spendable;
@@ -1279,17 +1377,64 @@
       });
     }
 
+    function renderUpcomingScheduledTasks(todayKey) {
+      const upcoming = [];
+      Object.entries(state.days || {}).forEach(([dKey, dObj]) => {
+        if (dKey > todayKey && Array.isArray(dObj?.t) && dObj.t.length) {
+          dObj.t.forEach((txt, idx) => {
+            const meta = dObj.taskMeta?.[idx] || {};
+            upcoming.push({ dateKey: dKey, index: idx, text: txt, plannedMins: meta.plannedMins || 0 });
+          });
+        }
+      });
+      upcoming.sort((a, b) => a.dateKey.localeCompare(b.dateKey));
+
+      const bar = document.getElementById('upcomingBar');
+      const list = document.getElementById('upcomingList');
+      if (!upcoming.length) {
+        bar.classList.remove('visible');
+        list.classList.remove('open');
+        return;
+      }
+      bar.classList.add('visible');
+      document.getElementById('upcomingSummaryText').textContent = `لديك ${upcoming.length} مهمة مجدولة لأيام قادمة (ستظهر تلقائياً في يومها)`;
+      list.innerHTML = upcoming.map(u => `
+        <div class="upcoming-item">
+          <div>
+            <strong>${escapeHtml(u.text)}</strong>
+            <span style="color:var(--text-muted);margin-right:6px;">(${u.dateKey}${u.plannedMins ? ` • ${u.plannedMins} د` : ''})</span>
+          </div>
+          <button type="button" class="icon-btn" style="width:26px;height:26px;" data-del-future="${u.dateKey}|${u.index}" title="حذف المهمة المجدولة">
+            <svg class="svg-ico sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      `).join('');
+      list.querySelectorAll('[data-del-future]').forEach(btn => {
+        btn.onclick = () => {
+          const [dk, idxStr] = btn.dataset.delFuture.split('|');
+          deleteSoloTask(Number(idxStr), dk);
+        };
+      });
+    }
+
+    document.getElementById('toggleUpcomingBtn').onclick = () => {
+      const list = document.getElementById('upcomingList');
+      const isOpen = list.classList.toggle('open');
+      document.getElementById('toggleUpcomingBtn').textContent = isOpen ? 'إخفاء المجدول' : 'عرض المجدول';
+    };
+
     function renderToday() {
       const key = getTodayKey();
+      activeTodayKey = key;
       const day = ensureDay(key);
+
+      const dateInp = document.getElementById('soloTaskDate');
+      if (dateInp && !dateInp.value) dateInp.value = key;
 
       const dateStr = new Intl.DateTimeFormat('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
       document.getElementById('todayDateText').textContent = dateStr;
 
-      // Focus hours = permanent pomoMins + checked focus slots (never decreases when deleting tasks)
-      const slotFocusHrs = Object.values(day.s || {}).filter(x => x && x.f).length;
-      const pomoHrs = (day.pomoMins || 0) / 60;
-      const totalFocusHrs = Math.max(pomoHrs, slotFocusHrs);
+      const totalFocusHrs = getDayFocusHours(day);
       const goalHrs = Number(state.profile?.goalHours || 4);
       const pct = Math.min(100, Math.round((totalFocusHrs / Math.max(0.5, goalHrs)) * 100));
 
@@ -1303,10 +1448,11 @@
       for (let i = 0; i < totalTasks; i++) if (day[`d${i}`]) doneTasks++;
       document.getElementById('kpiTasksDone').textContent = `${doneTasks} / ${totalTasks}`;
 
-      // Render Solo Task List
+      renderUpcomingScheduledTasks(key);
+
       const listEl = document.getElementById('soloTaskList');
       if (!totalTasks) {
-        listEl.innerHTML = `<div style="text-align:center;padding:24px;color:var(--text-muted);font-size:13px;">لا توجد مهام لليوم بعد. أضف أول مهمة وحدد لها وقتاً مخططاً.</div>`;
+        listEl.innerHTML = `<div style="text-align:center;padding:24px;color:var(--text-muted);font-size:13px;">لا توجد مهام لليوم بعد. أضف أول مهمة وحدد وقتها وتاريخها.</div>`;
       } else {
         listEl.innerHTML = day.t.map((txt, i) => {
           const isDone = Boolean(day[`d${i}`]);
@@ -1357,7 +1503,6 @@
         listEl.querySelectorAll('[data-solo-del]').forEach(b => b.onclick = () => deleteSoloTask(Number(b.dataset.soloDel)));
       }
 
-      // Minimum Goal & Reflections
       const minChk = document.getElementById('minGoalCheck');
       minChk.classList.toggle('checked', Boolean(day.minOk));
       document.getElementById('minGoalInput').value = day.min || '';
@@ -1365,7 +1510,6 @@
       document.getElementById('refCause').value = day.cause || '';
       document.getElementById('refFix').value = day.fix || '';
 
-      // 14-Hour Slots
       const slotsEl = document.getElementById('slotsGrid');
       slotsEl.innerHTML = SLOT_LABELS.map((lbl, idx) => {
         const slot = day.s[idx] || { a: '', c: false, f: false };
@@ -1393,24 +1537,123 @@
       });
     }
 
-    function renderStats() {
-      const daysArr = [];
-      let weekHrs = 0, weekSessions = 0;
-      for (let offset = -6; offset <= 0; offset++) {
-        const k = getTodayKey(offset);
-        const d = state.days?.[k];
-        const slotHrs = d ? Object.values(d.s || {}).filter(x => x && x.f).length : 0;
-        const pHrs = d ? (d.pomoMins || 0) / 60 : 0;
-        const hrs = Math.max(pHrs, slotHrs);
-        weekHrs += hrs;
-        weekSessions += d ? (d.pomoSessions || 0) : 0;
-        const lbl = new Intl.DateTimeFormat('ar-EG', { weekday: 'short' }).format(new Date(Date.now() + offset * 86400000));
-        daysArr.push({ lbl, hrs });
+    /* ==================== COMPREHENSIVE STATS & REPORTS (DAY / WEEK / MONTH / YEAR + PDF) ==================== */
+    function getPeriodDateKeys(period, refKey) {
+      const refDate = parseDateKey(refKey || getTodayKey());
+      const keys = [];
+      let count = 7;
+      if (period === 'day') count = 1;
+      else if (period === 'week') count = 7;
+      else if (period === 'month') count = 30;
+      else if (period === 'year') count = 365;
+
+      for (let i = count - 1; i >= 0; i--) {
+        const d = new Date(refDate);
+        d.setDate(d.getDate() - i);
+        keys.push(toDateKey(d));
+      }
+      return keys;
+    }
+
+    function buildReportData(period, refKey) {
+      const keys = getPeriodDateKeys(period, refKey);
+      let totalHours = 0, totalSessions = 0, totalTasks = 0, doneTasks = 0;
+      let totalPlannedMins = 0, totalActualSecs = 0;
+      let minGoalSetDays = 0, minGoalDoneDays = 0;
+      let focusedSlotCount = 0, loggedSlotCount = 0;
+
+      const activityMap = {}; // activity text -> { count, focused }
+      const daySlotsDetail = []; // for single day
+      const tasksRecords = [];
+      const reflections = [];
+      const chartBuckets = [];
+
+      if (period === 'year') {
+        // Group by 12 months
+        const monthMap = {};
+        keys.forEach(k => {
+          const ym = k.slice(0, 7);
+          if (!monthMap[ym]) monthMap[ym] = { ym, hrs: 0 };
+          monthMap[ym].hrs += getDayFocusHours(state.days?.[k]);
+        });
+        Object.values(monthMap).forEach(m => {
+          const dt = parseDateKey(`${m.ym}-01`);
+          const lbl = new Intl.DateTimeFormat('ar-EG', { month: 'short' }).format(dt);
+          chartBuckets.push({ lbl, hrs: m.hrs });
+        });
+      } else if (period === 'day') {
+        const d = state.days?.[keys[0]];
+        SLOT_LABELS.forEach((lbl, idx) => {
+          const sl = d?.s?.[idx] || { a: '', f: false };
+          chartBuckets.push({ lbl: lbl.replace(' ', ''), hrs: sl.f ? 1 : 0 });
+        });
+      } else {
+        const sliceKeys = period === 'month' ? keys.filter((_, i) => i % 2 === 0 || i === keys.length - 1) : keys;
+        sliceKeys.forEach(k => {
+          const dt = parseDateKey(k);
+          const lbl = period === 'week'
+            ? new Intl.DateTimeFormat('ar-EG', { weekday: 'short' }).format(dt)
+            : `${dt.getDate()}/${dt.getMonth() + 1}`;
+          chartBuckets.push({ lbl, hrs: getDayFocusHours(state.days?.[k]) });
+        });
       }
 
-      // Calculate Streak
+      keys.forEach(k => {
+        const d = state.days?.[k];
+        if (!d) return;
+        totalHours += getDayFocusHours(d);
+        totalSessions += Number(d.pomoSessions || 0);
+
+        // Tasks
+        const tArr = Array.isArray(d.t) ? d.t : [];
+        tArr.forEach((txt, idx) => {
+          totalTasks++;
+          const isDone = Boolean(d[`d${idx}`]);
+          if (isDone) doneTasks++;
+          const meta = d.taskMeta?.[idx] || {};
+          const planned = Number(meta.plannedMins || 0);
+          const actualSecs = Number(meta.actualSecs || (meta.actualMins || 0) * 60);
+          totalPlannedMins += planned;
+          totalActualSecs += actualSecs;
+          tasksRecords.push({ dateKey: k, text: txt, done: isDone, plannedMins: planned, actualSecs });
+        });
+
+        // 14-Hour Slots
+        SLOT_LABELS.forEach((lbl, idx) => {
+          const sl = d.s?.[idx];
+          if (!sl) return;
+          const act = (sl.a || '').trim();
+          if (act || sl.f) {
+            loggedSlotCount++;
+            if (sl.f) focusedSlotCount++;
+            if (period === 'day') {
+              daySlotsDetail.push({ slot: lbl, activity: act || 'ساعة تركيز', focused: Boolean(sl.f) });
+            }
+            const keyAct = act || 'ساعات تركيز غير مسمّاة';
+            if (!activityMap[keyAct]) activityMap[keyAct] = { name: keyAct, hours: 0, focused: 0 };
+            activityMap[keyAct].hours++;
+            if (sl.f) activityMap[keyAct].focused++;
+          }
+        });
+
+        // Min goal & Reflections
+        if ((d.min || '').trim() || d.minOk) {
+          minGoalSetDays++;
+          if (d.minOk) minGoalDoneDays++;
+        }
+        if ((d.min || '').trim() || (d.best || '').trim() || (d.cause || '').trim() || (d.fix || '').trim()) {
+          reflections.push({
+            dateKey: k, min: d.min || '', minOk: Boolean(d.minOk),
+            best: d.best || '', cause: d.cause || '', fix: d.fix || ''
+          });
+        }
+      });
+
+      const topActivities = Object.values(activityMap).sort((a, b) => b.hours - a.hours);
+
+      // Streak calculation
       let streak = 0;
-      for (let offset = 0; offset >= -60; offset--) {
+      for (let offset = 0; offset >= -365; offset--) {
         const k = getTodayKey(offset);
         const d = state.days?.[k];
         if (!d) break;
@@ -1420,23 +1663,215 @@
         else if (offset < 0) break;
       }
 
-      document.getElementById('statWeekHours').textContent = `${weekHrs.toFixed(1)} س`;
-      document.getElementById('statWeekSessions').textContent = weekSessions;
-      document.getElementById('statTotalEarned').textContent = state.city?.totalEarned || 0;
-      document.getElementById('statSpendableHint').textContent = `المتاح للإنفاق: ${getSpendableCoins()}`;
-      document.getElementById('statStreak').textContent = `${streak} يوم`;
+      const periodLabels = { day: 'تقرير يوم واحد', week: 'تقرير أسبوع (7 أيام)', month: 'تقرير شهر (30 يوماً)', year: 'تقرير سنة كاملة' };
+      const rangeText = keys.length === 1 ? formatArabicDate(keys[0]) : `من ${keys[0]} إلى ${keys[keys.length - 1]}`;
 
-      const maxH = Math.max(2, ...daysArr.map(x => x.hrs));
-      document.getElementById('weeklyChart').innerHTML = daysArr.map(x => `
+      return {
+        period, periodTitle: periodLabels[period], rangeText, keys,
+        totalHours, totalSessions, totalTasks, doneTasks,
+        totalPlannedMins, totalActualSecs,
+        minGoalSetDays, minGoalDoneDays,
+        focusedSlotCount, loggedSlotCount,
+        daySlotsDetail, topActivities,
+        tasksRecords: tasksRecords.reverse(),
+        reflections: reflections.reverse(),
+        chartBuckets, streak
+      };
+    }
+
+    function renderStats() {
+      const refInp = document.getElementById('reportRefDate');
+      if (refInp && !refInp.value) refInp.value = reportRefDateStr || getTodayKey();
+      const rep = buildReportData(reportPeriod, reportRefDateStr || getTodayKey());
+
+      document.getElementById('statPeriodHours').textContent = `${rep.totalHours.toFixed(1)} س`;
+      document.getElementById('statPeriodSessions').textContent = `${rep.totalSessions} جلسة برومودورو • ${rep.focusedSlotCount} ساعة مركزة في الجدول`;
+      document.getElementById('statPeriodTasks').textContent = `${rep.doneTasks} / ${rep.totalTasks}`;
+      document.getElementById('statPeriodActualVsPlanned').textContent = `الفعلي: ${formatMins(rep.totalActualSecs)} / المخطط: ${rep.totalPlannedMins} د`;
+
+      const minPct = rep.minGoalSetDays > 0 ? Math.round((rep.minGoalDoneDays / rep.minGoalSetDays) * 100) : 0;
+      document.getElementById('statMinGoalRate').textContent = `${minPct}%`;
+      document.getElementById('statMinGoalCount').textContent = `${rep.minGoalDoneDays} من ${rep.minGoalSetDays} أيام`;
+
+      document.getElementById('statTotalEarned').textContent = state.city?.totalEarned || 0;
+      document.getElementById('statSpendableHint').textContent = `المتاح: ${getSpendableCoins()} • السلسلة: ${rep.streak} يوم`;
+
+      document.getElementById('reportChartTitle').textContent = `${rep.periodTitle} — ساعات التركيز`;
+      document.getElementById('reportRangeSubtitle').textContent = rep.rangeText;
+
+      const maxH = Math.max(1, ...rep.chartBuckets.map(x => x.hrs));
+      document.getElementById('reportChart').innerHTML = rep.chartBuckets.map(x => `
         <div class="bar-col">
-          <div class="bar-val">${x.hrs.toFixed(1)}</div>
+          <div class="bar-val">${rep.period === 'day' ? (x.hrs ? 'تركيز' : '') : x.hrs.toFixed(1)}</div>
           <div class="bar-track"><div class="bar-fill" style="height:${Math.round((x.hrs / maxH) * 100)}%;"></div></div>
           <div class="bar-day">${x.lbl}</div>
         </div>
       `).join('');
+
+      // 14-Hour Schedule Breakdown
+      const slotsList = document.getElementById('reportSlotsList');
+      document.getElementById('reportSlotsSub').textContent = `إجمالي الساعات المسجلة: ${rep.loggedSlotCount} ساعة (${rep.focusedSlotCount} منها تركيز)`;
+      if (rep.period === 'day') {
+        slotsList.innerHTML = rep.daySlotsDetail.length
+          ? rep.daySlotsDetail.map(s => `
+              <div class="report-row">
+                <div><strong>${s.slot}</strong> — ${escapeHtml(s.activity)}</div>
+                <span class="time-pill ${s.focused ? 'on-track' : ''}">${s.focused ? 'تركيز' : 'نشاط عام'}</span>
+              </div>
+            `).join('')
+          : `<div class="card-sub" style="padding:14px;text-align:center;">لا توجد ساعات مسجلة في جدول هذا اليوم.</div>`;
+      } else {
+        slotsList.innerHTML = rep.topActivities.length
+          ? rep.topActivities.slice(0, 20).map(a => `
+              <div class="report-row">
+                <div><strong>${escapeHtml(a.name)}</strong></div>
+                <span class="time-pill ${a.focused > 0 ? 'on-track' : ''}">${a.hours} س (${a.focused} تركيز)</span>
+              </div>
+            `).join('')
+          : `<div class="card-sub" style="padding:14px;text-align:center;">لم تُسجل أنشطة في جدول الساعات خلال هذه الفترة.</div>`;
+      }
+
+      // Tasks Breakdown
+      const tasksList = document.getElementById('reportTasksList');
+      tasksList.innerHTML = rep.tasksRecords.length
+        ? rep.tasksRecords.slice(0, 40).map(t => `
+            <div class="report-row">
+              <div style="min-width:0;">
+                <div style="font-weight:700;${t.done ? 'text-decoration:line-through;color:var(--text-soft);' : ''}">${escapeHtml(t.text)}</div>
+                <div class="card-sub">${t.dateKey} • الفعلي: ${formatMins(t.actualSecs)}${t.plannedMins ? ` / المخطط: ${t.plannedMins} د` : ''}</div>
+              </div>
+              <span class="time-pill ${t.done ? 'on-track' : ''}">${t.done ? 'مكتملة' : 'غير مكتملة'}</span>
+            </div>
+          `).join('')
+        : `<div class="card-sub" style="padding:14px;text-align:center;">لا توجد مهام مسجلة في هذه الفترة.</div>`;
+
+      // Reflections & Minimum Goal Breakdown
+      const refList = document.getElementById('reportReflectionsList');
+      refList.innerHTML = rep.reflections.length
+        ? rep.reflections.slice(0, 30).map(r => `
+            <div class="report-reflect-card">
+              <div class="report-reflect-head">
+                <span>${r.dateKey}</span>
+                ${r.min ? `<span class="time-pill ${r.minOk ? 'on-track' : ''}">الحد الأدنى: ${r.minOk ? 'منجز' : 'غير منجز'}</span>` : ''}
+              </div>
+              ${r.min ? `<div class="report-kv"><strong>الحد الأدنى:</strong> ${escapeHtml(r.min)}</div>` : ''}
+              ${r.best ? `<div class="report-kv"><strong>أفضل إنجاز:</strong> ${escapeHtml(r.best)}</div>` : ''}
+              ${r.cause ? `<div class="report-kv"><strong>أكبر مشتّت:</strong> ${escapeHtml(r.cause)}</div>` : ''}
+              ${r.fix ? `<div class="report-kv"><strong>خطوة التحسين:</strong> ${escapeHtml(r.fix)}</div>` : ''}
+            </div>
+          `).join('')
+        : `<div class="card-sub" style="padding:14px;text-align:center;">لا توجد مراجعات يومية مسجلة في هذه الفترة.</div>`;
     }
 
-    /* ==================== SOLO TASK ACTIONS (ANTI-EXPLOIT) ==================== */
+    // Export Clean Arabic RTL PDF Report via Native Print-to-PDF
+    function exportReportToPDF() {
+      const rep = buildReportData(reportPeriod, reportRefDateStr || getTodayKey());
+      const minPct = rep.minGoalSetDays > 0 ? Math.round((rep.minGoalDoneDays / rep.minGoalSetDays) * 100) : 0;
+      const taskPct = rep.totalTasks > 0 ? Math.round((rep.doneTasks / rep.totalTasks) * 100) : 0;
+
+      const slotsHtml = rep.period === 'day'
+        ? (rep.daySlotsDetail.length
+            ? rep.daySlotsDetail.map(s => `<tr><td>${s.slot}</td><td>${escapeHtml(s.activity)}</td><td>${s.focused ? 'ساعة تركيز' : 'نشاط عام'}</td></tr>`).join('')
+            : `<tr><td colspan="3" style="text-align:center;color:#64748b;">لا توجد ساعات مسجلة لهذا اليوم</td></tr>`)
+        : (rep.topActivities.length
+            ? rep.topActivities.slice(0, 25).map(a => `<tr><td>${escapeHtml(a.name)}</td><td>${a.hours} ساعة</td><td>${a.focused} ساعة تركيز</td></tr>`).join('')
+            : `<tr><td colspan="3" style="text-align:center;color:#64748b;">لا توجد أنشطة مسجلة في هذه الفترة</td></tr>`);
+
+      const tasksHtml = rep.tasksRecords.length
+        ? rep.tasksRecords.slice(0, 60).map(t => `
+            <tr>
+              <td>${t.dateKey}</td>
+              <td>${escapeHtml(t.text)}</td>
+              <td>${t.plannedMins ? t.plannedMins + ' د' : '—'}</td>
+              <td>${formatMins(t.actualSecs)}</td>
+              <td>${t.done ? 'مكتملة' : 'غير مكتملة'}</td>
+            </tr>`).join('')
+        : `<tr><td colspan="5" style="text-align:center;color:#64748b;">لا توجد مهام في هذه الفترة</td></tr>`;
+
+      const refHtml = rep.reflections.length
+        ? rep.reflections.slice(0, 40).map(r => `
+            <div class="ref-box">
+              <div class="ref-date">${r.dateKey} ${r.min ? `— الحد الأدنى (${r.minOk ? 'منجز' : 'غير منجز'}): ${escapeHtml(r.min)}` : ''}</div>
+              ${r.best ? `<div><strong>أفضل إنجاز:</strong> ${escapeHtml(r.best)}</div>` : ''}
+              ${r.cause ? `<div><strong>أكبر مشتّت:</strong> ${escapeHtml(r.cause)}</div>` : ''}
+              ${r.fix ? `<div><strong>خطوة التحسين:</strong> ${escapeHtml(r.fix)}</div>` : ''}
+            </div>`).join('')
+        : `<p style="color:#64748b;">لا توجد مراجعات يومية مسجلة في هذه الفترة.</p>`;
+
+      const win = window.open('', '_blank');
+      if (!win) return showToast('يرجى السماح بالنوافذ المنبثقة لحفظ ملف PDF', 'warn');
+
+      win.document.write(`<!DOCTYPE html>
+      <html lang="ar" dir="rtl"><head><meta charset="UTF-8" />
+      <title>تقرير نبض يومك — ${rep.periodTitle}</title>
+      <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+      <style>
+        body { font-family: 'Cairo', sans-serif; color: #0f172a; background: #fff; margin: 0; padding: 28px; line-height: 1.6; }
+        .hdr { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #0d9488; padding-bottom: 14px; margin-bottom: 20px; }
+        .hdr h1 { margin: 0; font-size: 22px; color: #0f172a; }
+        .hdr .meta { font-size: 13px; color: #475569; margin-top: 4px; }
+        .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 22px; }
+        .kpi { border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; background: #f8fafc; }
+        .kpi-l { font-size: 11.5px; color: #475569; }
+        .kpi-v { font-size: 20px; font-weight: 800; color: #0d9488; margin-top: 4px; }
+        h2 { font-size: 16px; color: #0f172a; border-right: 4px solid #0d9488; padding-right: 10px; margin: 22px 0 10px; }
+        table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 16px; }
+        th, td { border: 1px solid #e2e8f0; padding: 7px 10px; text-align: right; }
+        th { background: #f1f5f9; font-weight: 700; }
+        .ref-box { border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; font-size: 12.5px; page-break-inside: avoid; }
+        .ref-date { font-weight: 700; color: #0d9488; margin-bottom: 4px; }
+        @media print { body { padding: 12px; } .no-print { display: none; } }
+      </style></head><body>
+        <div class="hdr">
+          <div>
+            <h1>تقرير نبض يومك — ${rep.periodTitle}</h1>
+            <div class="meta">الطالب: ${escapeHtml(state.profile?.name || 'طالب مجتهد')} • الفترة: ${rep.rangeText}</div>
+          </div>
+          <div class="meta">تاريخ الإصدار: ${getTodayKey()}</div>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi"><div class="kpi-l">ساعات التركيز</div><div class="kpi-v">${rep.totalHours.toFixed(1)} س</div><div class="kpi-l">${rep.totalSessions} جلسة برومودورو</div></div>
+          <div class="kpi"><div class="kpi-l">المهام المنجزة</div><div class="kpi-v">${rep.doneTasks} / ${rep.totalTasks} (${taskPct}%)</div><div class="kpi-l">الفعلي: ${formatMins(rep.totalActualSecs)}</div></div>
+          <div class="kpi"><div class="kpi-l">الحد الأدنى اليومي</div><div class="kpi-v">${minPct}%</div><div class="kpi-l">${rep.minGoalDoneDays} من ${rep.minGoalSetDays} أيام</div></div>
+          <div class="kpi"><div class="kpi-l">ساعات الجدول اليومي</div><div class="kpi-v">${rep.loggedSlotCount} س</div><div class="kpi-l">${rep.focusedSlotCount} س تركيز فعلي</div></div>
+        </div>
+
+        <h2>1. تحليل جدول الساعات اليومية (أين ذهب وقتك؟)</h2>
+        <table>
+          <thead><tr><th>${rep.period === 'day' ? 'الساعة' : 'النشاط'}</th><th>${rep.period === 'day' ? 'النشاط المسجل' : 'إجمالي الساعات'}</th><th>حالة التركيز</th></tr></thead>
+          <tbody>${slotsHtml}</tbody>
+        </table>
+
+        <h2>2. سجل المهام الشخصية (الفعلي مقابل المخطط)</h2>
+        <table>
+          <thead><tr><th>التاريخ</th><th>المهمة</th><th>المخطط</th><th>الفعلي</th><th>الحالة</th></tr></thead>
+          <tbody>${tasksHtml}</tbody>
+        </table>
+
+        <h2>3. الحد الأدنى ومراجعات اليوم (الإنجازات والمشتتات)</h2>
+        ${refHtml}
+
+        <script>window.onload = () => { setTimeout(() => window.print(), 350); };<\/script>
+      </body></html>`);
+      win.document.close();
+    }
+
+    document.querySelectorAll('#reportPeriodPills .period-btn').forEach(btn => {
+      btn.onclick = () => {
+        reportPeriod = btn.dataset.period;
+        document.querySelectorAll('#reportPeriodPills .period-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderStats();
+      };
+    });
+    document.getElementById('reportRefDate').onchange = (e) => {
+      reportRefDateStr = e.target.value || getTodayKey();
+      renderStats();
+    };
+    document.getElementById('exportPdfBtn').onclick = exportReportToPDF;
+
+    /* ==================== SOLO TASK ACTIONS (ANTI-EXPLOIT + SCHEDULE BY DATE) ==================== */
     function awardCoins(amount, reason) {
       if (!state.city) state.city = { coins: 0, totalEarned: 0 };
       state.city.totalEarned = Number(state.city.totalEarned || 0) + amount;
@@ -1454,7 +1889,6 @@
       day[`d${i}`] = nextDone;
       const meta = day.taskMeta[i] || (day.taskMeta[i] = { plannedMins: 45, actualSecs: 0, actualMins: 0, rewarded: false });
 
-      // Flush any live pomo time if finishing the active task
       if (nextDone && pomo.activeTask && pomo.activeTask.mode === 'solo' && pomo.activeTask.index === i) {
         flushUnsavedPomoTime(true);
         pausePomo();
@@ -1472,18 +1906,17 @@
         showToast('تم إلغاء علامة الإنجاز (لن تُحسب نقاط إضافية عند إعادتها)', 'warn');
       }
       renderToday();
+      renderStats();
       scheduleCloudSave();
     }
 
-    function deleteSoloTask(i) {
-      const key = getTodayKey();
-      const day = ensureDay(key);
-      if (pomo.activeTask && pomo.activeTask.mode === 'solo' && pomo.activeTask.index === i) {
+    function deleteSoloTask(i, targetDateKey = getTodayKey()) {
+      const day = ensureDay(targetDateKey);
+      if (pomo.activeTask && pomo.activeTask.mode === 'solo' && pomo.activeTask.index === i && pomo.activeTask.dateKey === targetDateKey) {
         flushUnsavedPomoTime(true);
         pomo.activeTask = null;
         updatePomoHeader();
       }
-      // Shift d{k} and r{k} cleanly without touching day.pomoMins or day.s
       const len = day.t.length;
       day.t.splice(i, 1);
       day.taskMeta.splice(i, 1);
@@ -1494,6 +1927,7 @@
       delete day[`d${len - 1}`];
       delete day[`r${len - 1}`];
       renderToday();
+      renderStats();
       scheduleCloudSave();
       showToast('تم حذف المهمة مع الاحتفاظ بساعات التركيز');
     }
@@ -1502,15 +1936,25 @@
       e.preventDefault();
       const inp = document.getElementById('soloTaskInput');
       const minsInp = document.getElementById('soloTaskMins');
+      const dateInp = document.getElementById('soloTaskDate');
       const text = inp.value.trim();
       if (!text) return;
+
+      const todayKey = getTodayKey();
+      const targetKey = dateInp.value || todayKey;
       const plannedMins = Math.max(0, Math.min(600, Number(minsInp.value) || 0));
-      const day = ensureDay();
+      const day = ensureDay(targetKey);
       day.t.push(text);
       day.taskMeta.push({ plannedMins, actualSecs: 0, actualMins: 0, rewarded: false });
       inp.value = '';
+      dateInp.value = todayKey;
+
       renderToday();
+      renderStats();
       scheduleCloudSave();
+      if (targetKey !== todayKey) {
+        showToast(`تمت جدولة المهمة لتاريخ ${targetKey} وستظهر في يومها`, 'success');
+      }
     };
 
     document.getElementById('minGoalCheck').onclick = () => {
@@ -1521,6 +1965,7 @@
         awardCoins(20, 'إنجاز الحد الأدنى اليومي');
       }
       renderToday();
+      renderStats();
       scheduleCloudSave();
     };
     ['minGoalInput', 'refBest', 'refCause', 'refFix'].forEach(id => {
@@ -1532,7 +1977,7 @@
       };
     });
 
-    /* ==================== GROUPS SYSTEM (UNCHECK + ANTI-EXPLOIT + ACTUAL TIME) ==================== */
+    /* ==================== GROUPS SYSTEM ==================== */
     function renderGroupUI() {
       const joinCard = document.getElementById('groupJoinCard');
       const activeArea = document.getElementById('activeGroupArea');
@@ -1605,7 +2050,6 @@
         gList.querySelectorAll('[data-grp-del]').forEach(b => b.onclick = () => deleteGroupTask(b.dataset.grpDel));
       }
 
-      // Members
       const membersEl = document.getElementById('groupMembersGrid');
       membersEl.innerHTML = Object.entries(g.members || {}).map(([mUid, m]) => {
         const av = AVATARS[m.avatar] ? AVATARS[m.avatar].svg : AVATARS.av_med.svg;
@@ -1622,7 +2066,6 @@
         `;
       }).join('');
 
-      // Feed
       const feedEl = document.getElementById('groupFeedList');
       const feed = Array.isArray(g.feed) ? [...g.feed].reverse().slice(0, 15) : [];
       feedEl.innerHTML = feed.length
@@ -1765,23 +2208,12 @@
     }
 
     /* ==================== POMODORO STUDIO ENGINE ==================== */
-    const RING_CIRC = 2 * Math.PI * 98; // 615.75
+    const RING_CIRC = 2 * Math.PI * 98;
     const pomo = {
-      workMins: 25,
-      brkMins: 5,
-      autoCycle: true,
-      mode: 'work', // 'work' | 'break'
-      sessionIdx: 1, // 1..4
-      totalSecs: 25 * 60,
-      remSecs: 25 * 60,
-      running: false,
-      timerId: null,
-      unsavedTaskSecs: 0,
-      unsavedDailySecs: 0,
-      activeTask: null, // { mode:'solo'|'group', index?, taskId?, dateKey?, title, plannedMins }
-      scene: 'forest',
-      sound: 'none',
-      volume: 0.35
+      workMins: 25, brkMins: 5, autoCycle: true, mode: 'work', sessionIdx: 1,
+      totalSecs: 25 * 60, remSecs: 25 * 60, running: false, timerId: null,
+      unsavedTaskSecs: 0, unsavedDailySecs: 0, activeTask: null,
+      scene: 'forest', sound: 'none', volume: 0.35
     };
 
     const pomoOverlay = document.getElementById('pomoOverlay');
@@ -1856,7 +2288,6 @@
         ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>'
         : '<polygon points="6 4 20 12 6 20 6 4"/>';
 
-      // Session dots
       const dots = document.querySelectorAll('#pomoDots .pomo-dot');
       dots.forEach((d, idx) => {
         d.classList.remove('done', 'now');
@@ -1864,7 +2295,6 @@
         else if (idx + 1 === pomo.sessionIdx) d.classList.add('now');
       });
 
-      // Breathing guide during break
       if (isBreak && pomo.running) {
         pomoBreathCue.classList.add('visible');
         const cycle = (pomo.totalSecs - pomo.remSecs) % 12;
@@ -1886,7 +2316,6 @@
       pomo.unsavedTaskSecs = 0;
       pomo.unsavedDailySecs = 0;
 
-      // 1. Always log permanent daily focus minutes (never lost on task delete)
       if (dailySecs > 0) {
         const day = ensureDay();
         day.pomoMins = Number(((day.pomoMins || 0) + dailySecs / 60).toFixed(2));
@@ -1894,13 +2323,10 @@
         const slotIdx = hr - 8;
         if (slotIdx >= 0 && slotIdx < 14 && day.s[slotIdx]) {
           day.s[slotIdx].f = true;
-          if (!day.s[slotIdx].a && pomo.activeTask?.title) {
-            day.s[slotIdx].a = pomo.activeTask.title;
-          }
+          if (!day.s[slotIdx].a && pomo.activeTask?.title) day.s[slotIdx].a = pomo.activeTask.title;
         }
       }
 
-      // 2. Log actual seconds to the bound Solo or Group task
       if (taskSecs > 0 && pomo.activeTask) {
         if (pomo.activeTask.mode === 'solo') {
           const day = ensureDay(pomo.activeTask.dateKey || getTodayKey());
@@ -1915,9 +2341,7 @@
           const idx = tasks.findIndex(t => t.id === pomo.activeTask.taskId);
           if (idx !== -1) {
             tasks[idx] = { ...tasks[idx], actualSecs: Number(tasks[idx].actualSecs || 0) + taskSecs };
-            try {
-              await updateDoc(doc(db, 'groups', activeGroupCode), { [`members.${uid}.tasks`]: tasks });
-            } catch (e) { console.error(e); }
+            try { await updateDoc(doc(db, 'groups', activeGroupCode), { [`members.${uid}.tasks`]: tasks }); } catch {}
           }
         }
       }
@@ -1942,11 +2366,7 @@
             if (pomo.activeTask) pomo.unsavedTaskSecs++;
           }
           updatePomoVisuals();
-          // Live update task list progress every 30s
-          if (pomo.unsavedDailySecs % 30 === 0) {
-            renderToday();
-            renderGroupUI();
-          }
+          if (pomo.unsavedDailySecs % 30 === 0) { renderToday(); renderGroupUI(); }
         } else {
           onPomoPhaseComplete();
         }
@@ -1989,7 +2409,6 @@
         const day = ensureDay();
         day.pomoSessions = (day.pomoSessions || 0) + 1;
         flushUnsavedPomoTime(true);
-        // NOTE: Never awards task points automatically; points are only awarded when task is checked done.
         showToast('أحسنت! انتهت جلسة التركيز وتم حفظ وقتك الفعلي', 'success');
         pomo.mode = 'break';
         const brkLen = pomo.sessionIdx === 4 ? 20 : pomo.brkMins;
@@ -2037,15 +2456,13 @@
       renderGroupUI();
     }
 
-    /* ==================== WEB AUDIO AMBIENT SOUND SYNTH ==================== */
+    /* ==================== AMBIENT SOUND SYNTH ==================== */
     let audioCtx = null, noiseNode = null, gainNode = null, oscNode = null;
-
     function stopAmbientSound() {
       try { if (noiseNode) { noiseNode.stop(); noiseNode.disconnect(); } } catch {}
       try { if (oscNode) { oscNode.stop(); oscNode.disconnect(); } } catch {}
       noiseNode = null; oscNode = null;
     }
-
     function startAmbientSound() {
       stopAmbientSound();
       if (pomo.sound === 'none' || !pomo.running) return;
@@ -2055,16 +2472,11 @@
         gainNode = audioCtx.createGain();
         gainNode.gain.value = pomo.volume * 0.28;
         gainNode.connect(audioCtx.destination);
-
         if (pomo.sound === 'binaural') {
           oscNode = audioCtx.createOscillator();
-          oscNode.type = 'sine';
-          oscNode.frequency.value = 180;
-          oscNode.connect(gainNode);
-          oscNode.start();
-          return;
+          oscNode.type = 'sine'; oscNode.frequency.value = 180;
+          oscNode.connect(gainNode); oscNode.start(); return;
         }
-
         const bufferSize = audioCtx.sampleRate * 2;
         const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
         const data = buffer.getChannelData(0);
@@ -2072,47 +2484,27 @@
         for (let i = 0; i < bufferSize; i++) {
           const white = Math.random() * 2 - 1;
           if (pomo.sound === 'brown' || pomo.sound === 'fire' || pomo.sound === 'waves') {
-            data[i] = (lastOut + 0.02 * white) / 1.02;
-            lastOut = data[i];
-            data[i] *= 3.2;
+            data[i] = (lastOut + 0.02 * white) / 1.02; lastOut = data[i]; data[i] *= 3.2;
           } else if (pomo.sound === 'pink' || pomo.sound === 'rain' || pomo.sound === 'forest' || pomo.sound === 'cafe') {
-            data[i] = (lastOut + 0.08 * white) / 1.08;
-            lastOut = data[i];
-            data[i] *= 1.9;
-          } else {
-            data[i] = white * 0.35;
-          }
+            data[i] = (lastOut + 0.08 * white) / 1.08; lastOut = data[i]; data[i] *= 1.9;
+          } else { data[i] = white * 0.35; }
         }
         noiseNode = audioCtx.createBufferSource();
-        noiseNode.buffer = buffer;
-        noiseNode.loop = true;
-
+        noiseNode.buffer = buffer; noiseNode.loop = true;
         const filter = audioCtx.createBiquadFilter();
         filter.type = 'lowpass';
         const freqMap = { rain: 1100, fire: 420, forest: 850, waves: 550, brown: 380, pink: 900, white: 2800, cafe: 750, wind: 600, clock: 1500 };
         filter.frequency.value = freqMap[pomo.sound] || 900;
-
-        noiseNode.connect(filter);
-        filter.connect(gainNode);
-        noiseNode.start();
+        noiseNode.connect(filter); filter.connect(gainNode); noiseNode.start();
       } catch {}
     }
 
-    /* ==================== POMODORO CONTROLS BINDING ==================== */
-    document.getElementById('openFreePomoBtn').onclick = () => {
-      pomo.activeTask = null;
-      openPomoOverlay(false);
-    };
+    document.getElementById('openFreePomoBtn').onclick = () => { pomo.activeTask = null; openPomoOverlay(false); };
     document.getElementById('openPomoTopBtn').onclick = () => openPomoOverlay(false);
-
     document.getElementById('pomoPlayBtn').onclick = () => pomo.running ? pausePomo() : startPomo();
     document.getElementById('pomoSaveTimeBtn').onclick = () => flushUnsavedPomoTime(false);
     document.getElementById('pomoResetBtn').onclick = () => {
-      pausePomo();
-      pomo.mode = 'work';
-      pomo.totalSecs = pomo.workMins * 60;
-      pomo.remSecs = pomo.totalSecs;
-      updatePomoVisuals();
+      pausePomo(); pomo.mode = 'work'; pomo.totalSecs = pomo.workMins * 60; pomo.remSecs = pomo.totalSecs; updatePomoVisuals();
     };
     document.getElementById('pomoFinishTaskBtn').onclick = async () => {
       if (!pomo.activeTask) return;
@@ -2125,40 +2517,23 @@
       pomo.activeTask = null;
       updatePomoVisuals();
     };
-
-    document.getElementById('pomoMinBtn').onclick = () => {
-      pomoOverlay.classList.remove('fullscreen');
-      pomoOverlay.classList.toggle('minimized');
-    };
-    document.getElementById('pomoFullBtn').onclick = () => {
-      pomoOverlay.classList.remove('minimized');
-      pomoOverlay.classList.toggle('fullscreen');
-    };
+    document.getElementById('pomoMinBtn').onclick = () => { pomoOverlay.classList.remove('fullscreen'); pomoOverlay.classList.toggle('minimized'); };
+    document.getElementById('pomoFullBtn').onclick = () => { pomoOverlay.classList.remove('minimized'); pomoOverlay.classList.toggle('fullscreen'); };
     document.getElementById('pomoCloseBtn').onclick = () => {
-      pausePomo();
-      pomoOverlay.classList.remove('open', 'fullscreen', 'minimized');
+      pausePomo(); pomoOverlay.classList.remove('open', 'fullscreen', 'minimized');
       document.getElementById('pomoScratchDrawer').classList.remove('open');
     };
 
     document.querySelectorAll('#pomoPresets [data-work]').forEach(btn => {
       btn.onclick = () => {
         pausePomo();
-        pomo.workMins = Number(btn.dataset.work);
-        pomo.brkMins = Number(btn.dataset.brk);
-        pomo.mode = 'work';
-        pomo.totalSecs = pomo.workMins * 60;
-        pomo.remSecs = pomo.totalSecs;
+        pomo.workMins = Number(btn.dataset.work); pomo.brkMins = Number(btn.dataset.brk);
+        pomo.mode = 'work'; pomo.totalSecs = pomo.workMins * 60; pomo.remSecs = pomo.totalSecs;
         document.querySelectorAll('#pomoPresets [data-work]').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        updatePomoVisuals();
+        btn.classList.add('active'); updatePomoVisuals();
       };
     });
-
-    document.getElementById('pomoAutoBtn').onclick = (e) => {
-      pomo.autoCycle = !pomo.autoCycle;
-      e.currentTarget.classList.toggle('active', pomo.autoCycle);
-    };
-
+    document.getElementById('pomoAutoBtn').onclick = (e) => { pomo.autoCycle = !pomo.autoCycle; e.currentTarget.classList.toggle('active', pomo.autoCycle); };
     document.querySelectorAll('#pomoScenePills .pomo-scene-btn').forEach(btn => {
       btn.onclick = () => {
         pomo.scene = btn.dataset.scene;
@@ -2168,16 +2543,8 @@
         btn.classList.add('active');
       };
     });
-
-    document.getElementById('pomoSoundSelect').onchange = (e) => {
-      pomo.sound = e.target.value;
-      if (pomo.running) startAmbientSound();
-    };
-    document.getElementById('pomoVolSlider').oninput = (e) => {
-      pomo.volume = Number(e.target.value);
-      if (gainNode) gainNode.gain.value = pomo.volume * 0.28;
-    };
-
+    document.getElementById('pomoSoundSelect').onchange = (e) => { pomo.sound = e.target.value; if (pomo.running) startAmbientSound(); };
+    document.getElementById('pomoVolSlider').oninput = (e) => { pomo.volume = Number(e.target.value); if (gainNode) gainNode.gain.value = pomo.volume * 0.28; };
     const scratchDrawer = document.getElementById('pomoScratchDrawer');
     document.getElementById('pomoScratchToggleBtn').onclick = () => scratchDrawer.classList.toggle('open');
     document.getElementById('pomoScratchCloseBtn').onclick = () => scratchDrawer.classList.remove('open');
@@ -2215,7 +2582,7 @@
 
     /* ==================== AUTH & STRICT PER-USER ISOLATION ==================== */
     document.getElementById('googleSignInBtn').onclick = async () => {
-      try { await signInWithPopup(auth, provider); } catch (e) { showToast('تعذر تسجيل الدخول', 'warn'); }
+      try { await signInWithPopup(auth, provider); } catch { showToast('تعذر تسجيل الدخول', 'warn'); }
     };
     document.getElementById('signOutBtn').onclick = async () => {
       await flushUnsavedPomoTime(true);
@@ -2256,13 +2623,11 @@
       document.getElementById('authSignedInBox').style.display = 'flex';
       document.getElementById('accountEmailLabel').textContent = user.email || user.displayName || 'حسابك';
 
-      // Reset in-memory state cleanly before hydrating from this user's own cache/cloud
       try {
         const cached = localStorage.getItem(`nabd_user_${user.uid}_v1`);
         state = cached ? JSON.parse(cached) : createDefaultState();
       } catch { state = createDefaultState(); }
 
-      // Read-only listener on medical_cities/{uid}.pointsSpent for real-time spendable coin sync
       unsubCity = onSnapshot(doc(db, 'medical_cities', user.uid), (cSnap) => {
         cityPointsSpent = cSnap.exists() ? Number(cSnap.data()?.pointsSpent || 0) : 0;
         renderTopAndProfile();
@@ -2274,7 +2639,6 @@
       if (firstSnap.exists()) {
         state = { ...createDefaultState(), ...firstSnap.data() };
       } else {
-        // Brand-new account: one-time guest carry-over if exists, then remove guest cache
         try {
           const guestRaw = localStorage.getItem(GUEST_KEY);
           if (guestRaw) {
@@ -2307,7 +2671,9 @@
       });
     });
 
-    // Initial Guest Render
+    // Initial Render
+    document.getElementById('soloTaskDate').value = activeTodayKey;
+    document.getElementById('reportRefDate').value = activeTodayKey;
     renderTopAndProfile();
     renderToday();
     renderStats();
